@@ -112,6 +112,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-11-29 17:30": {
+      "slot_key": "2026-11-29 17:30",
+      "slot_vn": "2026-11-29T17:30:00+07:00",
+      "publish_at_utc": "2026-11-29T10:30:00Z",
+      "scheduled_publish_timestamp": 1795948200,
+      "golden_hour": "17:30",
+      "date": "2026-11-29",
+      "video_id": "lz_168031",
+      "title": "Review Trọn Bộ Vị Hầu Gia Không Đứng Đắn | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/这个侯爷不正经_20261128_220259",
+      "allocated_at": "2026-11-29T06:05:33.966709+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -219,7 +234,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-11-29 17:30",
+      "slot_vn": "2026-11-29T17:30:00+07:00",
+      "publish_at_utc": "2026-11-29T10:30:00Z",
+      "scheduled_publish_timestamp": 1795948200,
+      "golden_hour": "17:30",
+      "date": "2026-11-29",
+      "video_id": "lz_168031",
+      "title": "Review Trọn Bộ Vị Hầu Gia Không Đứng Đắn | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/这个侯爷不正经_20261128_220259",
+      "allocated_at": "2026-11-29T06:05:33.966709+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-11-28T14:32:15.663752+07:00"
+  "last_updated": "2026-11-29T06:05:33.966971+07:00"
 }
