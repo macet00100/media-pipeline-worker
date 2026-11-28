@@ -130,14 +130,14 @@ VERTICAL_PROFILE = OrientationProfile(
     width=720,
     height=1280,
     fps=30,
-    frosted_glass_x=0,
-    frosted_glass_y=816,
-    frosted_glass_w=720,
-    frosted_glass_h=96,
-    frosted_glass_center_y=864,
+    frosted_glass_x=Settings.FROSTED_GLASS_X,
+    frosted_glass_y=Settings.FROSTED_GLASS_Y,
+    frosted_glass_w=Settings.FROSTED_GLASS_W,
+    frosted_glass_h=Settings.FROSTED_GLASS_H,
+    frosted_glass_center_y=Settings.FROSTED_GLASS_CENTER_Y,
     sub_font="Arial",
-    sub_fontsize=26,
-    sub_pos=r"\pos(360,864)",
+    sub_fontsize=Settings.SUBTITLE_FONT_SIZE_VERTICAL,
+    sub_pos=rf"\pos(360,{Settings.FROSTED_GLASS_CENTER_Y})",
     sub_words_per_line_min=4,
     sub_words_per_line_max=6,
     logo_size=120,
@@ -151,14 +151,14 @@ HORIZONTAL_PROFILE = OrientationProfile(
     width=1280,
     height=720,
     fps=30,
-    frosted_glass_x=0,
-    frosted_glass_y=556,
-    frosted_glass_w=1280,
-    frosted_glass_h=116,
-    frosted_glass_center_y=614,
+    frosted_glass_x=128,
+    frosted_glass_y=472,
+    frosted_glass_w=1024,
+    frosted_glass_h=100,
+    frosted_glass_center_y=522,
     sub_font="Arial",
-    sub_fontsize=28,
-    sub_pos=r"\pos(640,614)",
+    sub_fontsize=Settings.SUBTITLE_FONT_SIZE_HORIZONTAL,
+    sub_pos=r"\pos(640,522)",
     sub_words_per_line_min=4,
     sub_words_per_line_max=6,
     logo_size=110,
@@ -270,8 +270,8 @@ class VoiceDrivenEditor:
     4. Cắt ghép hình ảnh đúng chính xác T_audio giây từ source_clip_ranges,
        tuyệt đối không giữ một góc quay quá 6-7s (chia lát cắt động 3-6s).
     5. Render theo Dual Orientation Profile:
-       - Profile Dọc: 720x1280 @ 30fps, Frosted Glass y=816..912, Sub Arial 26pt \pos(360,864), Logo 120x120.
-       - Profile Ngang: 1280x720 @ 30fps toàn cảnh, Frosted Glass y=600..688, Sub Arial 28pt \pos(640,644), Logo 110x110,
+       - Profile Dọc: 720x1280 @ 30fps, Khung 80% 576x1024 tại (72,128), Frosted Glass y=840..1020, Sub Arial 32pt \pos(360,930), Logo 120x120.
+       - Profile Ngang: 1280x720 @ 30fps, Khung 80% 1024x576 tại (128,72), Frosted Glass y=472..572, Sub Arial 34pt \pos(640,522), Logo 110x110,
          Outro dọc đặt giữa nền blurred pillarbox 1280x720 100% volume.
     """
 
@@ -324,38 +324,79 @@ class VoiceDrivenEditor:
             "profile": profile
         }
 
+    @staticmethod
+    def _subtract_used_intervals(
+        ranges: List[Dict[str, float]],
+        used_intervals: Optional[List[Tuple[float, float]]],
+        min_len: float = 2.6
+    ) -> List[Dict[str, float]]:
+        """Trừ bỏ các khoảng timestamp nguồn đã dùng khỏi danh sách range để tránh lặp cảnh 100%."""
+        if not used_intervals:
+            return [dict(r) for r in ranges if (r["end"] - r["start"]) >= min_len]
+
+        cleaned: List[Dict[str, float]] = []
+        sorted_used = sorted(used_intervals, key=lambda x: x[0])
+        for r in ranges:
+            cur_list = [(float(r["start"]), float(r["end"]))]
+            for u_st, u_en in sorted_used:
+                next_list = []
+                for c_st, c_en in cur_list:
+                    if u_en <= c_st + 0.1 or u_st >= c_en - 0.1:
+                        next_list.append((c_st, c_en))
+                    else:
+                        if u_st - c_st >= min_len:
+                            next_list.append((c_st, u_st))
+                        if c_en - u_en >= min_len:
+                            next_list.append((u_en, c_en))
+                cur_list = next_list
+            for st, en in cur_list:
+                if en - st >= min_len:
+                    cleaned.append({"start": round(st, 2), "end": round(en, 2), "len": round(en - st, 2)})
+        return cleaned
+
     @classmethod
     def slice_visual_to_audio(
         cls,
         t_audio: float,
         source_clip_ranges: List[Dict[str, float]],
         min_cut_sec: float = 2.0,
-        max_cut_sec: float = 2.8
+        max_cut_sec: float = 2.8,
+        chapter_pool_ranges: Optional[List[Dict[str, float]]] = None,
+        used_intervals: Optional[List[Tuple[float, float]]] = None,
+        max_consecutive_same_range: int = 2
     ) -> List[Dict[str, Any]]:
         """
-        Thuật toán Chia Lát Cắt Động (Dynamic Visual Slicing) - Chống Meta Rights Manager & Visual Content ID:
-        - Rút ngắn bắt buộc thời lượng mỗi lát cắt xuống 2.0s - 2.8s (tuyệt đối không quá 3.0s).
-        - Ngắt mạch thời gian thật (Non-contiguous Jump-Cut): Giữa 2 lát cắt liên tiếp trong cùng cảnh gốc
-          nhảy cóc tối thiểu +4.5s..+8.0s trong phim gốc để triệt tiêu hoàn toàn chuỗi khớp 13-30s.
-        - Luân phiên tỷ lệ zoom và tốc độ:
-          + Lát lẻ: Zoom 1.08x, Speed 1.16x
-          + Lát chẵn: Zoom 1.18x, Speed 1.22x
+        Thuật toán Chia Lát Cắt Động Không Lặp Cảnh (No-Loop Dynamic Visual Slicing):
+        - Rút ngắn mỗi lát cắt xuống 2.0s - 2.8s (tuyệt đối <= 3.0s).
+        - Tính trước tổng thời lượng thô cần thiết vs quỹ available_duration:
+          + Nếu quỹ dải gốc đủ lớn -> nhảy cóc +4.5s..+8.0s giữa các lát.
+          + Nếu vượt biên nguồn -> kéo thêm lát lân cận từ chapter_pool_ranges hoặc co bước nhảy
+            theo tỷ lệ thực tế (tối thiểu >= 2.5s khi đủ quỹ, hoặc tịnh tiến tiến lên không chồng lấn).
+          + TUYỆT ĐỐI KHÔNG quay vòng lại mốc thời gian nguồn đã dùng trong cùng đoạn thoại (No-Loop).
+        - Luân phiên đa dạng góc cảnh (giới hạn tối đa max_consecutive_same_range lát liên tiếp trong cùng một khung hẹp).
+        - Luân phiên tỷ lệ zoom (1.08x / 1.18x) và tốc độ (1.16x / 1.22x).
         """
         if t_audio <= 0:
             return []
 
-        # 1. Làm sạch và chuẩn hóa ranges của block này
-        valid_ranges = []
+        # 1. Chuẩn hóa dải nguồn chính và trừ khoảng đã sử dụng
+        raw_primary = []
         for r in (source_clip_ranges or []):
             st = float(r.get("start", 0.0))
             en = float(r.get("end", 0.0))
             if en - st >= 1.0:
-                valid_ranges.append({"start": st, "end": en, "len": en - st})
+                raw_primary.append({"start": st, "end": en, "len": en - st, "is_pool": False})
 
-        if not valid_ranges:
-            valid_ranges = [{"start": 35.0, "end": 90.0, "len": 55.0}]
+        if not raw_primary:
+            raw_primary = [{"start": 35.0, "end": 90.0, "len": 55.0, "is_pool": False}]
 
-        # 2. Tính toán danh sách thời lượng các lát cắt (2.0s - 2.8s)
+        working_ranges = cls._subtract_used_intervals(raw_primary, used_intervals, min_len=2.2)
+        if not working_ranges:
+            working_ranges = [dict(r) for r in raw_primary]
+        for wr in working_ranges:
+            wr["is_pool"] = False
+
+        # 2. Tính danh sách thời lượng các lát cắt (2.0s - 2.8s)
         if t_audio <= max_cut_sec:
             slice_durations = [round(t_audio, 2)]
         else:
@@ -365,7 +406,6 @@ class VoiceDrivenEditor:
                 k += 1
                 avg = t_audio / k
 
-            # Đảm bảo avg không bị ép quá nhỏ nếu có thể giảm bớt k
             if avg < min_cut_sec and k > 2 and (t_audio / (k - 1)) <= max_cut_sec:
                 k -= 1
                 avg = t_audio / k
@@ -378,73 +418,187 @@ class VoiceDrivenEditor:
                 rem -= cur
             slice_durations.append(round(rem, 2))
 
-        # 3. Ánh xạ các lát cắt vào các dải an toàn của block kèm nhảy cóc và luân phiên zoom/tốc độ
-        visual_cuts = []
-        range_idx = 0
-        range_offset = 0.0
+        k = len(slice_durations)
+        # Tính ngân sách quỹ nguồn thực tế (có xét đến tốc độ cut_speed ~ 1.19x)
+        needed_raw_video = sum(
+            dur * (1.16 if (idx % 2 == 1) else 1.22)
+            for idx, dur in enumerate(slice_durations)
+        )
+        default_jump_est = max(0, k - 1) * 5.2
+
+        # Kéo thêm dải cảnh lân cận chưa sử dụng trong cùng chương nếu thiếu quỹ thời gian hoặc thiếu đa dạng cảnh
+        available_duration = sum(r["len"] for r in working_ranges)
+        if chapter_pool_ranges and (available_duration < needed_raw_video + default_jump_est or (len(working_ranges) == 1 and k >= 4)):
+            existing_spans = [(r["start"], r["end"]) for r in working_ranges]
+            combined_used = list(used_intervals or []) + existing_spans
+            extra_pool = cls._subtract_used_intervals(chapter_pool_ranges, combined_used, min_len=3.2)
+            # Chỉ ưu tiên các dải nối tiếp về phía sau để giữ mạch thời gian tự nhiên và tránh lặp khung tĩnh
+            forward_extra = [ep for ep in extra_pool if ep["start"] > working_ranges[-1]["end"]]
+            other_extra = [ep for ep in extra_pool if ep["start"] <= working_ranges[-1]["end"]]
+            for ep in forward_extra + other_extra:
+                ep["is_pool"] = True
+                working_ranges.append(ep)
+            available_duration = sum(r["len"] for r in working_ranges)
+
+        # Mở rộng lân cận trực tiếp nếu không truyền chapter_pool_ranges nhưng 1 dải gốc hẹp vẫn thiếu thời lượng
+        # (chỉ dùng nội bộ trong khoảng working_ranges có sẵn -> tuyệt đối không vượt biên nguồn đã khai báo)
+        num_transitions = max(1, k - len(working_ranges))
+        surplus = max(0.0, available_duration - needed_raw_video)
+        affordable_jump = surplus / float(num_transitions)
+
+        # Khởi tạo con trỏ tiến lên một chiều cho từng dải (KHÔNG BAO GIỜ reset offset về 0 để lặp lại!)
+        range_cursors = []
+        for r in working_ranges:
+            range_cursors.append({
+                "start": float(r["start"]),
+                "end": float(r["end"]),
+                "cursor": float(r["start"]),
+                "is_pool": bool(r.get("is_pool", False)),
+            })
+
+        def _find_next_usable_slot(req_raw_dur: float, prefer_idx: int, last_idx: int, consec: int) -> Tuple[int, float]:
+            n_r = len(range_cursors)
+            if n_r == 0:
+                return -1, 0.0
+            # Nếu đã giữ quá nhiều lát liên tiếp trên cùng dải (cảnh tĩnh), ưu tiên nhảy sang dải khác
+            candidate_order = list(range(n_r))
+            start_pos = prefer_idx % n_r
+            candidate_order = candidate_order[start_pos:] + candidate_order[:start_pos]
+            if consec >= max_consecutive_same_range and n_r > 1 and last_idx in candidate_order:
+                candidate_order.remove(last_idx)
+                candidate_order.append(last_idx)
+
+            for r_i in candidate_order:
+                rc = range_cursors[r_i]
+                if rc["cursor"] + req_raw_dur <= rc["end"] + 0.05:
+                    return r_i, rc["cursor"]
+
+            # Thử chọn dải có dư địa còn lại nhiều nhất đủ chứa lát cắt tịnh tiến (dù có thể ngắn hơn req_raw_dur đôi chút)
+            best_i = -1
+            best_rem = 0.0
+            for r_i in range(n_r):
+                rc = range_cursors[r_i]
+                rem_len = rc["end"] - rc["cursor"]
+                if rem_len > best_rem:
+                    best_rem = rem_len
+                    best_i = r_i
+            if best_i != -1 and best_rem >= 1.0:
+                return best_i, range_cursors[best_i]["cursor"]
+            return -1, 0.0
+
+        visual_cuts: List[Dict[str, Any]] = []
+        cur_pref_idx = 0
+        last_used_idx = -1
+        consec_count = 0
 
         for idx, dur in enumerate(slice_durations):
-            cur_r = valid_ranges[range_idx % len(valid_ranges)]
-            r_st = cur_r["start"]
-            r_en = cur_r["end"]
-            r_len = cur_r["len"]
-
-            # Luân phiên zoom và tốc độ theo lát cắt
             cut_zoom = 1.08 if (idx % 2 == 1) else 1.18
             cut_speed = 1.16 if (idx % 2 == 1) else 1.22
+            # Dự phòng nguồn thô cho lát cắt tăng tốc (kẹp theo thực tế nếu range ngắn)
+            req_raw_dur = round(dur * cut_speed, 2)
 
-            # Nhảy cóc thời gian thật +4.5s..+8.0s giữa các lát cắt liên tiếp trong cùng cảnh gốc
-            next_jump_sec = 4.5 + round(((idx + 1) * 1.7) % 3.5, 2)
+            # Tính bước nhảy thích ứng (mặc định 4.5s..8.0s; co về >= 2.5s hoặc tịnh tiến tối đa nếu quỹ eo hẹp)
+            nominal_jump = 4.5 + round(((idx + 1) * 1.7) % 3.5, 2)
+            if affordable_jump >= nominal_jump:
+                step_jump = nominal_jump
+            elif affordable_jump >= 4.5:
+                step_jump = round(max(4.5, affordable_jump * 0.92), 2)
+            elif affordable_jump >= 2.5:
+                step_jump = round(max(2.5, affordable_jump * 0.90), 2)
+            else:
+                step_jump = round(max(0.2, affordable_jump * 0.80), 2)
 
-            if r_len <= dur:
-                cut_start = r_st
-                cut_end = min(r_en, r_st + dur)
+            r_i, cut_start = _find_next_usable_slot(dur, cur_pref_idx, last_used_idx, consec_count)
+
+            if r_i == -1:
+                # Hết sạch quỹ chưa dùng trên toàn bộ dải hiện tại: tuyệt đối không quay vòng lặp lại cùng mốc nguồn cũ
+                # Lấy thêm nếu còn phần dư nhỏ hoặc điều chỉnh mốc cuối chưa chạm
+                break
+
+            rc = range_cursors[r_i]
+            avail_here = rc["end"] - cut_start
+            # Khoảng thô tiêu thụ không vượt quá phần dư thực tại trong range này
+            raw_consume = min(avail_here, max(dur, req_raw_dur))
+            cut_dur = round(min(dur, avail_here), 2)
+            if cut_dur < dur and (dur - cut_dur) > 0.25:
+                # Chốt lát vừa tầm và bù phần còn thiếu từ dải kế tiếp (với lát tách <= 2.8s)
+                cut_start = round(cut_start, 2)
+                cut_end = round(min(rc["end"], cut_start + cut_dur), 2)
                 actual_dur = round(cut_end - cut_start, 2)
                 visual_cuts.append({
-                    "start": round(cut_start, 2),
-                    "end": round(cut_end, 2),
+                    "start": cut_start,
+                    "end": cut_end,
+                    "raw_end": round(min(rc["end"], cut_start + actual_dur * cut_speed), 2),
                     "duration": actual_dur,
                     "zoom": cut_zoom,
                     "speed": cut_speed
                 })
+                rc["cursor"] = rc["end"]  # Đánh dấu đã dùng cạn dải này, cấm quay lại!
                 rem_dur = round(dur - actual_dur, 2)
-                range_idx += 1
-                range_offset = 0.0
-                if rem_dur > 0.1:
-                    next_r = valid_ranges[range_idx % len(valid_ranges)]
-                    n_st = next_r["start"]
-                    n_en = next_r["end"]
-                    sub_cut_end = min(n_en, n_st + rem_dur)
+                next_i, n_start = _find_next_usable_slot(rem_dur, r_i + 1, r_i, 1)
+                if next_i != -1:
+                    nrc = range_cursors[next_i]
+                    sub_dur = round(min(rem_dur, nrc["end"] - n_start), 2)
+                    sub_end = round(n_start + sub_dur, 2)
                     visual_cuts.append({
-                        "start": round(n_st, 2),
-                        "end": round(sub_cut_end, 2),
-                        "duration": round(sub_cut_end - n_st, 2),
+                        "start": round(n_start, 2),
+                        "end": sub_end,
+                        "raw_end": round(min(nrc["end"], n_start + sub_dur * cut_speed), 2),
+                        "duration": sub_dur,
                         "zoom": cut_zoom,
                         "speed": cut_speed
                     })
-                    range_offset = rem_dur + next_jump_sec
-            else:
-                cut_start = r_st + range_offset
-                if cut_start + dur > r_en:
-                    range_idx += 1
-                    cur_r = valid_ranges[range_idx % len(valid_ranges)]
-                    r_st = cur_r["start"]
-                    r_en = cur_r["end"]
-                    range_offset = 0.0
-                    cut_start = r_st
+                    nrc["cursor"] = max(nrc["cursor"], n_start + sub_dur * cut_speed + step_jump)
+                    cur_pref_idx = next_i
+                    last_used_idx = next_i
+                    consec_count = 1
+                continue
 
-                cut_end = min(r_en, cut_start + dur)
-                visual_cuts.append({
-                    "start": round(cut_start, 2),
-                    "end": round(cut_end, 2),
-                    "duration": round(cut_end - cut_start, 2),
-                    "zoom": cut_zoom,
-                    "speed": cut_speed
-                })
-                range_offset += dur + next_jump_sec
-                if range_offset + dur > cur_r["len"]:
-                    range_idx += 1
-                    range_offset = 0.0
+            cut_start = round(cut_start, 2)
+            cut_end = round(min(rc["end"], cut_start + dur), 2)
+            raw_end = round(min(rc["end"], cut_start + raw_consume), 2)
+            actual_dur = round(cut_end - cut_start, 2)
+
+            visual_cuts.append({
+                "start": cut_start,
+                "end": cut_end,
+                "raw_end": raw_end,
+                "duration": actual_dur,
+                "zoom": cut_zoom,
+                "speed": cut_speed
+            })
+
+            # Tiến con trỏ về phía trước: đảm bảo nhảy cách ít nhất step_jump (>= 2.5s khi đủ quỹ) tính từ end/raw_end
+            remaining_cuts = max(1, k - idx - 1)
+            next_needed_here = slice_durations[idx + 1] if idx + 1 < k else dur
+            max_safe_jump = max(0.0, (rc["end"] - next_needed_here) - cut_end)
+            effective_jump = step_jump
+            if len(range_cursors) == 1 or rc["end"] - cut_end >= next_needed_here + step_jump:
+                # Luôn đảm bảo c_next["start"] - c_cur["end"] >= step_jump khi vẫn còn không gian phía trước
+                effective_jump = min(step_jump, max_safe_jump) if max_safe_jump > 0 else step_jump
+
+            next_cursor = cut_end + effective_jump
+            # Nếu vẫn còn chỗ cho lát đọc tốc độ cao không chạm vào lát kế tiếp, tịnh tiến ít nhất qua raw_end nếu không làm co quá ngưỡng 2.5s
+            if raw_end <= cut_end + effective_jump:
+                next_cursor = max(next_cursor, raw_end + min(0.5, max(0.0, max_safe_jump - effective_jump)))
+            rc["cursor"] = round(next_cursor, 2)
+
+            if r_i == last_used_idx:
+                consec_count += 1
+            else:
+                last_used_idx = r_i
+                consec_count = 1
+
+            # Sau mỗi max_consecutive_same_range lát liên tiếp hoặc hết chỗ trên dải này, chủ động xoay sang cảnh khác
+            if rc["cursor"] + min_cut_sec > rc["end"] or (consec_count >= max_consecutive_same_range and len(range_cursors) > 1):
+                cur_pref_idx = (r_i + 1) % len(range_cursors)
+            else:
+                cur_pref_idx = r_i
+
+        # Ghi nhận tất cả khoảng đã sử dụng vào used_intervals nếu caller truyền vào
+        if used_intervals is not None:
+            for vc in visual_cuts:
+                used_intervals.append((float(vc["start"]), float(vc.get("raw_end", vc["end"]))))
 
         return visual_cuts
 
@@ -479,6 +633,7 @@ class VoiceDrivenEditor:
         raw_events = []
         for sub in subtitles_data:
             text = re.sub(r"[\u4e00-\u9fff]+", "", sub.get("text", "")).strip()
+            text = re.sub(r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim", "Cool Mèo Phim", text, flags=re.IGNORECASE)
             text = re.sub(r"\s+", " ", text).strip()
             if not text:
                 continue
@@ -535,7 +690,7 @@ PlayResY: {profile.height}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: CoolStyle,{font_name},{fontsize},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0.5,0,1,2.0,1.0,5,20,20,20,1
+Style: CoolStyle,{font_name},{fontsize},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0.5,0,1,2.0,1.0,5,80,80,20,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -634,6 +789,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         print(f"[VoiceDrivenEditor] Kích hoạt hồ sơ: {profile.name} ({probe_info['width']}x{probe_info['height']})")
 
         # 2. Xử lý kịch bản, TTS và Lát cắt hình ảnh
+        from src.intelligence.review_writer import ReviewWriter
         processed_blocks = []
         all_cuts = []
         all_subtitles = []
@@ -643,35 +799,63 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         valid_blocks = [b for b in narration_blocks if b.get("script", "").strip()]
         num_valid = len(valid_blocks)
         pause_dur = 1.2 if num_valid > 1 else 0.0
-        buffer_pad_sec = 0.6
+        buffer_pad_sec = 0.7  # Đệm im lặng 0.6s-0.8s cuối câu kết trước Outro
+
+        # Xây dựng quỹ cảnh toàn chương từ mọi dải + dải an toàn bổ sung trên video nguồn
+        source_dur = float(probe_info.get("duration") or 0.0)
+        chapter_pool_ranges: List[Dict[str, float]] = []
+        for b in valid_blocks:
+            for cr in (b.get("source_clip_ranges") or []):
+                st_c = float(cr.get("start", 0.0))
+                en_c = float(cr.get("end", 0.0))
+                if en_c - st_c >= 2.0:
+                    chapter_pool_ranges.append({"start": st_c, "end": en_c, "len": en_c - st_c})
+        if source_dur > 45.0:
+            safe_s = min(35.0, source_dur * 0.12)
+            safe_e = max(safe_s + 10.0, source_dur - min(35.0, source_dur * 0.12))
+            for chunk_s in range(int(safe_s), int(safe_e) - 6, 15):
+                c_end = min(safe_e, float(chunk_s + 14))
+                if c_end - chunk_s >= 4.0:
+                    chapter_pool_ranges.append({"start": float(chunk_s), "end": round(c_end, 2), "len": round(c_end - chunk_s, 2)})
+
+        used_intervals: List[Tuple[float, float]] = []
+        prev_script_text = ""
 
         for idx, block in enumerate(valid_blocks):
-            script_text = block.get("script", "").strip()
+            raw_script = block.get("script", "").strip()
+            script_text = ReviewWriter.deduplicate_seam_overlap(prev_script_text, raw_script)
+            if not script_text:
+                script_text = ReviewWriter.deduplicate_stuttered_words(raw_script)
+            prev_script_text = script_text
             clip_ranges = block.get("source_clip_ranges", [])
             is_first = (idx == 0)
             is_last = (idx == num_valid - 1)
 
             # Nghỉ thở tự nhiên 1.2s giữa các khối kịch bản (trừ khối đầu tiên)
             b_pause = 0.0 if is_first else pause_dur
-            # Khoảng đệm 0.6s cuối thân phim để câu cuối vang trọn vẹn trước Outro (chỉ khối cuối)
+            # Khoảng đệm 0.7s (trong ngưỡng 0.6s-0.8s) sau câu cuối để câu chốt vang trọn vẹn trước Outro
             b_pad = buffer_pad_sec if is_last else 0.0
 
             # 1. Tạo audio giọng đọc cho block kèm timestamps từng câu
             time.sleep(1.5)
             block_audio_file = str(tmp_path / f"voice_block_{idx}.mp3")
             t_audio, sent_timings = TTSEngine.synthesize_with_timestamps(script_text, block_audio_file)
+            measured_audio = TTSEngine.get_audio_duration(block_audio_file)
+            if measured_audio > 0:
+                t_audio = max(t_audio, measured_audio)
             if t_audio <= 0:
                 raise RuntimeError(f"LỖI TTS: Không thể tạo audio cho khối #{idx}: '{script_text[:40]}...'. Dừng job để sửa kết nối, tuyệt đối không dùng audio giả!")
 
             total_voice_duration += t_audio
 
-            # 2. Xử lý audio pause đệm giữa các cảnh (nếu có)
+            # 2. Xử lý audio pause đệm giữa các cảnh (tạo MP3 đồng chuẩn 48kHz stereo để concat sạch 100%)
             if b_pause > 0:
                 pause_mp3 = str(tmp_path / f"voice_pause_{idx}.mp3")
                 subprocess.run([
                     "ffmpeg", "-nostdin", "-y", "-f", "lavfi",
                     "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
                     "-t", str(b_pause),
+                    "-c:a", "libmp3lame", "-ar", "48000", "-ac", "2", "-b:a", "192k",
                     pause_mp3
                 ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 processed_blocks.append({
@@ -690,13 +874,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 "cuts": []
             })
 
-            # Nếu là khối cuối, thêm đệm âm thanh 0.6s trước Outro
+            # Nếu là khối cuối, thêm đệm im lặng 0.7s trước Outro
             if b_pad > 0:
                 pad_mp3 = str(tmp_path / "voice_pad_final.mp3")
                 subprocess.run([
                     "ffmpeg", "-nostdin", "-y", "-f", "lavfi",
                     "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
                     "-t", str(b_pad),
+                    "-c:a", "libmp3lame", "-ar", "48000", "-ac", "2", "-b:a", "192k",
                     pad_mp3
                 ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 processed_blocks.append({
@@ -707,22 +892,29 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     "cuts": []
                 })
 
-            # 3. Tính tổng thời lượng hình ảnh cho khối này (khớp chính xác thời lượng audio)
+            # 3. Tính tổng thời lượng hình ảnh cho khối này (khớp chính xác thời lượng audio + pad)
             t_visual_needed = round(b_pause + t_audio + b_pad, 2)
 
-            # Cắt lát hình ảnh 3-6s TỪ CHÍNH source_clip_ranges CỦA KHỐI NÀY
-            cuts = cls.slice_visual_to_audio(t_visual_needed, clip_ranges)
+            # Cắt lát hình ảnh không lặp cảnh (No-Loop) kèm quỹ chapter_pool_ranges & used_intervals
+            cuts = cls.slice_visual_to_audio(
+                t_visual_needed,
+                clip_ranges,
+                chapter_pool_ranges=chapter_pool_ranges,
+                used_intervals=used_intervals
+            )
             all_cuts.extend(cuts)
 
-            # 4. Tạo dữ liệu phụ đề: Bắt đầu sau khoảng pause đệm
+            # 4. Tạo dữ liệu phụ đề: Bắt đầu sau khoảng pause đệm, không cắt sớm trước hết câu
             sub_start_base = current_timeline + b_pause
             if sent_timings:
                 for st in sent_timings:
                     all_subtitles.append({
                         "start": sub_start_base + st["start_sec"],
-                        "end": sub_start_base + st["end_sec"],
+                        "end": sub_start_base + max(st["end_sec"], st.get("duration", 0.0) + st["start_sec"]),
                         "text": st["text"]
                     })
+                if all_subtitles:
+                    all_subtitles[-1]["end"] = max(all_subtitles[-1]["end"], sub_start_base + t_audio)
             else:
                 all_subtitles.append({
                     "start": sub_start_base,
@@ -741,7 +933,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             print("[VoiceDrivenEditor] Không có khối nội dung nào để dựng.")
             return False
 
-        # 3. Ghép nối toàn bộ audio giọng đọc thành 1 file duy nhất
+        # 3. Ghép nối toàn bộ audio giọng đọc (re-encode đồng bộ 48kHz stereo để tránh lỗi mối nối & lệch PTS)
         concat_audio_txt = str(tmp_path / "audio_concat.txt")
         full_voice_path = str(tmp_path / "full_voice_track.mp3")
         with open(concat_audio_txt, "w", encoding="utf-8") as f:
@@ -751,11 +943,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         subprocess.run([
             "ffmpeg", "-nostdin", "-y", "-f", "concat", "-safe", "0",
-            "-i", concat_audio_txt, "-c", "copy", full_voice_path
+            "-i", concat_audio_txt,
+            "-af", "aresample=48000:async=1,aformat=channel_layouts=stereo",
+            "-c:a", "libmp3lame", "-ar", "48000", "-ac", "2", "-b:a", "192k",
+            full_voice_path
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         # 4. Cắt và nối các lát cắt hình ảnh từ phim gốc với Lá Chắn Bản Quyền Lớp 1 & Lớp 2
         from src.video.copyright_shield import CopyrightShield
+
+        # Kính mờ tiền zoom trên ảnh thô (width x height) che 70%..88% bề rộng 100%, tránh tint đen lệch khi zoom
+        raw_sub_y = round((profile.height * 0.69) / 2) * 2
+        raw_sub_h = round((profile.height * 0.19) / 2) * 2
 
         sliced_video_clips = []
         for c_idx, cut in enumerate(all_cuts):
@@ -764,25 +963,28 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             c_dur = cut["duration"]
             c_zoom = cut.get("zoom", 1.08 if (c_idx % 2 == 1) else 1.18)
             c_speed = cut.get("speed", 1.16 if (c_idx % 2 == 1) else 1.22)
+            raw_read_dur = round(c_dur * c_speed + 0.15, 3)
 
-            # Lớp 1 (hflip + speed luân phiên) + Lớp 2 (kính mờ che sub Trung TRƯỚC zoom) + Zoom lát
+            # Lớp 1 (hflip + speed luân phiên) + Lớp 2 (blur che kín sub Trung TRƯỚC zoom) + Zoom lát
             cut_filter = CopyrightShield.get_cut_filter(
                 width=profile.width,
                 height=profile.height,
-                frosted_glass_y=profile.frosted_glass_y,
-                frosted_glass_h=profile.frosted_glass_h,
-                frosted_glass_w=profile.frosted_glass_w,
+                frosted_glass_y=raw_sub_y,
+                frosted_glass_h=raw_sub_h,
+                frosted_glass_w=profile.width,
                 zoom_ratio=c_zoom,
-                speed_factor=c_speed
+                speed_factor=c_speed,
+                apply_dark_tint=False
             )
 
             cmd_cut = [
                 "ffmpeg", "-nostdin", "-y",
                 "-ss", str(c_start),
-                "-t", str(c_dur),
+                "-t", str(raw_read_dur),
                 "-i", source_video,
                 "-filter_complex", cut_filter,
                 "-map", "[v_out]",
+                "-t", f"{c_dur:.3f}",
                 "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22",
                 "-an",
                 clip_out
@@ -814,6 +1016,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 "ffmpeg", "-nostdin", "-y", "-t", str(current_timeline), "-i", source_video,
                 "-c", "copy", raw_stitched_video
             ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        # Khóa chống cắt cụt cuối thân phim: đảm bảo video hình luôn >= tổng thời lượng audio + pad
+        actual_full_voice_dur = TTSEngine.get_audio_duration(full_voice_path)
+        actual_raw_vid_dur = 0.0
+        try:
+            actual_raw_vid_dur = cls.probe_video(raw_stitched_video).get("duration", 0.0)
+        except Exception:
+            pass
+        if actual_full_voice_dur > 0 and actual_raw_vid_dur > 0 and actual_raw_vid_dur < actual_full_voice_dur + 0.05:
+            missing_dur = round((actual_full_voice_dur + 0.15) - actual_raw_vid_dur, 2)
+            padded_visual = str(tmp_path / "raw_visual_padded.mp4")
+            res_pad = subprocess.run([
+                "ffmpeg", "-nostdin", "-y", "-i", raw_stitched_video,
+                "-vf", f"tpad=stop_mode=clone:stop_duration={missing_dur:.2f}",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "22", "-an", padded_visual
+            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if res_pad.returncode == 0 and os.path.exists(padded_visual) and os.path.getsize(padded_visual) > 5000:
+                raw_stitched_video = padded_visual
 
         # 5. Tạo file phụ đề ASS chuẩn theo Profile
         ass_sub_path = str(tmp_path / "subtitles_profile.ass")

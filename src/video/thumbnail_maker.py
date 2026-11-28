@@ -238,28 +238,16 @@ class ThumbnailMaker:
 
     @classmethod
     def parse_layers_from_title(cls, catchy_title: str) -> Dict[str, str]:
-        """Tự động phân tách tiêu đề thành 3 tầng nếu không có sẵn layers từ AI."""
+        """
+        Tổ hợp tiêu đề 3 tầng trọn vẹn ngữ nghĩa nếu chưa có sẵn layers từ AI.
+        TUYỆT ĐỐI KHÔNG chặt xé cụm từ gốc thành các mảnh 1 từ vô nghĩa.
+        """
         clean = cls.clean_catchy_title(catchy_title)
-        words = clean.split()
-        if len(words) <= 2:
-            return {
-                "line1_red_brush": "TRỌN BỘ FULL",
-                "line2_big_yellow": clean,
-                "line3_yellow_block": "KỊCH TÍNH NGHẸT THỞ!"
-            }
-        elif len(words) == 3:
-            return {
-                "line1_red_brush": words[0],
-                "line2_big_yellow": words[1],
-                "line3_yellow_block": words[2] + " ĐỈNH CAO!"
-            }
-        else:
-            mid = (len(words) + 1) // 2
-            return {
-                "line1_red_brush": words[0],
-                "line2_big_yellow": " ".join(words[1:mid]),
-                "line3_yellow_block": " ".join(words[mid:]) + "!"
-            }
+        return {
+            "line1_red_brush": "TRỌN BỘ FULL",
+            "line2_big_yellow": clean,
+            "line3_yellow_block": "KỊCH TÍNH NGHẸT THỞ!"
+        }
 
     @classmethod
     def render_horizontal_thumbnail(
@@ -283,16 +271,17 @@ class ThumbnailMaker:
         sw, sh = target_w * scale, target_h * scale  # 2560 x 1440
         max_block_w = int(580 * scale)  # Tối đa 580px tại 1x (1160px tại 2x) trên nửa phải
 
-        # 1. Chuẩn bị ảnh nền 2560x1440
+        # 1. Chuẩn bị ảnh nền sạch 2560x1440 (chỉ cân chỉnh sáng/nét nhẹ trên ảnh gốc)
         if bg_image:
             final_bg = bg_image.convert("RGBA").resize((sw, sh), Image.Resampling.LANCZOS)
         else:
-            final_bg = GeminiClient.generate_cinematic_thumbnail_bg(
-                story_bible={},
-                reference_frame_path=source_frame_path,
-                aspect_ratio="16:9",
-                face_cx_ratio=face_cx_ratio
-            ).resize((sw, sh), Image.Resampling.LANCZOS)
+            final_bg = cls.prepare_clean_background(
+                source_frame_path=source_frame_path,
+                target_w=target_w,
+                target_h=target_h,
+                face_cx_ratio=face_cx_ratio,
+                scale=scale
+            )
 
         font_path = cls.get_display_font_path()
         avatar_path = str(ASSETS_DIR / "avatar.png")
@@ -465,6 +454,78 @@ class ThumbnailMaker:
         return output_path
 
     @classmethod
+    def resolve_clean_video_source(
+        cls,
+        video_path: str,
+        raw_video_path: Optional[str] = None
+    ) -> str:
+        """
+        Ưu tiên nguồn video gốc sạch chưa gắn lá chắn/logo (raw_ep_001.mp4 / first_ep_for_thumb.mp4)
+        để trích frame thumbnail không dính logo góc và khung lồng 80% mờ.
+        """
+        candidates = []
+        if raw_video_path:
+            candidates.append(Path(raw_video_path))
+        if video_path:
+            vp = Path(video_path)
+            p_dir = vp.parent
+            candidates.extend([
+                p_dir / "raw_ep_001.mp4",
+                p_dir / "first_ep_for_thumb.mp4",
+                p_dir / "clean_raw_for_thumb.mp4",
+            ])
+        for cand in candidates:
+            try:
+                if cand.exists() and cand.is_file() and cand.stat().st_size > 2048:
+                    return str(cand)
+            except Exception:
+                continue
+        return video_path
+
+    @classmethod
+    def prepare_clean_background(
+        cls,
+        source_frame_path: str,
+        target_w: int,
+        target_h: int,
+        face_cx_ratio: float = 0.5,
+        scale: int = 2
+    ) -> Image.Image:
+        """
+        Chuẩn bị ảnh nền trực tiếp từ khung hình gốc sạch:
+        - Crop đúng trọng tâm khuôn mặt nhân vật với độ phân giải sw x sh.
+        - Chỉ cân chỉnh sáng (+4%), tương phản (+6%), màu (+8%) và độ nét (+15%) nhẹ nhàng,
+          giữ nguyên ảnh gốc sắc nét để vẽ chữ 3 tầng.
+        """
+        from PIL import ImageEnhance, ImageOps
+        sw, sh = target_w * scale, target_h * scale
+        if not source_frame_path or not os.path.exists(source_frame_path):
+            return Image.new("RGBA", (sw, sh), (25, 28, 38, 255))
+
+        img = Image.open(source_frame_path).convert("RGB")
+        iw, ih = img.size
+        target_ratio = sw / float(sh)
+        src_ratio = iw / float(ih)
+
+        if src_ratio > target_ratio:
+            # Nguồn rộng hơn đích -> crop ngang giữ quanh mặt nhân vật
+            crop_h = ih
+            crop_w = int(round(ih * target_ratio))
+            cx = int(round(iw * max(0.15, min(0.85, face_cx_ratio))))
+            x1 = max(0, min(iw - crop_w, cx - crop_w // 2))
+            cropped = img.crop((x1, 0, x1 + crop_w, crop_h)).resize((sw, sh), Image.Resampling.LANCZOS)
+        else:
+            # Nguồn cao hơn hoặc cùng tỷ lệ -> ImageOps.fit ưu tiên giữ phần trên/khuôn mặt
+            cropped = ImageOps.fit(img, (sw, sh), method=Image.Resampling.LANCZOS, centering=(face_cx_ratio, 0.28))
+
+        # Cân chỉnh sáng / tương phản / nét nhẹ nhàng
+        cropped = ImageEnhance.Brightness(cropped).enhance(1.04)
+        cropped = ImageEnhance.Contrast(cropped).enhance(1.06)
+        cropped = ImageEnhance.Color(cropped).enhance(1.08)
+        cropped = ImageEnhance.Sharpness(cropped).enhance(1.15)
+        return cropped.convert("RGBA")
+
+    @classmethod
     def render_vertical_thumbnail(
         cls,
         source_frame_path: str,
@@ -476,8 +537,8 @@ class ThumbnailMaker:
     ) -> str:
         """
         Render Thumbnail Dọc 720x1280 (chuẩn tỷ lệ 9:16 Shorts/TikTok).
-        - Nền: Ảnh AI điện ảnh 9:16 (hoặc Cinematic Color Grading fallback).
-        - Phía dưới (y=62%..93%): Khối chữ 3 tầng nghiêng +5.5° căn giữa cân đối.
+        - Nền: Ảnh gốc sạch được cân chỉnh sáng/nét nhẹ, crop quanh gương mặt nhân vật.
+        - Phía dưới (y=62%..93%): Khối chữ 3 tầng nghiêng +5.5° tự động co font_size, không cắt từ.
         - Góc trên: Avatar tròn + Huy hiệu FULL sang trọng.
         """
         target_w, target_h = 720, 1280
@@ -485,16 +546,17 @@ class ThumbnailMaker:
         sw, sh = target_w * scale, target_h * scale  # 1440 x 2560
         max_block_w = int(600 * scale)  # Tối đa 600px tại 1x (1200px tại 2x = 83.3% bề rộng)
 
-        # 1. Chuẩn bị ảnh nền 1440x2560
+        # 1. Chuẩn bị ảnh nền sạch 1440x2560 (cân chỉnh sáng/nét nhẹ từ ảnh gốc)
         if bg_image:
             final_bg = bg_image.convert("RGBA").resize((sw, sh), Image.Resampling.LANCZOS)
         else:
-            final_bg = GeminiClient.generate_cinematic_thumbnail_bg(
-                story_bible={},
-                reference_frame_path=source_frame_path,
-                aspect_ratio="9:16",
-                face_cx_ratio=face_cx_ratio
-            ).resize((sw, sh), Image.Resampling.LANCZOS)
+            final_bg = cls.prepare_clean_background(
+                source_frame_path=source_frame_path,
+                target_w=target_w,
+                target_h=target_h,
+                face_cx_ratio=face_cx_ratio,
+                scale=scale
+            )
 
         # 1b. Xóa sạch 100% vệt chữ Hán y=760..980px (59%..77% chiều cao) với feather 35px
         blur_y1 = int(760 * scale)
@@ -535,13 +597,13 @@ class ThumbnailMaker:
         bh = int(550 * scale)
         block = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
 
-        # --- TẦNG 1: Vệt cọ đỏ + chữ trắng ---
+        # --- TẦNG 1: Vệt cọ đỏ + chữ trắng (Tự động co font_size nếu chuỗi dài, tuyệt đối không chặt từ) ---
         f1_size = 50 * scale
         f1 = ImageFont.truetype(font_path, f1_size)
         b1_bbox = f1.getbbox(l1_text)
         t1_w = b1_bbox[2] - b1_bbox[0]
         br1_w = int(t1_w * 1.25) + int(45 * scale)
-        while (br1_w > bw - int(40 * scale)) and f1_size > 26 * scale:
+        while (br1_w > bw - int(30 * scale)) and f1_size > 16 * scale:
             f1_size -= 2 * scale
             f1 = ImageFont.truetype(font_path, f1_size)
             b1_bbox = f1.getbbox(l1_text)
@@ -569,12 +631,12 @@ class ThumbnailMaker:
         p1_y = int(15 * scale)
         block.paste(t1_canvas, (p1_x, p1_y), t1_canvas)
 
-        # --- TẦNG 2: Chữ vàng chanh cực lớn ---
+        # --- TẦNG 2: Chữ vàng chanh cực lớn (tự co font_size để vừa khung, không cắt bỏ từ) ---
         f2_size = 85 * scale
         f2 = ImageFont.truetype(font_path, f2_size)
         b2_bbox = f2.getbbox(l2_text)
         t2_w = b2_bbox[2] - b2_bbox[0]
-        while (t2_w + int(30 * scale) > bw - int(30 * scale)) and f2_size > 42 * scale:
+        while (t2_w + int(30 * scale) > bw - int(20 * scale)) and f2_size > 22 * scale:
             f2_size -= 2 * scale
             f2 = ImageFont.truetype(font_path, f2_size)
             b2_bbox = f2.getbbox(l2_text)
@@ -605,7 +667,7 @@ class ThumbnailMaker:
         f3_size = (48 if len(l3_lines) == 1 else 40) * scale
         f3 = ImageFont.truetype(font_path, f3_size)
         max_w3 = max([f3.getbbox(ln)[2] - f3.getbbox(ln)[0] for ln in l3_lines])
-        while (max_w3 + int(50 * scale) > bw - int(30 * scale)) and f3_size > 24 * scale:
+        while (max_w3 + int(50 * scale) > bw - int(20 * scale)) and f3_size > 16 * scale:
             f3_size -= 2 * scale
             f3 = ImageFont.truetype(font_path, f3_size)
             max_w3 = max([f3.getbbox(ln)[2] - f3.getbbox(ln)[0] for ln in l3_lines])
@@ -692,30 +754,28 @@ class ThumbnailMaker:
         tmp_dir: str,
         skip_ranges: Optional[List[Dict[str, Any]]] = None,
         story_bible: Optional[Dict[str, Any]] = None,
-        layers: Optional[Dict[str, str]] = None
+        layers: Optional[Dict[str, str]] = None,
+        raw_video_path: Optional[str] = None
     ) -> Tuple[str, str]:
-        """Tạo trọn bộ 2 phiên bản Thumbnail chất lượng cao theo từng tỷ lệ riêng biệt."""
-        best_frame_path, face_cx_ratio = cls.select_best_frame_with_ai(video_path, tmp_dir, skip_ranges=skip_ranges)
+        """Tạo trọn bộ 2 phiên bản Thumbnail chất lượng cao từ video gốc sạch."""
+        clean_source = cls.resolve_clean_video_source(video_path, raw_video_path=raw_video_path)
+        best_frame_path, face_cx_ratio = cls.select_best_frame_with_ai(clean_source, tmp_dir, skip_ranges=skip_ranges)
 
-        # Sinh ảnh nền điện ảnh bằng AI (kèm fallback Cinematic Color Grading)
-        bg_h = None
-        bg_v = None
-        if story_bible:
-            try:
-                bg_h = GeminiClient.generate_cinematic_thumbnail_bg(
-                    story_bible=story_bible,
-                    reference_frame_path=best_frame_path,
-                    aspect_ratio="16:9",
-                    face_cx_ratio=face_cx_ratio
-                )
-                bg_v = GeminiClient.generate_cinematic_thumbnail_bg(
-                    story_bible=story_bible,
-                    reference_frame_path=best_frame_path,
-                    aspect_ratio="9:16",
-                    face_cx_ratio=face_cx_ratio
-                )
-            except Exception as e_bg:
-                print(f"[ThumbnailMaker] Lỗi sinh background: {e_bg}")
+        # Chỉ cân chỉnh sáng/nét nhẹ trên khung hình gốc sạch rồi mới vẽ chữ 3 tầng
+        bg_v = cls.prepare_clean_background(
+            source_frame_path=best_frame_path,
+            target_w=720,
+            target_h=1280,
+            face_cx_ratio=face_cx_ratio,
+            scale=2
+        )
+        bg_h = cls.prepare_clean_background(
+            source_frame_path=best_frame_path,
+            target_w=1280,
+            target_h=720,
+            face_cx_ratio=face_cx_ratio,
+            scale=2
+        )
 
         # 1. Thumbnail Dọc (Shorts/TikTok) với Face-Centered Crop & 3 Tầng Vệt Cọ
         cls.render_vertical_thumbnail(

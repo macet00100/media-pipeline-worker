@@ -32,26 +32,33 @@ class CopyrightShield:
         frosted_glass_h: int,
         frosted_glass_w: int,
         zoom_ratio: float = 1.08,
-        speed_factor: float = 1.18
+        speed_factor: float = 1.18,
+        apply_dark_tint: bool = True
     ) -> str:
         """
         Bộ lọc xử lý từng lát cắt hình ảnh:
         - Lật gương (hflip) + tăng tốc xen kẽ 1.15x - 1.25x (setpts=PTS/{speed_factor})
-        - Che sub Trung TRƯỚC KHI zoom (boxblur=22:3 + tint đen 35%)
+        - Che sub Trung TRƯỚC KHI zoom (boxblur=24:3 + tùy chọn tint đen)
         - Phóng zoom_ratio (1.08x hoặc 1.18x) và crop tâm về đúng kích thước chuẩn.
         """
         zoom_w = round(width * zoom_ratio / 2) * 2
         zoom_h = round(height * zoom_ratio / 2) * 2
+        glass_y = max(0, min(height - 2, round(frosted_glass_y / 2) * 2))
+        glass_h = max(2, min(height - glass_y, round(frosted_glass_h / 2) * 2))
+        glass_w = max(2, min(width, round(frosted_glass_w / 2) * 2))
+        tint_filter = (
+            f",drawbox=x=0:y=0:w={glass_w}:h={glass_h}:color=black@0.35:t=fill"
+            if apply_dark_tint else ""
+        )
 
         filters = (
             f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
             f"crop={width}:{height},setsar=1,fps={Settings.VIDEO_FPS},"
             f"hflip,setpts=PTS/{speed_factor:.2f}[v_hf];"
             f"[v_hf]split=2[v_base][v_sub];"
-            f"[v_sub]crop={frosted_glass_w}:{frosted_glass_h}:0:{frosted_glass_y},"
-            f"boxblur=22:3,"
-            f"drawbox=x=0:y=0:w={frosted_glass_w}:h={frosted_glass_h}:color=black@0.35:t=fill[v_glass];"
-            f"[v_base][v_glass]overlay=0:{frosted_glass_y}[v_masked];"
+            f"[v_sub]crop={glass_w}:{glass_h}:0:{glass_y},"
+            f"boxblur=24:3{tint_filter}[v_glass];"
+            f"[v_base][v_glass]overlay=0:{glass_y}[v_masked];"
             f"[v_masked]scale={zoom_w}:{zoom_h}:flags=lanczos,"
             f"crop={width}:{height}[v_out]"
         )
@@ -72,14 +79,21 @@ class CopyrightShield:
         """
         Bộ lọc ghép thân phim hoàn thiện (Lớp 3 + Lớp 4) chống Meta Rights Manager:
         - Lớp 3: Nền mờ động sâu (boxblur=32:4 + tối 50%) + Khung lồng thật 80% (78-82%) ở giữa.
+                 Dải kính mờ che phụ đề được tính theo hệ tọa độ thực của khung lồng 80%
+                 (phủ kín 70%-86% chiều cao khung phim gốc bên trong 576x1024).
                  Khung lồng có viền kép tương phản rõ nét: viền ngoài tối (black@0.70:t=4) + viền trong sáng (white@0.45:t=2).
                  Biến đổi điện ảnh (contrast 1.10, saturation 1.16, gamma 1.04) + nhiễu hạt phim (noise=alls=5:allf=t).
-        - Lớp 4: Logo Mèo Thần Tài (32, 32) + Phụ đề ASS tiếng Việt xuôi chiều sắc nét.
+        - Lớp 4: Logo Mèo Thần Tài (32, 32) + Phụ đề ASS tiếng Việt căn giữa trọng tâm dải kính mờ mới.
         """
         inner_w = round(width * inset_ratio / 2) * 2
         inner_h = round(height * inset_ratio / 2) * 2
         inner_x = (width - inner_w) // 2
         inner_y = (height - inner_h) // 2
+
+        # Tọa độ thực trong khung lồng 80% (576x1024 -> y_rel=712..892, h=180; 1024x576 -> y_rel=400..500, h=100)
+        fg_glass_y = round((inner_h * 0.695) / 2) * 2
+        fg_glass_h = round((inner_h * 0.176) / 2) * 2
+        fg_glass_h = max(2, min(inner_h - fg_glass_y, fg_glass_h))
 
         filters = (
             f"[0:v]split=2[v_in_bg][v_in_fg];"
@@ -87,6 +101,10 @@ class CopyrightShield:
             f"boxblur=32:4,drawbox=x=0:y=0:w={width}:h={height}:color=black@0.50:t=fill[v_bg];"
             f"[v_in_fg]scale={inner_w}:{inner_h}:flags=lanczos,"
             f"eq=contrast=1.10:saturation=1.16:gamma=1.04,noise=alls=5:allf=t,"
+            f"split=2[v_fg_base][v_fg_sub];"
+            f"[v_fg_sub]crop={inner_w}:{fg_glass_h}:0:{fg_glass_y},"
+            f"boxblur=24:3,drawbox=x=0:y=0:w={inner_w}:h={fg_glass_h}:color=black@0.42:t=fill[v_fg_glass];"
+            f"[v_fg_base][v_fg_glass]overlay=0:{fg_glass_y},"
             f"drawbox=x=0:y=0:w={inner_w}:h={inner_h}:color=black@0.70:t=4,"
             f"drawbox=x=4:y=4:w={inner_w-8}:h={inner_h-8}:color=white@0.45:t=2[v_fg];"
             f"[v_bg][v_fg]overlay={inner_x}:{inner_y}[v_shielded];"

@@ -172,7 +172,7 @@ def sanitize_narration_blocks(
 
         clean_blocks.append({
             "block_index": idx,
-            "script": script_text,
+            "script": ReviewWriter.deduplicate_stuttered_words(script_text),
             "source_clip_ranges": clean_ranges
         })
 
@@ -185,6 +185,7 @@ def sanitize_narration_blocks(
 
     if is_last_ep and clean_blocks:
         clean_blocks[-1]["script"] = re.sub(r"(?:hẹn gặp lại ở tập tiếp theo|đón xem tập tiếp theo).*$", "", clean_blocks[-1]["script"], flags=re.IGNORECASE).strip()
+        ReviewWriter.ensure_complete_closing_sentence(clean_blocks, is_last=True)
         if not re.search(r"đăng ký kênh Cool Mèo Phim", clean_blocks[-1]["script"], re.IGNORECASE):
             clean_blocks[-1]["script"] = clean_blocks[-1]["script"] + " Hãy bấm like và đăng ký kênh Cool Mèo Phim để đón xem những bộ phim hấp dẫn tiếp theo nhé."
     elif not is_last_ep and clean_blocks:
@@ -192,6 +193,7 @@ def sanitize_narration_blocks(
             b["script"] = re.sub(r"Hãy bấm like và đăng ký kênh.*$", "", b["script"], flags=re.IGNORECASE).strip()
             b["script"] = re.sub(r"hẹn gặp lại ở tập tiếp theo.*$", "", b["script"], flags=re.IGNORECASE).strip()
             b["script"] = re.sub(r"đón xem tập tiếp theo.*$", "", b["script"], flags=re.IGNORECASE).strip()
+            ReviewWriter.ensure_complete_closing_sentence([b], is_last=True)
 
     return clean_blocks
 
@@ -227,6 +229,8 @@ def process_drama_voice_driven(
     checkpoints_dir = TMP_DIR / f"checkpoint_{movie_id}"
     checkpoints_dir.mkdir(parents=True, exist_ok=True)
     progress_file = checkpoints_dir / "progress.json"
+    first_ep_raw_for_thumb = str(checkpoints_dir / "raw_ep_001.mp4")
+    fallback_raw_for_thumb = str(checkpoints_dir / "first_ep_for_thumb.mp4")
 
     progress_data = {
         "series_id": movie_id,
@@ -275,18 +279,23 @@ def process_drama_voice_driven(
             is_physical_first = (ep_idx == 1)
             is_physical_last = (ep_idx == total_episodes)
 
-            first_ep_raw_for_thumb = str(checkpoints_dir / "first_ep_for_thumb.mp4")
+            first_ep_raw_for_thumb = str(checkpoints_dir / "raw_ep_001.mp4")
             raw_ep_video = str(work_tmp / f"raw_ep_{ep_idx:03d}.mp4")
-            if is_physical_first and os.path.exists(first_ep_raw_for_thumb) and os.path.getsize(first_ep_raw_for_thumb) > 1000000:
-                print(f"[CHECKPOINT HIT] Tái sử dụng file raw đã tải sẵn: {first_ep_raw_for_thumb}")
+            if is_physical_first and os.path.exists(first_ep_raw_for_thumb) and os.path.getsize(first_ep_raw_for_thumb) > 500000:
+                print(f"[CHECKPOINT HIT] Tái sử dụng file raw sạch đã lưu: {first_ep_raw_for_thumb}")
                 shutil.copy2(first_ep_raw_for_thumb, raw_ep_video)
+            elif is_physical_first and os.path.exists(fallback_raw_for_thumb) and os.path.getsize(fallback_raw_for_thumb) > 500000:
+                print(f"[CHECKPOINT HIT] Tái sử dụng file raw backup đã lưu: {fallback_raw_for_thumb}")
+                shutil.copy2(fallback_raw_for_thumb, raw_ep_video)
             else:
                 print(f"\n--- [TẬP {ep_idx}/{total_episodes}] Đang tải tập phim gốc ---")
                 dl_ok = Downloader.download_episode(ep_url, raw_ep_video, max_duration_sec=7200)
                 if not dl_ok or not os.path.exists(raw_ep_video):
                     raise RuntimeError(f"Tải tập #{ep_idx} thất bại từ: {ep_url}")
-                if is_physical_first and not os.path.exists(first_ep_raw_for_thumb):
+                if is_physical_first and not os.path.exists(first_ep_raw_for_thumb) and os.path.exists(raw_ep_video):
                     shutil.copy2(raw_ep_video, first_ep_raw_for_thumb)
+                if not os.path.exists(fallback_raw_for_thumb) and os.path.exists(raw_ep_video) and os.path.getsize(raw_ep_video) > 500000:
+                    shutil.copy2(raw_ep_video, fallback_raw_for_thumb)
 
             probe_info = VoiceDrivenEditor.probe_video(raw_ep_video)
             profile = probe_info["profile"]
@@ -558,7 +567,18 @@ def process_drama_voice_driven(
 
         thumb_v = str(package_dir / "thumbnail.jpg")
         thumb_h = str(package_dir / "thumbnail_horizontal.jpg")
-        thumb_video_src = first_ep_raw_for_thumb if (first_ep_raw_for_thumb and os.path.exists(first_ep_raw_for_thumb)) else final_video_path
+        raw_thumb_candidates = [
+            first_ep_raw_for_thumb,
+            str(checkpoints_dir / "raw_ep_001.mp4"),
+            fallback_raw_for_thumb,
+            str(checkpoints_dir / "first_ep_for_thumb.mp4"),
+        ]
+        clean_raw_thumb_src = next(
+            (p for p in raw_thumb_candidates if p and os.path.exists(p) and os.path.getsize(p) > 50000),
+            None
+        )
+        thumb_video_src = clean_raw_thumb_src if clean_raw_thumb_src else final_video_path
+        print(f"[Thumbnail] Nguồn trích frame sạch: {thumb_video_src}")
 
         ThumbnailMaker.generate_thumbnails(
             video_path=thumb_video_src,

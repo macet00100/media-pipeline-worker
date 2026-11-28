@@ -200,18 +200,10 @@ class SEOGenerator:
         }
         Bắt buộc bám sát 100% thể loại thật (Single Source of Truth), cấm lẫn lộn từ khóa thể loại khác.
         """
-        def _clamp_line(text: str, max_words: int, max_chars: int) -> str:
-            cleaned = re.sub(r"\s+", " ", text).strip()
-            words = cleaned.split()
-            if len(words) > max_words:
-                words = words[:max_words]
-            res = " ".join(words)
-            while len(res) > max_chars and len(words) > 1:
-                words.pop()
-                res = " ".join(words)
-            if len(res) > max_chars:
-                res = res[:max_chars].strip()
-            return res
+        def _clean_complete_phrase(text: str) -> str:
+            """Chuẩn hóa khoảng trắng và dấu ngoặc thừa, TUYỆT ĐỐI KHÔNG chặt bỏ từ giữa cụm."""
+            cleaned = re.sub(r"\s+", " ", (text or "")).strip()
+            return cleaned.strip(" |:\"'«»")
 
         # Xác định thể loại chuẩn xác
         if not genre:
@@ -236,9 +228,10 @@ class SEOGenerator:
                     f"- TUYỆT ĐỐI CẤM dùng từ ngữ thuộc thể loại khác. "
                     f"(Ví dụ: Phim Hiện đại / Đô thị TUYỆT ĐỐI CẤM dùng 'XUYÊN KHÔNG', 'CUNG ĐÌNH', 'HOÀNG ĐẾ', 'VƯƠNG PHI', 'LÃNH CUNG', 'DI NƯƠNG').\n\n"
                     f"QUY TẮC ĐỘ DÀI & ĐA DẠNG BẮT BUỘC:\n"
-                    f"- line1_red_brush: CHỈ 2–3 TỪ, TỐI ĐA 16 KÝ TỰ (VD: {('TIỂU THƯ THẬT, TỔNG TÀI, HÀO MÔN' if genre == cls.GENRE_MODERN else 'XUYÊN KHÔNG, CỔ TRANG, THÁI TỬ PHI')}).\n"
-                    f"- line2_big_yellow: CHỈ 2–3 TỪ, TỐI ĐA 15 KÝ TỰ (VD: {('VẢ MẶT HÀO MÔN, LẬP NGHIỆP, TRẢ GIÁ' if genre == cls.GENRE_MODERN else 'ĐOẠT QUYỀN, TRANH SỦNG, TRẢ THÙ')}).\n"
-                    f"- line3_yellow_block: CHỈ 3–5 TỪ, TỐI ĐA 28 KÝ TỰ (Bắt buộc bám sát tình tiết thực tế, TUYỆT ĐỐI KHÔNG lặp 'CẢ NHÀ QUỲ XIN').\n\n"
+                    f"- line1_red_brush: ĐÚNG 2–3 TỪ HOÀN CHỈNH TRỌN NGHĨA (VD: {('TIỂU THƯ THẬT, TỔNG TÀI, ĐÔ THỊ' if genre == cls.GENRE_MODERN else 'XUYÊN KHÔNG, CỔ TRANG, THÁI TỬ PHI')}).\n"
+                    f"- line2_big_yellow: ĐÚNG 3–4 TỪ HOÀN CHỈNH TRỌN NGHĨA (VD: {('VẢ MẶT HÀO MÔN, LỘ THÂN PHẬN THẬT, TỔNG TÀI TRẢ GIÁ' if genre == cls.GENRE_MODERN else 'ĐOẠT QUYỀN HẬU CUNG, TRÙNG SINH BÁO THÙ')}).\n"
+                    f"- line3_yellow_block: ĐÚNG 4–5 TỪ HOÀN CHỈNH TRỌN NGHĨA bám sát tình tiết thực tế, TUYỆT ĐỐI KHÔNG lặp 'CẢ NHÀ QUỲ XIN'.\n"
+                    "- QUY TẮC BẮT BUỘC: Mỗi dòng PHẢI là một cụm từ hoàn chỉnh trọn vẹn ngữ nghĩa tiếng Việt. CẤM tuyệt đối cắt cụt giữa cụm từ hoặc bỏ lửng từ cuối (VD CẤM: 'BÍ MẬT HÀO', 'PHÁT HIỆN BÍ', 'CÔ VỢ CỦA', 'SỰ THẬT BỊ').\n\n"
                     f"YÊU CẦU CẤU TRÚC JSON CHÍNH XÁC:\n"
                     f"{{\n"
                     f'  "line1_red_brush": "2-3 từ bối cảnh/hook",\n'
@@ -278,10 +271,22 @@ class SEOGenerator:
                         continue
 
                     if l1 and l2 and l3:
+                        c1 = _clean_complete_phrase(l1).upper()
+                        c2 = _clean_complete_phrase(l2).upper()
+                        c3 = _clean_complete_phrase(l3).upper()
+                        from src.qa.validator import QualityValidator
+                        trunc_ok, trunc_reason = QualityValidator.check_thumbnail_phrase_completeness({
+                            "line1_red_brush": c1,
+                            "line2_big_yellow": c2,
+                            "line3_yellow_block": c3,
+                        })
+                        if not trunc_ok:
+                            print(f"[SEOGenerator] Phát hiện cụm chữ bị cắt cụt/bỏ lửng ({trunc_reason}) -> yêu cầu Gemini sinh lại cụm hoàn chỉnh...")
+                            continue
                         return {
-                            "line1_red_brush": _clamp_line(l1, 3, 16),
-                            "line2_big_yellow": _clamp_line(l2, 4, 16),
-                            "line3_yellow_block": _clamp_line(l3, 5, 28)
+                            "line1_red_brush": c1,
+                            "line2_big_yellow": c2,
+                            "line3_yellow_block": c3
                         }
             except Exception as e:
                 print(f"[SEOGenerator] Lỗi khi tạo thumbnail_layers với Gemini (lần {attempt + 1}/3): {e}")
@@ -315,12 +320,15 @@ class SEOGenerator:
                     "line2_big_yellow": "VẢ MẶT HÀO MÔN",
                     "line3_yellow_block": "MẸ KẾ HOẢNG LOẠN!"
                 }
-            words = (fallback_title or movie_title).split()
-            if len(words) >= 4:
+            from src.qa.validator import QualityValidator
+            cand = _clean_complete_phrase(fallback_title or movie_title).upper()
+            c_words = cand.split()
+            cand_ok, _ = QualityValidator.is_truncated_thumbnail_phrase(cand, min_words=2)
+            if 2 <= len(c_words) <= 4 and not cand_ok:
                 return {
                     "line1_red_brush": "ĐÔ THỊ HÀO MÔN",
-                    "line2_big_yellow": _clamp_line(" ".join(words[:2]).upper(), 3, 15),
-                    "line3_yellow_block": _clamp_line(" ".join(words[2:]).upper() + "!", 5, 28)
+                    "line2_big_yellow": cand,
+                    "line3_yellow_block": "SỰ THẬT CHẤN ĐỘNG ĐƯỢC PHƠI BÀY!"
                 }
             return {
                 "line1_red_brush": "HÀO MÔN THẾ GIA",
@@ -329,12 +337,15 @@ class SEOGenerator:
             }
 
         # Fallback chung
-        words = (fallback_title or movie_title).split()
-        if len(words) >= 4:
+        from src.qa.validator import QualityValidator
+        cand = _clean_complete_phrase(fallback_title or movie_title).upper()
+        c_words = cand.split()
+        cand_ok, _ = QualityValidator.is_truncated_thumbnail_phrase(cand, min_words=2)
+        if 2 <= len(c_words) <= 4 and not cand_ok:
             return {
                 "line1_red_brush": "TRỌN BỘ FULL",
-                "line2_big_yellow": _clamp_line(" ".join(words[:2]).upper(), 3, 15),
-                "line3_yellow_block": _clamp_line(" ".join(words[2:]).upper() + "!", 5, 28)
+                "line2_big_yellow": cand,
+                "line3_yellow_block": "KỊCH TÍNH ĐẾN PHÚT CUỐI!"
             }
         return {
             "line1_red_brush": "SIÊU PHẨM",
@@ -371,24 +382,18 @@ class SEOGenerator:
         final_title = f"Review Trọn Bộ {clean_title} | Full Từ Đầu Đến Kết"
         final_title = ReviewWriter.clean_text_for_vietnamese(final_title)[:95].strip()
 
-        # 2. Tiêu đề ngắn cho Thumbnail (3-5 từ giật tít, tò mò)
-        if thumbnail_title:
-            thumb_title = ReviewWriter.clean_text_for_vietnamese(thumbnail_title).upper()
-        else:
-            words = clean_title.split()
-            if len(words) >= 3:
-                thumb_title = " ".join(words[:4]).upper()
-            else:
-                thumb_title = "SỰ THẬT KINH HOÀNG"
-
-        # 2.1 Tiêu đề 3 tầng cho Thumbnail kiểu vệt cọ (triệu view) chuẩn theo Genre
+        # 2. Sinh tiêu đề 3 tầng cho Thumbnail kiểu vệt cọ (trọn nghĩa, không cắt cụt từ) chuẩn theo Genre
+        explicit_thumb = ReviewWriter.clean_text_for_vietnamese(thumbnail_title).upper() if thumbnail_title else ""
         thumbnail_layers = cls.generate_thumbnail_layers(
             clean_title,
             rolling_summary=rolling_summary,
-            fallback_title=thumb_title,
+            fallback_title=explicit_thumb,
             script_corpus=script_corpus,
             genre=genre
         )
+
+        # 2.1 Tiêu đề ngắn cho Thumbnail (1 dòng trọn nghĩa, lấy từ explicit hoặc line2 trọn vẹn)
+        thumb_title = explicit_thumb if explicit_thumb else thumbnail_layers.get("line2_big_yellow", "SỰ THẬT KINH HOÀNG")
 
         # 3. Danh sách Hashtag xu hướng (Khớp 100% với thể loại thật)
         hashtags = [

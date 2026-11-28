@@ -98,12 +98,18 @@ class Settings:
     VIDEO_FPS: int = 30
     VIDEO_PIX_FMT: str = "yuv420p"
 
-    # Frosted Glass Subtitle Mask Coordinates
-    FROSTED_GLASS_X: int = 0
-    FROSTED_GLASS_Y: int = 816
-    FROSTED_GLASS_W: int = 720
-    FROSTED_GLASS_H: int = 96
-    FROSTED_GLASS_CENTER_Y: int = 864
+    # Inset 80% & Frosted Glass Subtitle Mask Coordinates
+    # Khung lồng 80% trên nền 720x1280 có kích thước 576x1024 đặt tại (72, 128).
+    # Dải phụ đề tiếng Trung (70% - 86% khung gốc) tương ứng y_rel=712..892 trong 576x1024
+    # => Hệ tọa độ canvas 720x1280: x=72, y=840, w=576, h=180, trọng tâm y=930.
+    VIDEO_INSET_RATIO: float = 0.80
+    FROSTED_GLASS_X: int = 72
+    FROSTED_GLASS_Y: int = 840
+    FROSTED_GLASS_W: int = 576
+    FROSTED_GLASS_H: int = 180
+    FROSTED_GLASS_CENTER_Y: int = 930
+    SUBTITLE_FONT_SIZE_VERTICAL: int = 32
+    SUBTITLE_FONT_SIZE_HORIZONTAL: int = 34
 
     # Watermark Logo
     LOGO_SIZE: int = 120

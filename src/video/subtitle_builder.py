@@ -88,7 +88,7 @@ def split_words_naturally(words: List[str], min_w: int = 4, max_w: int = 6) -> L
 class SubtitleBuilder:
     """
     Tạo phụ đề ASS (Advanced SubStation Alpha) tiếng Việt
-    chuẩn hóa 4-6 từ/dòng, Arial 26pt, căn giữa dải kính mờ tại \\pos(360, 864).
+    chuẩn hóa 4-6 từ/dòng, Arial 32pt, căn giữa dải kính mờ khung lồng 80% tại \\pos(360, 930).
     Khóa đồng bộ phụ đề tuyệt đối theo từng câu dựa trên mốc timestamp ffprobe thực tế.
     """
 
@@ -118,20 +118,24 @@ class SubtitleBuilder:
         Sinh file phụ đề ASS tiếng Việt đồng bộ tuyệt đối theo mốc timestamp từng câu
         và chia dòng chuẩn 4-6 từ/dòng.
         """
+        center_y = Settings.FROSTED_GLASS_CENTER_Y
+        font_sz = Settings.SUBTITLE_FONT_SIZE_VERTICAL
+        pos_tag = f"\\pos(360,{center_y})\\an5"
+
         ass_header = (
             "[Script Info]\n"
             "Title: Cool Mèo Phim Subtitles\n"
             "ScriptType: v4.00+\n"
             "WrapStyle: 0\n"
-            "PlayResX: 720\n"
-            "PlayResY: 1280\n"
+            f"PlayResX: {Settings.VIDEO_WIDTH}\n"
+            f"PlayResY: {Settings.VIDEO_HEIGHT}\n"
             "ScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\n"
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
             "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            "Style: Default,Arial,26,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
-            "1,0,0,0,100,100,0,0,1,1.8,1,5,30,30,416,1\n\n"
+            f"Style: Default,Arial,{font_sz},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
+            "1,0,0,0,100,100,0,0,1,2.0,1,5,80,80,350,1\n\n"
             "[Events]\n"
             "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
         )
@@ -145,7 +149,12 @@ class SubtitleBuilder:
             if sentence_timings and isinstance(sentence_timings, list) and len(sentence_timings) > 0:
                 # 1. ĐỒNG BỘ TUYỆT ĐỐI THEO TỪNG CÂU VỚI TIMESTAMP FFPROBE
                 for sent in sentence_timings:
-                    sent_text = sent.get("text", "").strip()
+                    sent_text = re.sub(
+                        r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim",
+                        "Cool Mèo Phim",
+                        sent.get("text", ""),
+                        flags=re.IGNORECASE
+                    ).strip()
                     if not sent_text:
                         continue
                     sent_rel_start = float(sent.get("start_sec", 0.0))
@@ -172,14 +181,19 @@ class SubtitleBuilder:
 
                         dialogue_line = (
                             f"Dialogue: 0,{start_str},{end_str},Default,,0,0,0,,"
-                            f"{{\\pos(360,864)\\an5}}{line_text}"
+                            f"{{{pos_tag}}}{line_text}"
                         )
                         dialogues.append(dialogue_line)
                         curr_time = line_end
 
             else:
                 # Fallback: Chia theo câu và phân bổ thời lượng nếu chưa có sentence_timings
-                script = seg.get("script", "").strip()
+                script = re.sub(
+                    r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim",
+                    "Cool Mèo Phim",
+                    seg.get("script", ""),
+                    flags=re.IGNORECASE
+                ).strip()
                 actual_dur = seg.get("actual_tts_duration", seg.get("duration", 0.0))
                 raw_sentences = [s.strip() for s in re.split(r"(?<=[.!?;\n])\s+", script) if s.strip()]
                 if not raw_sentences:
@@ -206,7 +220,7 @@ class SubtitleBuilder:
 
                         dialogue_line = (
                             f"Dialogue: 0,{start_str},{end_str},Default,,0,0,0,,"
-                            f"{{\\pos(360,864)\\an5}}{line_text}"
+                            f"{{{pos_tag}}}{line_text}"
                         )
                         dialogues.append(dialogue_line)
                         curr_line_start = line_end

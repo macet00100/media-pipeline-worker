@@ -111,7 +111,7 @@ class TestPatchVerification(unittest.TestCase):
         self.assertAlmostEqual(dur, sents[1]["end_sec"], places=1)
 
     def test_subtitle_ass_4_to_6_words_per_line(self):
-        """Chia dòng ASS 4-6 từ/dòng và căn giữa tại \\pos(360, 864)."""
+        """Chia dòng ASS 4-6 từ/dòng và căn giữa tại \\pos(360, 930) với cỡ chữ >= 32pt (+23%)."""
         text = "Chào mừng các bạn đến với kênh Cool Mèo Phim! Anh chàng lập tức sững người khi nhận ra thân phận thực sự của mình."
         dur, sents = TTSEngine.synthesize_with_timestamps(text, str(self.test_tmp / "tts_sub.mp3"))
 
@@ -129,17 +129,21 @@ class TestPatchVerification(unittest.TestCase):
         self.assertTrue(os.path.exists(ass_path))
 
         lines_found = 0
+        expected_pos = f"\\pos(360,{Settings.FROSTED_GLASS_CENTER_Y})\\an5"
         with open(ass_path, "r", encoding="utf-8") as f:
-            for line in f:
-                if line.startswith("Dialogue:"):
-                    lines_found += 1
-                    self.assertIn("\\pos(360,864)\\an5", line)
-                    dialogue_text = line.split("an5}")[-1].strip()
-                    word_cnt = len(dialogue_text.split())
-                    self.assertTrue(
-                        4 <= word_cnt <= 6 or word_cnt in (1, 2, 3), # tail chunk
-                        f"Dòng không thỏa mãn định mức 4-6 từ: '{dialogue_text}' ({word_cnt} từ)"
-                    )
+            content = f.read()
+        self.assertIn(f"Arial,{Settings.SUBTITLE_FONT_SIZE_VERTICAL},", content)
+        for line in content.splitlines():
+            if line.startswith("Dialogue:"):
+                lines_found += 1
+                self.assertIn(expected_pos, line)
+                self.assertNotIn("Cun Mèo Phim", line)
+                dialogue_text = line.split("an5}")[-1].strip()
+                word_cnt = len(dialogue_text.split())
+                self.assertTrue(
+                    4 <= word_cnt <= 6 or word_cnt in (1, 2, 3), # tail chunk
+                    f"Dòng không thỏa mãn định mức 4-6 từ: '{dialogue_text}' ({word_cnt} từ)"
+                )
         self.assertGreaterEqual(lines_found, 4)
 
     # ==============================================================

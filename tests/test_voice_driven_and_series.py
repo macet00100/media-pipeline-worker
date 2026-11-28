@@ -153,7 +153,9 @@ def test_ass_subtitles_for_profiles(tmp_path):
     assert os.path.exists(ass_v)
     with open(ass_v, "r", encoding="utf-8") as f:
         content_v = f.read()
-    assert r"\pos(360,864)" in content_v
+    assert VERTICAL_PROFILE.sub_pos in content_v
+    assert r"\pos(360,930)" in content_v
+    assert "Arial,32," in content_v
     assert "PlayResX: 720" in content_v
     assert "PlayResY: 1280" in content_v
 

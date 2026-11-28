@@ -29,9 +29,10 @@ class TTSEngine:
         """
         Chuẩn hóa văn bản đồng bộ cho cả Lời đọc TTS và Phụ đề ASS:
         Thay thế các từ dễ bị false-positive hoặc vấp từ ngữ nghĩa.
-        GIỮ NGUYÊN thương hiệu 'Cool Mèo Phim'.
+        GIỮ NGUYÊN thương hiệu hiển thị 'Cool Mèo Phim'.
         """
-        t = re.sub(r"\b(?:chị\s+gái|chị)\s+Lâm\b", "người chị Lâm", text, flags=re.IGNORECASE)
+        t = re.sub(r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim", "Cool Mèo Phim", text, flags=re.IGNORECASE)
+        t = re.sub(r"\b(?:chị\s+gái|chị)\s+Lâm\b", "người chị Lâm", t, flags=re.IGNORECASE)
         t = re.sub(r"\bbệnh\s+tim\b(?!\s*mạch)", "bệnh tim mạch", t, flags=re.IGNORECASE)
         t = re.sub(r"\bcon\s+tim\b", "trái tim", t, flags=re.IGNORECASE)
         t = re.sub(r"\bkiểm\s+soát\s+nghiêm\s+ngặt\b", "quản lý nghiêm ngặt", t, flags=re.IGNORECASE)
@@ -46,12 +47,14 @@ class TTSEngine:
         """
         Chuẩn hóa text riêng cho giọng đọc NamMinhNeural:
         1. Gọi normalize_narration_text để đồng bộ 100% từ vựng với phụ đề ASS.
-        2. Giữ nguyên 'Cool Mèo Phim' chuẩn xác (tuyệt đối không tách 2 âm tiết kỳ cục).
+        2. Phiên âm 'Cool Mèo Phim' -> 'Cun Mèo Phim' chỉ cho engine TTS tiếng Việt đọc chuẩn,
+           tránh bị đọc nhầm thành 'Cung Mèo Phim'.
            LƯU Ý: Chữ hiển thị trên phụ đề ASS và SEO luôn giữ 100% là 'Cool Mèo Phim'.
         3. Dấu chấm kết thúc câu chuẩn hóa.
         """
         t = cls.normalize_narration_text(text)
-        t = re.sub(r"@CoolMeoPhim", "kênh Cool Mèo Phim", t, flags=re.IGNORECASE)
+        t = re.sub(r"@CoolMeoPhim", "kênh Cun Mèo Phim", t, flags=re.IGNORECASE)
+        t = re.sub(r"\bCool\s*Mèo\s*Phim\b", "Cun Mèo Phim", t, flags=re.IGNORECASE)
         t = t.strip().rstrip('.,;:!?-–— ')
         if t:
             t = t[0].upper() + t[1:] + "."

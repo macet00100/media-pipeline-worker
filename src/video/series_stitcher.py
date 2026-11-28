@@ -256,27 +256,58 @@ class SeriesStitcher:
                 abs_posix = Path(fpath).resolve().as_posix()
                 f.write(f"file '{abs_posix}'\n")
 
-        print(f"[SeriesStitcher] Bắt đầu ghép nối siêu tốc `-c copy` {len(concat_files)} phân đoạn (tập 1..{len(valid_ep_files)} + outro) -> {final_output_path}...")
-        cmd_copy = [
-            "ffmpeg", "-nostdin", "-y",
-            "-f", "concat", "-safe", "0",
-            "-i", concat_txt,
-            "-c", "copy",
-            final_output_path
-        ]
-        res = subprocess.run(cmd_copy, capture_output=True, text=True, timeout=600)
-        if res.returncode == 0 and os.path.exists(final_output_path) and os.path.getsize(final_output_path) > 50000:
-            sz_mb = os.path.getsize(final_output_path) / (1024 * 1024)
-            print(f"[SeriesStitcher] GHÉP NỐI SIÊU TỐC THÀNH CÔNG: {final_output_path} ({sz_mb:.1f} MB)")
-            return True
+        print(f"[SeriesStitcher] Bắt đầu ghép nối `{len(concat_files)}` phân đoạn (tập 1..{len(valid_ep_files)} + outro) -> {final_output_path}...")
+        expected_total_dur = sum(cls.get_media_duration(p) for p in concat_files)
 
-        print(f"[SeriesStitcher] Concat copy chưa thành công ({res.stderr[-200:] if res.stderr else ''}). Thử lại bằng re-encode an toàn...")
+        # Kiểm tra độ khớp stream video/audio từng phân đoạn trước khi concat -c copy
+        needs_clean_reencode = False
+        for seg_p in valid_ep_files:
+            try:
+                p_cmd = [
+                    "ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration",
+                    "-of", "json", seg_p
+                ]
+                pr = subprocess.run(p_cmd, capture_output=True, text=True, timeout=10)
+                streams = json.loads(pr.stdout or "{}").get("streams", [])
+                v_d = next((float(s.get("duration", 0)) for s in streams if s.get("codec_type") == "video"), 0.0)
+                a_d = next((float(s.get("duration", 0)) for s in streams if s.get("codec_type") == "audio"), 0.0)
+                if v_d > 0 and a_d > 0 and abs(v_d - a_d) > 0.25:
+                    needs_clean_reencode = True
+                    break
+            except Exception:
+                pass
+
+        if not needs_clean_reencode:
+            cmd_copy = [
+                "ffmpeg", "-nostdin", "-y",
+                "-f", "concat", "-safe", "0",
+                "-i", concat_txt,
+                "-c", "copy",
+                final_output_path
+            ]
+            res = subprocess.run(cmd_copy, capture_output=True, text=True, timeout=600)
+            stitched_dur = cls.get_media_duration(final_output_path) if res.returncode == 0 else 0.0
+            if (
+                res.returncode == 0
+                and os.path.exists(final_output_path)
+                and os.path.getsize(final_output_path) > 50000
+                and (expected_total_dur <= 0 or stitched_dur >= expected_total_dur * 0.96)
+            ):
+                sz_mb = os.path.getsize(final_output_path) / (1024 * 1024)
+                print(f"[SeriesStitcher] GHÉP NỐI SIÊU TỐC THÀNH CÔNG: {final_output_path} ({sz_mb:.1f} MB, {stitched_dur:.1f}s)")
+                return True
+            print(f"[SeriesStitcher] Concat copy chưa đạt đồng bộ ({res.stderr[-200:] if res.stderr else ''}). Chuyển re-encode khử vấp mối nối...")
+        else:
+            print("[SeriesStitcher] Phát hiện lệch nhẹ stream audio/video tại mối nối chương -> dùng re-encode + genpts đồng bộ sạch 100%...")
+
         cmd_reencode = [
             "ffmpeg", "-nostdin", "-y",
+            "-fflags", "+genpts",
             "-f", "concat", "-safe", "0",
             "-i", concat_txt,
+            "-af", "aresample=async=1:first_pts=0",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-            "-c:a", "aac", "-b:a", "192k",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
             final_output_path
         ]
         res_re = subprocess.run(cmd_reencode, capture_output=True, text=True, timeout=1200)

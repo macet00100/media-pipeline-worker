@@ -381,6 +381,85 @@ class QualityValidator:
             "threshold_required": "TB >= 0.35 hoặc >= 2 mốc >= 0.30"
         }
 
+    # Các từ chức năng không bao giờ được đứng cuối cụm tiêu đề thumbnail
+    DANGLING_END_WORDS = {
+        "của", "và", "với", "hoặc", "hay", "nhưng", "mà", "nếu", "vì", "bởi",
+        "để", "cho", "khi", "lúc", "từ", "tại", "trong", "ngoài", "giữa",
+        "bên", "cạnh", "trước", "sau", "theo", "những", "các", "mỗi", "mọi",
+        "từng", "đang", "sẽ", "vẫn", "chưa", "phải", "nên", "thì", "là", "bị",
+        "được", "quá", "rất", "hơi", "vừa", "mới", "tuy", "dù", "rằng", "cùng"
+    }
+
+    # Tiền tố Hán-Việt / cụm từ ghép không trọn nghĩa nếu bị chặt mất vế sau
+    INCOMPLETE_TAIL_MODIFIERS = {
+        "hào": {"tự", "kiêu", "anh"},           # BÍ MẬT HÀO (thiếu MÔN) != TỰ HÀO
+        "xuyên": {"thấu", "liên"},              # XUYÊN (thiếu KHÔNG)
+        "chấn": set(),                          # CHẤN (thiếu ĐỘNG)
+        "nghẹt": set(),                         # KỊCH TÍNH NGHẸT (thiếu THỞ)
+        "tổng": set(),                          # CHỦ TỊCH TỔNG (thiếu TÀI)
+        "tiểu": {"nhỏ"},                        # TIỂU (thiếu THƯ/TAM)
+        "khuynh": set(),                        # KHUYNH (thiếu THÀNH)
+        "hoảng": {"kinh", "hốt"},               # SẼ HOẢNG (thiếu LOẠN/SỢ) != KINH HOẢNG
+        "phản": set(),                          # PHẢN (thiếu BỘI/CÔNG/ĐÒN)
+        "trả": set(),                           # TRẢ (thiếu THÙ/GIÁ)
+        "lộ": {"bộc", "tiết", "rầm"},           # LỘ ở cuối sau giới từ/danh từ cắt cụt? Wait: CHỒNG CŨ LỘ != ĐỂ LỘ (bị/để lộ OK) -> handled carefully below
+    }
+
+    @classmethod
+    def is_truncated_thumbnail_phrase(cls, text: str, min_words: int = 2) -> Tuple[bool, str]:
+        """
+        Kiểm tra một dòng chữ thumbnail có bị cắt cụt giữa cụm từ hay kết thúc bằng từ đơn vô nghĩa không.
+        Trả về (True, lý_do) nếu bị cắt cụt, (False, "") nếu hoàn chỉnh trọn nghĩa.
+        """
+        raw = (text or "").strip()
+        if not raw:
+            return True, "chuỗi rỗng"
+
+        # 1. Dấu cắt lửng đầu/cuối ('...', ',', '-', ':')
+        if raw.endswith(("...", "…", ",", "-", "–", "—", ":")):
+            return True, "kết thúc bằng dấu cắt lửng"
+
+        # Tách từ sạch dấu câu cuối (! ? .)
+        cleaned = re.sub(r"[!?.,:;\"'«»()\[\]]+$", "", raw).strip()
+        words = [re.sub(r"^[^\w]+|[^\w]+$", "", w).lower() for w in cleaned.split() if re.sub(r"^[^\w]+|[^\w]+$", "", w)]
+        if len(words) < min_words:
+            return True, f"quá ngắn chỉ có {len(words)} từ đơn lẻ"
+
+        last_w = words[-1]
+        prev_w = words[-2] if len(words) >= 2 else ""
+
+        # 2. Kết thúc bằng từ nối / giới từ / trợ từ bỏ lửng giữa cụm
+        if last_w in cls.DANGLING_END_WORDS:
+            return True, f"bị ngắt cụt tại từ chức năng '{last_w.upper()}'"
+
+        # 3. Kết thúc bằng từ ghép bị chặt mất vế sau (VD: 'BÍ MẬT HÀO')
+        for broken_tail, allowed_prev in cls.INCOMPLETE_TAIL_MODIFIERS.items():
+            if broken_tail == "lộ":
+                # 'lộ' dùng được ở 'BỊ BẠI LỘ' nhưng không dùng ở các từ vô nghĩa đơn lẻ; bỏ qua 'lộ' nếu prev là 'bại'/'tiết'/'bộc'
+                continue
+            if last_w == broken_tail and prev_w not in allowed_prev:
+                return True, f"cụm từ bị chặt cụt thiếu vế sau '{last_w.upper()}'"
+
+        # 4. Từ cuối là 'hoàng' bị cắt từ 'hoàng thượng'/'hoàng hậu' ngoại trừ 'kinh hoàng', 'nữ hoàng', 'huy hoàng', 'bàng hoàng'
+        if last_w == "hoàng" and prev_w not in {"kinh", "nữ", "huy", "bàng", "phượng", "kim"}:
+            return True, f"cụm từ bị cắt cụt tại '{last_w.upper()}'"
+
+        return False, ""
+
+    @classmethod
+    def check_thumbnail_phrase_completeness(cls, layers: Dict[str, str]) -> Tuple[bool, Optional[str]]:
+        """Kiểm tra trọn vẹn cả 3 tầng chữ thumbnail không bị cắt cụt giữa cụm."""
+        mapping = [
+            ("line1_red_brush", layers.get("line1_red_brush") or layers.get("line1") or ""),
+            ("line2_big_yellow", layers.get("line2_big_yellow") or layers.get("line2") or ""),
+            ("line3_yellow_block", layers.get("line3_yellow_block") or layers.get("line3") or ""),
+        ]
+        for key, val in mapping:
+            is_trunc, reason = cls.is_truncated_thumbnail_phrase(val, min_words=2)
+            if is_trunc:
+                return False, f"Chữ thumbnail bị cắt cụt giữa cụm ({key}: '{val}' - {reason})"
+        return True, None
+
     @classmethod
     def check_thumbnail_consistency(
         cls,
@@ -392,7 +471,7 @@ class QualityValidator:
         Kiểm tra chất lượng và tính nhất quán thể loại của Thumbnail:
         1. Tồn tại file và kích thước > 10KB.
         2. Đọc metadata 3 tầng chữ thumbnail (từ thumbnail_metadata.json hoặc seo_data).
-        3. Tuyệt đối không để trống hoặc chứa placeholder kỹ thuật (vd: 'line1_red_brush', 'chỉ 2–3 từ'...).
+        3. Tuyệt đối không để trống, bị cắt cụt giữa cụm (VD: 'BÍ MẬT HÀO'), hoặc chứa placeholder kỹ thuật.
         4. Đối chiếu 3 dòng chữ với thể loại & cốt truyện phim:
            - Phim hiện đại/đô thị: CẤM chứa từ khóa cổ trang/xuyên không (cung đình, hoàng thượng, vương phi, xuyên không...).
            - Phim cổ trang: CẤM chứa từ khóa hiện đại (tổng tài, xe hơi, công ty, tập đoàn...).
@@ -432,15 +511,20 @@ class QualityValidator:
 
         # Nếu không có metadata 3 tầng nào (ví dụ mock test đơn giản)
         if not l1 and not l2 and not l3:
-            thumb_title = str(seo_data.get("thumbnail_title", "")).lower()
+            thumb_title = str(seo_data.get("thumbnail_title", "")).strip()
             if thumb_title:
-                if (genre in ["modern", "hiện đại", "đô thị"] or not genre) and any(w in thumb_title for w in ["cung đình", "xuyên không", "hoàng thượng", "vương phi"]):
+                is_trunc, reason = cls.is_truncated_thumbnail_phrase(thumb_title, min_words=2)
+                if is_trunc:
+                    metrics["error"] = f"Chữ thumbnail bị cắt cụt giữa cụm ('{thumb_title}' - {reason})"
+                    return False, metrics
+                thumb_lower = thumb_title.lower()
+                if (genre in ["modern", "hiện đại", "đô thị"] or not genre) and any(w in thumb_lower for w in ["cung đình", "xuyên không", "hoàng thượng", "vương phi"]):
                     metrics["error"] = "Xung đột thể loại: Phim hiện đại nhưng tiêu đề thumbnail chứa từ khóa cổ trang"
                     return False, metrics
             metrics["note"] = "Bỏ qua kiểm tra 3 tầng do không có metadata layer, file thumbnail hợp lệ > 10KB"
             return True, metrics
 
-        # 2. Kiểm tra chuỗi rỗng hoặc placeholder kỹ thuật
+        # 2. Kiểm tra chuỗi rỗng hoặc placeholder kỹ thuật trước
         if not l1 or not l2 or not l3:
             metrics["error"] = "Thiếu ít nhất 1 trong 3 tầng chữ thumbnail"
             return False, metrics
@@ -456,7 +540,17 @@ class QualityValidator:
                 metrics["error"] = f"Chứa placeholder kỹ thuật '{ph}' chưa được xử lý"
                 return False, metrics
 
-        # 3. Đối chiếu xung đột thể loại
+        # 3. Cấm cắt cụt giữa cụm từ (VD: 'BÍ MẬT HÀO') hoặc kết thúc bằng từ đơn vô nghĩa
+        complete_ok, trunc_err = cls.check_thumbnail_phrase_completeness({
+            "line1_red_brush": l1,
+            "line2_big_yellow": l2,
+            "line3_yellow_block": l3,
+        })
+        if not complete_ok:
+            metrics["error"] = trunc_err
+            return False, metrics
+
+        # 4. Đối chiếu xung đột thể loại
         ancient_forbidden = [
             "cung đình", "xuyên không", "hoàng thượng", "hoàng đế", "vương phi", "vương gia",
             "thái tử", "hoàng hậu", "di nương", "trắc phi", "thứ nữ", "lãnh cung", "bệ hạ",
