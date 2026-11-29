@@ -4,8 +4,7 @@
     "被认回时真千金已考出小山村_20261123_011516",
     "前任为我苦守18年_20261125_102916",
     "lz_168038",
-    "lz_168026",
-    "lz_168025"
+    "lz_168026"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -177,11 +176,6 @@
       "title": "长公主逼我入赘，我成了摄政王",
       "reason": "Pre-flight failed: http_status_404_at_ep_1",
       "failed_at": "2026-11-29T07:02:36.431147"
-    },
-    "lz_168031": {
-      "title": "这个侯爷不正经",
-      "reason": "LỖI: Gọi Gemini phân tích video thất bại sau khi thử các model: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
-      "failed_at": "2026-11-29T08:17:28.456007"
     }
   },
   "pending_review": {
@@ -202,15 +196,6 @@
       "coverage_percent": 86.5,
       "schedule_slot": "2026-11-29T11:30:00+07:00",
       "created_at": "2026-11-28T07:40:40.401471"
-    },
-    "lz_168025": {
-      "title": "Linh Khí Trồng Trọt: Nông Sản Nhà Tôi Cháy Hàng",
-      "raw_title": "灵气种田：我家生鲜全网抢断货第二季",
-      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/灵气种田我家生鲜全网抢断货第二季_20261129_081734",
-      "qa_passed": true,
-      "coverage_percent": 89.1,
-      "schedule_slot": "2026-11-30T11:30:00+07:00",
-      "created_at": "2026-11-29T09:35:13.746239"
     }
   },
   "completed": {
@@ -297,36 +282,6 @@
         "title": "Review Trọn Bộ Tiệm May Của Cương Tử | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-11-28T07:40:40.399789"
-    },
-    "lz_168025": {
-      "title": "Review Trọn Bộ Linh Khí Trồng Trọt Nông Sản Nhà Tôi Cháy Hàng | Full Từ Đầu Đến Kết",
-      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/灵气种田我家生鲜全网抢断货第二季_20261129_081734",
-      "schedule_slot": "2026-11-30T11:30:00+07:00",
-      "golden_hour": "11:30",
-      "youtube": {
-        "success": true,
-        "copyright_blocked": false,
-        "platform": "youtube",
-        "video_id": "HXTbKx1YzDw",
-        "video_url": "https://www.youtube.com/watch?v=HXTbKx1YzDw",
-        "publish_at_utc": "2026-11-30T04:30:00Z",
-        "thumbnail_uploaded": true,
-        "title": "Review Trọn Bộ Linh Khí Trồng Trọt Nông Sản Nhà Tôi Cháy Hàng | Full Từ Đầu Đến Kết"
-      },
-      "facebook": {
-        "success": true,
-        "copyright_blocked": false,
-        "platform": "facebook",
-        "video_id": "1852129825870417",
-        "video_url": "https://www.facebook.com/watch/?v=1852129825870417",
-        "scheduled_publish_time": 1796013000,
-        "thumbnail_uploaded": true,
-        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/灵气种田我家生鲜全网抢断货第二季_20261129_081734/thumbnail.jpg",
-        "thumbnail_dimensions": "720x1280",
-        "is_vertical": true,
-        "title": "Review Trọn Bộ Linh Khí Trồng Trọt Nông Sản Nhà Tôi Cháy Hàng | Full Từ Đầu Đến Kết"
-      },
-      "completed_at": "2026-11-29T09:35:13.744066"
     }
   },
   "last_updated": "2026-11-29T09:35:13.746260",

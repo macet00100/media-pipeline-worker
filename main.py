@@ -17,7 +17,7 @@ from src.sources.cms_client import CMSClient
 from src.sources.downloader import Downloader
 from src.sources.movie_curator import MovieCurator
 from src.cleaner.ad_detector import AdDetector
-from src.intelligence.gemini_client import GeminiClient, GeminiAuthError
+from src.intelligence.gemini_client import GeminiClient, GeminiAuthError, GeminiTransientError
 from src.intelligence.story_bible import StoryBible
 from src.intelligence.script_extractor import ScriptExtractor
 from src.intelligence.review_writer import ReviewWriter
@@ -758,10 +758,18 @@ def process_drama_voice_driven(
         print(f"[STATE] 🛡️ Bảo toàn [{movie_id}]: KHÔNG đưa vào failed_ids.")
         raise
 
+    except GeminiTransientError as trans_err:
+        print(f"[PIPELINE INFRA WARNING] Gián đoạn tạm thời do quá tải Gemini khi đang xử lý [{movie_title}]: {trans_err}")
+        print(f"[STATE] 🛡️ Bảo toàn [{movie_id}]: KHÔNG đưa vào failed_ids, giữ nguyên trạng thái 'queued'.")
+        raise
+
     except Exception as e:
         if GeminiClient.is_gemini_auth_exception(e):
             print(f"[PIPELINE INFRA ERROR] Phát hiện lỗi hạ tầng/API Key Gemini ({e}) -> Dừng pipeline, KHÔNG đánh dấu failed [{movie_id}].")
             raise GeminiAuthError(str(e)) from e
+        if GeminiClient.is_gemini_transient_exception(e):
+            print(f"[PIPELINE INFRA WARNING] Phát hiện lỗi quá tải Gemini (503/429/504) ({e}) -> KHÔNG đánh dấu failed [{movie_id}].")
+            raise GeminiTransientError(str(e)) from e
         print(f"[PIPELINE ERROR] Thất bại khi sản xuất [{movie_title}]: {e}")
         import traceback
         traceback.print_exc()
@@ -888,6 +896,7 @@ def main():
         sys.exit(1)
 
     successful_runs = []
+    consecutive_transient_errors = 0
     for cand in candidates_to_try:
         if cand["id"] in StateManager.get_ignored_ids():
             print(f"[MAIN] Bỏ qua phim đã xử lý hoặc đang chờ duyệt: {cand['title']} ({cand['id']})")
@@ -925,7 +934,26 @@ def main():
             print(f"[MAIN] 🛡️ Dừng ngay vòng lặp sản xuất để bảo vệ hàng chờ!")
             Publisher.send_telegram_alert(alert_msg)
             sys.exit(1)
+        except GeminiTransientError as trans_err:
+            consecutive_transient_errors += 1
+            print(
+                f"[MAIN] ⚠️ Gemini quá tải tạm thời (503/429/504) trên [{cand['title']}] ({cand['id']}) "
+                f"[liên tiếp #{consecutive_transient_errors}/2]: {trans_err}"
+            )
+            print(f"[MAIN] 🛡️ Bảo toàn [{cand['id']}]: KHÔNG đưa vào failed_ids, giữ nguyên trạng thái 'queued'.")
+            if consecutive_transient_errors >= 2:
+                alert_msg = (
+                    "⚠️ *[Cool Mèo Phim] DỪNG SỚM PIPELINE DO GEMINI QUÁ TẢI (503/429)*\n\n"
+                    f"Đã có *{consecutive_transient_errors} phim liên tiếp* gặp lỗi quá tải tạm thời từ Gemini (`{cand['id']}`).\n"
+                    "Pipeline dừng sớm để tránh lãng phí tài nguyên Runner. Toàn bộ hàng chờ được bảo toàn `queued`."
+                )
+                print(f"[MAIN] 🛑 Có {consecutive_transient_errors} phim liên tiếp dính quá tải Gemini -> Dừng sớm pipeline để tránh lãng phí Runner!")
+                Publisher.send_telegram_alert(alert_msg)
+                sys.exit(1)
+            continue
+
         if res:
+            consecutive_transient_errors = 0
             successful_runs.append(res)
             print("\n" + "=" * 70)
             print(f"🎉 KẾT QUẢ SẢN XUẤT THÀNH CÔNG: {cand['title']}")

@@ -21,6 +21,21 @@ class GeminiAuthError(RuntimeError):
     pass
 
 
+class GeminiTransientError(Exception):
+    """Lỗi quá tải / giới hạn tạm thời từ Gemini API (503, UNAVAILABLE, high demand, 429, RESOURCE_EXHAUSTED, 504, DEADLINE_EXCEEDED)."""
+    pass
+
+
+def is_transient_overload_error(err: Any) -> bool:
+    """Nhận diện lỗi quá tải tạm thời từ Gemini API (tách biệt 401/403 Auth và lỗi 404 CDN phim)."""
+    return GeminiClient.is_transient_overload_error(err)
+
+
+def is_gemini_transient_exception(err: Any) -> bool:
+    """Nhận diện ngoại lệ quá tải thuộc về Gemini API (không nhầm với lỗi tải CDN phim hoặc lỗi xác thực)."""
+    return GeminiClient.is_gemini_transient_exception(err)
+
+
 class GeminiClient:
     """
     Trình kết nối Gemini API trung tâm hỗ trợ:
@@ -33,6 +48,7 @@ class GeminiClient:
 
     _cached_client: Optional[genai.Client] = None
     _cached_model: Optional[str] = None
+    TRANSIENT_BACKOFF_SECONDS: Tuple[int, int, int] = (15, 30, 60)
 
     @staticmethod
     def is_auth_error(err: Any) -> bool:
@@ -54,6 +70,40 @@ class GeminiClient:
         )
         return any(tok in msg for tok in auth_indicators)
 
+    @staticmethod
+    def is_transient_overload_error(err: Any) -> bool:
+        """Kiểm tra lỗi trả về có phải lỗi quá tải / giới hạn tạm thời từ Gemini API hay không."""
+        if isinstance(err, GeminiTransientError):
+            return True
+        if GeminiClient.is_auth_error(err):
+            return False
+        msg = str(err or "").lower()
+        cdn_or_non_gemini_markers = (
+            ".m3u8",
+            "ts_segment",
+            "http_status_404",
+            "tải tập",
+            "lzv34",
+            "ffzy",
+            "video/mp4",
+        )
+        if any(cm in msg for cm in cdn_or_non_gemini_markers):
+            return False
+        transient_indicators = (
+            "503",
+            "unavailable",
+            "high demand",
+            "overloaded",
+            "429",
+            "resource_exhausted",
+            "504",
+            "deadline_exceeded",
+            "spikes in demand",
+            "temporarily unavailable",
+            "too many requests",
+        )
+        return any(tok in msg for tok in transient_indicators)
+
     @classmethod
     def is_gemini_auth_exception(cls, err: Any) -> bool:
         """Nhận diện chắc chắn lỗi xác thực thuộc về Gemini API (tránh nhầm với HTTP 403 của CDN phim)."""
@@ -74,6 +124,15 @@ class GeminiClient:
         if cls.is_auth_error(msg) and ("gemini" in msg or "api key" in msg or "google" in msg):
             return True
         return False
+
+    @classmethod
+    def is_gemini_transient_exception(cls, err: Any) -> bool:
+        """Nhận diện chắc chắn lỗi quá tải tạm thời thuộc về Gemini API."""
+        if isinstance(err, GeminiTransientError):
+            return True
+        if isinstance(err, GeminiAuthError) or cls.is_gemini_auth_exception(err):
+            return False
+        return cls.is_transient_overload_error(err)
 
     @classmethod
     def verify_api_key_preflight(cls) -> Tuple[bool, str]:
@@ -101,6 +160,8 @@ class GeminiClient:
 
         last_error = None
         saw_non_auth_error = False
+        saw_transient_error = False
+        saw_fatal_non_transient_error = False
         for key_idx, key in enumerate(api_keys):
             key = key.strip()
             if not key:
@@ -147,6 +208,10 @@ class GeminiClient:
                             # Key lỗi 401/403 -> Fail-fast sang key kế tiếp ngay lập tức
                             break
                         saw_non_auth_error = True
+                        if cls.is_transient_overload_error(e_cand):
+                            saw_transient_error = True
+                        else:
+                            saw_fatal_non_transient_error = True
                         continue
 
                 if working_model:
@@ -162,9 +227,15 @@ class GeminiClient:
                 last_error = e_key
                 if not cls.is_auth_error(e_key):
                     saw_non_auth_error = True
+                    if cls.is_transient_overload_error(e_key):
+                        saw_transient_error = True
+                    else:
+                        saw_fatal_non_transient_error = True
 
         if last_error is not None and cls.is_auth_error(last_error) and not saw_non_auth_error:
             raise GeminiAuthError(f"LỖI XÁC THỰC GEMINI API KEY: Toàn bộ API key đều bị từ chối ({last_error})")
+        if saw_transient_error and not saw_fatal_non_transient_error:
+            raise GeminiTransientError(f"LỖI QUÁ TẢI GEMINI: Toàn bộ model đang quá tải (503/429/504): {last_error}")
         raise RuntimeError(f"LỖI: Không thể kết nối bất kỳ model Gemini Flash nào! Chi tiết lỗi: {last_error}")
 
     @classmethod
@@ -274,21 +345,39 @@ class GeminiClient:
             )
 
         print(f"[GeminiClient] Đang tải bản nháp video tập {episode_index}/{total_episodes} lên Gemini File API...")
-        try:
-            uploaded_file = client.files.upload(file=draft_video)
-        except Exception as e_up:
-            if cls.is_auth_error(e_up):
-                cls._cached_client = None
-                cls._cached_model = None
-                raise GeminiAuthError(f"LỖI XÁC THỰC GEMINI API KEY khi tải file: {e_up}") from e_up
-            raise
+        uploaded_file = None
+        for up_attempt in range(len(cls.TRANSIENT_BACKOFF_SECONDS) + 1):
+            try:
+                uploaded_file = client.files.upload(file=draft_video)
+                break
+            except Exception as e_up:
+                if cls.is_auth_error(e_up):
+                    cls._cached_client = None
+                    cls._cached_model = None
+                    raise GeminiAuthError(f"LỖI XÁC THỰC GEMINI API KEY khi tải file: {e_up}") from e_up
+                if cls.is_transient_overload_error(e_up):
+                    if up_attempt < len(cls.TRANSIENT_BACKOFF_SECONDS):
+                        wait_s = cls.TRANSIENT_BACKOFF_SECONDS[up_attempt]
+                        print(f"[GeminiClient] Upload File API quá tải ({e_up}). Đợi giãn cách {wait_s}s trước khi thử lại...")
+                        time.sleep(wait_s)
+                        continue
+                    raise GeminiTransientError(f"LỖI QUÁ TẢI GEMINI (File upload 503/429/504): {e_up}") from e_up
+                raise
+        if uploaded_file is None:
+            raise GeminiTransientError("LỖI QUÁ TẢI GEMINI: Không thể tải bản nháp lên File API.")
         print(f"[GeminiClient] File ID: {uploaded_file.name}. Đang đợi xử lý...")
 
         try:
             # Chờ file sẵn sàng
             while uploaded_file.state == types.FileState.PROCESSING:
                 time.sleep(2)
-                uploaded_file = client.files.get(name=uploaded_file.name)
+                try:
+                    uploaded_file = client.files.get(name=uploaded_file.name)
+                except Exception as e_poll:
+                    if cls.is_transient_overload_error(e_poll):
+                        time.sleep(cls.TRANSIENT_BACKOFF_SECONDS[0])
+                        continue
+                    raise
 
             if uploaded_file.state != types.FileState.ACTIVE:
                 raise RuntimeError(f"Lỗi tải video lên Gemini: File ở trạng thái {uploaded_file.state}")
@@ -360,8 +449,12 @@ Trả về duy nhất định dạng JSON chuẩn:
 
             resp = None
             last_err = None
-            for m_try in models_to_try:
-                for attempt in range(3):
+            saw_transient_error = False
+            last_transient_err = None
+            for m_idx, m_try in enumerate(models_to_try):
+                # Model chính dùng đầy đủ bậc backoff (15s -> 30s -> 60s); các model dự phòng giãn 15s -> 30s
+                max_attempts = 4 if m_idx == 0 else 2
+                for attempt in range(max_attempts):
                     try:
                         print(f"[GeminiClient] Gọi model {m_try} xem phim & phân tích (Lần thử #{attempt+1})...")
                         resp = client.models.generate_content(
@@ -379,14 +472,19 @@ Trả về duy nhất định dạng JSON chuẩn:
                             break
                     except Exception as e_gen:
                         last_err = e_gen
-                        err_str = str(e_gen).lower()
                         print(f"[GeminiClient] Model {m_try} gặp lỗi: {e_gen}")
                         if cls.is_auth_error(e_gen):
                             cls._cached_client = None
                             cls._cached_model = None
                             raise GeminiAuthError(f"LỖI XÁC THỰC GEMINI API KEY khi gọi model {m_try}: {e_gen}") from e_gen
-                        if "503" in err_str or "unavailable" in err_str or "high demand" in err_str:
-                            time.sleep(3)
+                        if cls.is_transient_overload_error(e_gen):
+                            saw_transient_error = True
+                            last_transient_err = e_gen
+                            if attempt < max_attempts - 1:
+                                backoff_idx = min(attempt, len(cls.TRANSIENT_BACKOFF_SECONDS) - 1)
+                                wait_sec = cls.TRANSIENT_BACKOFF_SECONDS[backoff_idx]
+                                print(f"[GeminiClient] ⏳ Gemini quá tải tạm thời (503/429/504) trên {m_try}. Đợi giãn cách {wait_sec}s rồi thử lại...")
+                                time.sleep(wait_sec)
                             continue
                         else:
                             break
@@ -394,6 +492,10 @@ Trả về duy nhất định dạng JSON chuẩn:
                     break
 
             if not resp or not resp.text:
+                if (last_err and cls.is_transient_overload_error(last_err)) or saw_transient_error:
+                    raise GeminiTransientError(
+                        f"LỖI QUÁ TẢI GEMINI (503/429/504) sau khi thử toàn bộ model & backoff giãn cách: {last_transient_err or last_err}"
+                    ) from (last_transient_err or last_err)
                 raise RuntimeError(f"LỖI: Gọi Gemini phân tích video thất bại sau khi thử các model: {last_err}")
 
             text = resp.text.strip()
