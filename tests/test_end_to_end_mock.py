@@ -116,7 +116,13 @@ def test_full_pipeline_mock():
         seo_sample = {"title": "Review Phim Thử Nghiệm", "tags": ["CoolMeoPhim"]}
         overall_cov = round((tts_dur / 8.0) * 100, 1)
         qa_rep = QualityValidator.validate_review_package(
-            final_video, thumb_v, seo_sample, segments, overall_coverage=overall_cov, output_dir=str(test_dir)
+            final_video,
+            thumb_v,
+            seo_sample,
+            segments,
+            overall_coverage=overall_cov,
+            output_dir=str(test_dir),
+            ass_subtitles_path=mock_ass,
         )
         assert os.path.exists(test_dir / "qa_report.json"), "Thiếu qa_report.json!"
         assert qa_rep["passed"], f"QA Gate không đạt chuẩn: {qa_rep['checks']}"

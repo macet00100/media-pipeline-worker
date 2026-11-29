@@ -153,7 +153,7 @@ class CopyrightShield:
             )
 
         filters = (
-            f"[0:v]split=2[v_in_bg][v_in_fg];"
+            f"[0:v]setpts=PTS-STARTPTS,split=2[v_in_bg][v_in_fg];"
             f"[v_in_bg]scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
             f"boxblur=32:4,drawbox=x=0:y=0:w={width}:h={height}:color=black@0.50:t=fill[v_bg];"
             f"{fg_prefix}"

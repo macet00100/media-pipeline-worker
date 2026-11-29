@@ -90,40 +90,63 @@ def sanitize_narration_blocks(
     is_last_ep: bool = True
 ) -> List[Dict[str, Any]]:
     """
-    Lọc sạch chữ Hán, chặn tuyệt đối Opening Credits, Title Cards & Ending Credits (+15s biên an toàn)
-    và loại bỏ mọi mốc quảng cáo giữa phim khỏi source_clip_ranges.
+    Lọc sạch chữ Hán, chặn tuyệt đối Opening Credits, Title Cards & Ending Credits / End-card tĩnh
+    (+biên an toàn cuối phim 5-8s) và loại bỏ mọi mốc quảng cáo giữa phim khỏi source_clip_ranges.
     """
-    # 1. Xác định vùng an toàn Opening (cắt sạch nhạc dạo đầu tối thiểu 35s)
-    min_safe_time = 35.0
-    for s in skip_ranges:
-        s_st = float(s.get("start_sec", s.get("start", 0.0)))
-        s_en = float(s.get("end_sec", s.get("end", 0.0)))
-        reason = str(s.get("reason", "")).lower()
-        if "open" in reason or "title" in reason or s_st <= 5.0:
-            min_safe_time = max(min_safe_time, s_en)
+    max_dur = max(5.0, float(max_duration or 0.0))
 
-    # 2. Xác định vùng an toàn Ending: Trừ thêm biên an toàn 15s trước ending credits
-    hard_cutoff = max(30.0, max_duration - 55.0)
-    detected_ending_starts = []
-    for s in skip_ranges:
+    # 1. Xác định vùng an toàn Opening (chỉ cắt 35s đầu ở chương/tập mở đầu thực sự)
+    if is_first_ep:
+        min_safe_time = 35.0 if max_dur >= 120.0 else round(min(25.0, max_dur * 0.12), 2)
+    else:
+        min_safe_time = 0.0
+
+    for s in (skip_ranges or []):
         s_st = float(s.get("start_sec", s.get("start", 0.0)))
         s_en = float(s.get("end_sec", s.get("end", 0.0)))
         reason = str(s.get("reason", "")).lower()
-        if "end" in reason or s_en >= max_duration - 60.0:
+        if "open" in reason or "title" in reason or (is_first_ep and s_st <= 5.0):
+            if s_en < max_dur * 0.75:
+                min_safe_time = max(min_safe_time, s_en)
+
+    # 2. Luôn loại bỏ 6s end-card tĩnh (trong khoảng 5-8s) ở cuối chương/tập cuối;
+    #    tập/chương dài cắt thêm ending credits (>= 30-55s khi có credits)
+    end_card_trim = 6.0 if max_dur > 20.0 else round(max_dur * 0.20, 2)
+    tail_hard_limit = max(min_safe_time + 4.0, max_dur - end_card_trim)
+    if max_dur >= 240.0:
+        hard_cutoff = max(min_safe_time + 20.0, max_dur - 55.0)
+    elif max_dur >= 90.0:
+        hard_cutoff = max(min_safe_time + 12.0, max_dur - max(12.0, end_card_trim))
+    else:
+        hard_cutoff = tail_hard_limit
+
+    detected_ending_starts = []
+    for s in (skip_ranges or []):
+        s_st = float(s.get("start_sec", s.get("start", 0.0)))
+        s_en = float(s.get("end_sec", s.get("end", 0.0)))
+        reason = str(s.get("reason", "")).lower()
+        if ("end" in reason or s_en >= max_dur - 60.0) and s_st > min_safe_time + 4.0:
             detected_ending_starts.append(s_st)
 
     if detected_ending_starts:
-        safe_ending_start = min(detected_ending_starts) - 15.0
-        max_safe_time = min(hard_cutoff, safe_ending_start)
+        safe_ending_start = min(detected_ending_starts) - (15.0 if max_dur >= 240.0 else 5.0)
+        max_safe_time = min(tail_hard_limit, max(min_safe_time + 6.0, min(hard_cutoff, safe_ending_start)))
     else:
-        max_safe_time = hard_cutoff
+        max_safe_time = min(tail_hard_limit, hard_cutoff)
 
-    if max_safe_time <= min_safe_time + 40.0:
-        max_safe_time = max(min_safe_time + 40.0, max_duration - 40.0)
+    if is_last_ep:
+        max_safe_time = min(max_safe_time, max(min_safe_time + 4.0, max_dur - end_card_trim))
+
+    if max_safe_time <= min_safe_time + 6.0:
+        max_safe_time = max(min_safe_time + 6.0, max_dur - end_card_trim)
+    max_safe_time = min(max_dur - (end_card_trim if is_last_ep and max_dur > 20.0 else 0.5), max_safe_time)
+    if max_safe_time <= min_safe_time:
+        min_safe_time = 0.0
+        max_safe_time = max(4.0, max_dur - end_card_trim)
 
     # 3. Thu thập danh sách cấm (skips)
-    skips = [(0.0, min_safe_time), (max_safe_time, max_duration + 100.0)]
-    for s in skip_ranges:
+    skips = [(0.0, min_safe_time), (max_safe_time, max_dur + 100.0)]
+    for s in (skip_ranges or []):
         s_st = float(s.get("start_sec", s.get("start", 0.0)))
         s_en = float(s.get("end_sec", s.get("end", 0.0)))
         if s_en > s_st:
@@ -133,6 +156,7 @@ def sanitize_narration_blocks(
     num_blocks = len(blocks)
     for idx, b in enumerate(blocks):
         script_text = ReviewWriter.clean_text_for_vietnamese(b.get("script", "")).strip()
+        script_text = ReviewWriter.fix_self_paired_name_repetition(script_text)
         if not script_text:
             continue
 
@@ -163,9 +187,10 @@ def sanitize_narration_blocks(
                     clean_ranges.append({"start": round(v_st, 2), "end": round(v_en, 2)})
 
         if not clean_ranges:
-            span = (max_safe_time - min_safe_time) / max(1, num_blocks)
-            fallback_st = round(min_safe_time + idx * span, 2)
-            fallback_en = round(min(max_safe_time, fallback_st + span), 2)
+            span = max(2.0, (max_safe_time - min_safe_time) / max(1, num_blocks))
+            fallback_st = round(min(max_safe_time - 2.5, min_safe_time + idx * span), 2)
+            fallback_st = round(max(min_safe_time, fallback_st), 2)
+            fallback_en = round(min(max_safe_time, fallback_st + max(4.0, span)), 2)
             if fallback_en - fallback_st < 3.0:
                 fallback_st = round(max(min_safe_time, fallback_en - 6.0), 2)
             clean_ranges = [{"start": fallback_st, "end": fallback_en}]
@@ -181,7 +206,7 @@ def sanitize_narration_blocks(
         if not re.search(r"Cool\s*Mèo\s*Phim", clean_blocks[0]["script"], re.IGNORECASE):
             clean_blocks[0]["script"] = "Chào mừng quý khán giả đến với Cool Mèo Phim. " + clean_blocks[0]["script"]
     elif not is_first_ep and clean_blocks:
-        clean_blocks[0]["script"] = re.sub(r"^Chào mừng quý khán giả đến với Cool Mèo Phim[.,\s]*", "", clean_blocks[0]["script"], flags=re.IGNORECASE).strip()
+        clean_blocks[0]["script"] = re.sub(r"^Chào mừng quý khán giả đến với Cool\s*Mèo\s*Phim[.,\s]*", "", clean_blocks[0]["script"], flags=re.IGNORECASE).strip()
 
     if is_last_ep and clean_blocks:
         # Gỡ bỏ mọi câu kêu gọi Like / Đăng ký kênh bị lặp với giọng đọc có sẵn trong Outro cuối video
@@ -307,15 +332,25 @@ def process_drama_voice_driven(
             print(f"[MAIN] Thời lượng file gốc Tập {ep_idx}/{total_episodes}: {ep_raw_dur:.1f}s ({ep_raw_dur/60:.1f} phút)")
 
             # KIỂM TRA ĐIỀU KIỆN CHIA CHƯƠNG THEO THỜI GIAN (TIME-BASED CHAPTER CHUNKING)
-            # Nếu tập/phim dài trên 12 phút (> 720s) -> Tự động cắt nhỏ thành các chương 8-10 phút (540s - 600s)
+            # Nếu tập/phim dài trên 12 phút (> 720s) -> Chia thành các chương 8-10 phút (gộp phần đuôi < 240s vào chương kế trước)
             if ep_raw_dur > 720.0:
                 CHUNK_SEC = 600.0  # 10 phút/chương
-                num_chunks = int(math.ceil(ep_raw_dur / CHUNK_SEC))
-                print(f"[MAIN] ⏱️ KÍCH HOẠT TIME-BASED CHAPTER CHUNKING: Tập {ep_idx} dài {ep_raw_dur/60:.1f}p (> 12 phút) -> Chia thành {num_chunks} chương nối tiếp (8-10 phút/chương)...")
+                raw_num = int(math.ceil(ep_raw_dur / CHUNK_SEC))
+                chunk_bounds = [
+                    ((i - 1) * CHUNK_SEC, min(ep_raw_dur, i * CHUNK_SEC))
+                    for i in range(1, raw_num + 1)
+                ]
+                # Tránh tạo chương cuối quá ngắn (< 240s) dễ chạm end-card tĩnh và hụt quỹ hình
+                if len(chunk_bounds) >= 2 and (chunk_bounds[-1][1] - chunk_bounds[-1][0]) < 240.0:
+                    prev_st, _ = chunk_bounds[-2]
+                    _, last_en = chunk_bounds[-1]
+                    chunk_bounds[-2] = (prev_st, last_en)
+                    chunk_bounds.pop()
 
-                for ch_idx in range(1, num_chunks + 1):
-                    ch_start = (ch_idx - 1) * CHUNK_SEC
-                    ch_end = min(ep_raw_dur, ch_idx * CHUNK_SEC)
+                num_chunks = len(chunk_bounds)
+                print(f"[MAIN] ⏱️ KÍCH HOẠT TIME-BASED CHAPTER CHUNKING: Tập {ep_idx} dài {ep_raw_dur/60:.1f}p (> 12 phút) -> Chia thành {num_chunks} chương nối tiếp (không để đuôi quá ngắn)...")
+
+                for ch_idx, (ch_start, ch_end) in enumerate(chunk_bounds, start=1):
                     ch_dur = ch_end - ch_start
 
                     ch_tag = f"ep_{ep_idx:03d}_ch_{ch_idx:03d}"
@@ -329,12 +364,11 @@ def process_drama_voice_driven(
                     if (ch_tag in progress_data.get("completed_chunks", [])) and os.path.exists(chk_rendered_mp4) and os.path.getsize(chk_rendered_mp4) > 50000:
                         print(f"[CHECKPOINT HIT] Chương {ch_idx}/{num_chunks} ({ch_tag}) đã có sẵn, bỏ qua render.")
                         rendered_ep_files.append(chk_rendered_mp4)
-                        if os.path.exists(chk_ass_path):
-                            rendered_ep_ass_files.append(chk_ass_path)
+                        rendered_ep_ass_files.append(chk_ass_path if os.path.exists(chk_ass_path) else "")
                         continue
 
                     print(f"\n--- [TẬP {ep_idx}/{total_episodes} - CHƯƠNG {ch_idx}/{num_chunks}] ({ch_start:.0f}s - {ch_end:.0f}s, dài {ch_dur/60:.1f}p) ---")
-                    # Trích xuất video phân đoạn chương
+                    # Trích xuất video phân đoạn chương (kiểm tra thời lượng sau cut, tránh lệch keyframe / PTS ở chương cuối)
                     chunk_raw_video = str(work_tmp / f"{ch_tag}_raw.mp4")
                     cut_cmd = [
                         "ffmpeg", "-nostdin", "-y",
@@ -342,30 +376,46 @@ def process_drama_voice_driven(
                         "-i", raw_ep_video,
                         "-t", f"{ch_dur:.2f}",
                         "-c", "copy",
+                        "-avoid_negative_ts", "make_zero",
                         chunk_raw_video
                     ]
                     subprocess.run(cut_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                    if not os.path.exists(chunk_raw_video) or os.path.getsize(chunk_raw_video) < 50000:
+                    probed_chunk_dur = 0.0
+                    if os.path.exists(chunk_raw_video) and os.path.getsize(chunk_raw_video) >= 50000:
+                        try:
+                            probed_chunk_dur = VoiceDrivenEditor.probe_video(chunk_raw_video).get("duration", 0.0)
+                        except Exception:
+                            probed_chunk_dur = 0.0
+                    if (
+                        not os.path.exists(chunk_raw_video)
+                        or os.path.getsize(chunk_raw_video) < 50000
+                        or probed_chunk_dur < max(5.0, ch_dur - 5.0)
+                    ):
                         cut_cmd_re = [
                             "ffmpeg", "-nostdin", "-y",
                             "-ss", f"{ch_start:.2f}",
                             "-i", raw_ep_video,
                             "-t", f"{ch_dur:.2f}",
                             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
-                            "-c:a", "copy",
+                            "-c:a", "aac", "-b:a", "128k",
                             chunk_raw_video
                         ]
                         subprocess.run(cut_cmd_re, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                        try:
+                            probed_chunk_dur = VoiceDrivenEditor.probe_video(chunk_raw_video).get("duration", ch_dur)
+                        except Exception:
+                            probed_chunk_dur = ch_dur
 
-                    # Định mức thời lượng review chi tiết cho chương 10 phút:
-                    # Đoản kịch/phim ngắn (<= 3h): 3.5 - 4.5 phút review/chương (35% - 45% thời lượng gốc)
-                    # Phim dài (> 3h): 1.5 - 2.5 phút/chương (15% - 25% thời lượng gốc)
+                    effective_ch_dur = max(10.0, probed_chunk_dur if probed_chunk_dur > 0 else ch_dur)
+                    usable_ch_dur = max(10.0, effective_ch_dur - (6.0 if is_global_last and effective_ch_dur > 20.0 else 0.0))
+
+                    # Định mức thời lượng review tỷ lệ thuận với độ dài hữu dụng của chương (không ép min 200s lên đuôi ngắn)
                     if (total_episodes == 1 and ep_raw_dur <= 10800) or drama_type == "short_drama":
-                        target_dur = max(200.0, min(270.0, ch_dur * 0.40))
+                        target_dur = min(270.0, max(min(200.0, usable_ch_dur * 0.55), usable_ch_dur * 0.40))
                     else:
-                        target_dur = max(90.0, min(180.0, ch_dur * 0.20))
+                        target_dur = min(180.0, max(min(90.0, usable_ch_dur * 0.35), usable_ch_dur * 0.20))
 
-                    print(f"[PIPELINE] Gemini File API xem Chương {ch_idx}/{num_chunks} (Gốc: {ch_dur:.1f}s -> Budget: {target_dur:.1f}s)...")
+                    print(f"[PIPELINE] Gemini File API xem Chương {ch_idx}/{num_chunks} (Gốc: {effective_ch_dur:.1f}s -> Budget: {target_dur:.1f}s)...")
                     multimodal_data = ReviewWriter.write_full_review_multimodal(
                         source_video=chunk_raw_video,
                         drama_title=movie_title,
@@ -381,10 +431,12 @@ def process_drama_voice_driven(
                     if is_global_first:
                         multimodal_primary = multimodal_data
 
-                    # Cập nhật Story Bible với tên nhân vật đã khóa
+                    # Cập nhật Story Bible với tên nhân vật & hồ sơ giới tính đã khóa cứng
                     if multimodal_data.get("character_glossary"):
                         for orig, hv in multimodal_data["character_glossary"].items():
                             story_bible.add_character_mapping(orig, hv)
+                    if multimodal_data.get("character_registry"):
+                        story_bible.batch_lock_character_registry(multimodal_data["character_registry"])
                     if multimodal_data.get("rolling_summary"):
                         story_bible.update_rolling_summary(multimodal_data["rolling_summary"], episode_index=ch_idx)
                     story_bible.save()
@@ -393,7 +445,7 @@ def process_drama_voice_driven(
                     clean_blocks = sanitize_narration_blocks(
                         blocks=multimodal_data.get("narration_blocks", []),
                         skip_ranges=multimodal_data.get("skip_ranges", []),
-                        max_duration=ch_dur,
+                        max_duration=effective_ch_dur,
                         is_first_ep=is_global_first,
                         is_last_ep=is_global_last
                     )
@@ -407,7 +459,8 @@ def process_drama_voice_driven(
                         output_video_path=chk_rendered_mp4,
                         tmp_dir=str(work_tmp),
                         drama_type=drama_type,
-                        include_outro=False
+                        include_outro=False,
+                        is_last_chapter=is_global_last
                     )
                     if not render_ok or not os.path.exists(chk_rendered_mp4):
                         raise RuntimeError(f"Lỗi render checkpoint chương {ch_tag}")
@@ -416,6 +469,8 @@ def process_drama_voice_driven(
                     if raw_sub_ass.exists():
                         shutil.copy2(str(raw_sub_ass), chk_ass_path)
                         rendered_ep_ass_files.append(chk_ass_path)
+                    else:
+                        rendered_ep_ass_files.append("")
 
                     rendered_ep_files.append(chk_rendered_mp4)
                     if "completed_chunks" not in progress_data:
@@ -439,11 +494,11 @@ def process_drama_voice_driven(
                 if (ep_idx in progress_data.get("completed_episodes", [])) and os.path.exists(ep_rendered_mp4) and os.path.getsize(ep_rendered_mp4) > 50000:
                     print(f"[CHECKPOINT HIT] Tập {ep_idx}/{total_episodes} đã có sẵn ({ep_rendered_mp4}), bỏ qua render.")
                     rendered_ep_files.append(ep_rendered_mp4)
-                    if os.path.exists(ep_ass_chk):
-                        rendered_ep_ass_files.append(ep_ass_chk)
+                    rendered_ep_ass_files.append(ep_ass_chk if os.path.exists(ep_ass_chk) else "")
                     continue
 
-                target_dur = max(45.0, min(180.0, ep_raw_dur * 0.35))
+                usable_ep_dur = max(10.0, ep_raw_dur - (6.0 if is_last and ep_raw_dur > 20.0 else 0.0))
+                target_dur = max(30.0, min(180.0, usable_ep_dur * 0.35))
                 print(f"[PIPELINE] Gemini File API xem tập {ep_idx}/{total_episodes} (Gốc: {ep_raw_dur:.1f}s -> Budget: {target_dur:.1f}s)...")
                 multimodal_data = ReviewWriter.write_full_review_multimodal(
                     source_video=raw_ep_video,
@@ -463,6 +518,8 @@ def process_drama_voice_driven(
                 if multimodal_data.get("character_glossary"):
                     for orig, hv in multimodal_data["character_glossary"].items():
                         story_bible.add_character_mapping(orig, hv)
+                if multimodal_data.get("character_registry"):
+                    story_bible.batch_lock_character_registry(multimodal_data["character_registry"])
                 if multimodal_data.get("rolling_summary"):
                     story_bible.update_rolling_summary(multimodal_data["rolling_summary"], episode_index=ep_idx)
                 story_bible.save()
@@ -483,7 +540,8 @@ def process_drama_voice_driven(
                     output_video_path=ep_rendered_mp4,
                     tmp_dir=str(work_tmp),
                     drama_type=drama_type,
-                    include_outro=False
+                    include_outro=False,
+                    is_last_chapter=is_last
                 )
                 if not render_ok or not os.path.exists(ep_rendered_mp4):
                     raise RuntimeError(f"Lỗi render checkpoint tập {ep_idx}")
@@ -492,6 +550,8 @@ def process_drama_voice_driven(
                 if raw_sub_ass.exists():
                     shutil.copy2(str(raw_sub_ass), ep_ass_chk)
                     rendered_ep_ass_files.append(ep_ass_chk)
+                else:
+                    rendered_ep_ass_files.append("")
 
                 rendered_ep_files.append(ep_rendered_mp4)
                 if "completed_episodes" not in progress_data:
@@ -593,6 +653,7 @@ def process_drama_voice_driven(
                 "series_title": movie_title,
                 "vietnamese_title": vietnamese_title,
                 "total_episodes": total_episodes,
+                "character_registry": story_bible.character_registry,
                 "rolling_summary": story_bible.rolling_summary,
                 "genre": genre
             },

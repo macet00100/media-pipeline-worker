@@ -228,9 +228,12 @@ class SEOGenerator:
                     f"- TUYỆT ĐỐI CẤM dùng từ ngữ thuộc thể loại khác. "
                     f"(Ví dụ: Phim Hiện đại / Đô thị TUYỆT ĐỐI CẤM dùng 'XUYÊN KHÔNG', 'CUNG ĐÌNH', 'HOÀNG ĐẾ', 'VƯƠNG PHI', 'LÃNH CUNG', 'DI NƯƠNG').\n\n"
                     f"QUY TẮC ĐỘ DÀI & ĐA DẠNG BẮT BUỘC:\n"
-                    f"- line1_red_brush: ĐÚNG 2–3 TỪ HOÀN CHỈNH TRỌN NGHĨA (VD: {('TIỂU THƯ THẬT, TỔNG TÀI, ĐÔ THỊ' if genre == cls.GENRE_MODERN else 'XUYÊN KHÔNG, CỔ TRANG, THÁI TỬ PHI')}).\n"
-                    f"- line2_big_yellow: ĐÚNG 3–4 TỪ HOÀN CHỈNH TRỌN NGHĨA (VD: {('VẢ MẶT HÀO MÔN, LỘ THÂN PHẬN THẬT, TỔNG TÀI TRẢ GIÁ' if genre == cls.GENRE_MODERN else 'ĐOẠT QUYỀN HẬU CUNG, TRÙNG SINH BÁO THÙ')}).\n"
-                    f"- line3_yellow_block: ĐÚNG 4–5 TỪ HOÀN CHỈNH TRỌN NGHĨA bám sát tình tiết thực tế, TUYỆT ĐỐI KHÔNG lặp 'CẢ NHÀ QUỲ XIN'.\n"
+                    f"- line1_red_brush: ĐÚNG 2–3 TỪ HOÀN CHỈNH TRỌN NGHĨA rút trực tiếp từ BỐI CẢNH / ĐỀ TÀI THẬT CỦA PHIM trong tóm tắt "
+                    f"(VD: {('ĐIỀN VĂN TU TIÊN, NÔNG SẢN LINH KHÍ, ĐÔ THỊ KHỞI NGHIỆP, TIỂU THƯ THẬT, HÀO MÔN ĐẠI CHIẾN' if genre == cls.GENRE_MODERN else 'XUYÊN KHÔNG, CỔ TRANG CUNG ĐẤU, TRỌNG SINH BÁO THÙ')}). "
+                    f"CẤM gán nhãn 'HÀO MÔN ĐÔ THỊ' hay 'TỔNG TÀI' cho phim nông thôn, điền văn, làm ruộng, nông sản hay cổ trang!\n"
+                    f"- line2_big_yellow: ĐÚNG 3–4 TỪ HOÀN CHỈNH TRỌN NGHĨA bám sát cao trào thật của phim.\n"
+                    f"- line3_yellow_block: ĐÚNG 4–5 TỪ HOÀN CHỈNH TRỌN NGHĨA bám sát kết quả thực tế, TUYỆT ĐỐI KHÔNG lặp 'CẢ NHÀ QUỲ XIN'.\n"
+                    f"- TÍNH THỐNG NHẤT 3 TẦNG: Dòng 1 (bối cảnh thật) PHẢI khớp 100% cùng thế giới/câu chuyện với Dòng 2 và Dòng 3, cấm đá bối cảnh nhau.\n"
                     "- QUY TẮC BẮT BUỘC: Mỗi dòng PHẢI là một cụm từ hoàn chỉnh trọn vẹn ngữ nghĩa tiếng Việt. CẤM tuyệt đối cắt cụt giữa cụm từ hoặc bỏ lửng từ cuối (VD CẤM: 'BÍ MẬT HÀO', 'PHÁT HIỆN BÍ', 'CÔ VỢ CỦA', 'SỰ THẬT BỊ').\n\n"
                     f"YÊU CẦU CẤU TRÚC JSON CHÍNH XÁC:\n"
                     f"{{\n"
@@ -262,12 +265,24 @@ class SEOGenerator:
                         else:
                             l3 = "BẤT NGỜ PHÚT CUỐI!"
 
-                    # Kiểm tra xem có dính từ cấm của thể loại không
+                    # Kiểm tra xem có dính từ cấm hoặc đá bối cảnh (dán nhãn 'HÀO MÔN ĐÔ THỊ' cho phim làm ruộng/điền văn/cổ trang) không
                     combined_check = f"{l1} {l2} {l3}".lower()
+                    l1_lower = l1.lower()
                     forbidden_list = cls.FORBIDDEN_GENRE_KEYWORDS.get(genre, [])
                     has_conflict = any(kw in combined_check for kw in forbidden_list)
+
+                    story_text_lower = f"{movie_title} {rolling_summary} {script_corpus[:1200]}".lower()
+                    rural_kws = ["làm ruộng", "trồng trọt", "chủng điền", "điền văn", "nông sản", "nông thôn", "làng quê", "vườn rau", "chăn nuôi", "nông trại"]
+                    mansion_kws = ["hào môn", "tổng tài", "tập đoàn", "chủ tịch", "tiểu thư", "mẹ kế", "gia tộc", "biệt thự"]
+                    is_rural_story = any(k in story_text_lower for k in rural_kws) and not any(k in story_text_lower for k in ["hào môn", "tổng tài", "tập đoàn"])
+                    if is_rural_story and any(bad in l1_lower for bad in ["hào môn", "đô thị", "tổng tài"]):
+                        has_conflict = True
+                    # Dòng 1 tự mâu thuẫn với nội dung dòng 2-3 (VD dòng 1 hào môn nhưng dòng 2-3 nông thôn)
+                    if any(bad in l1_lower for bad in ["hào môn", "đô thị"]) and any(k in f"{l2} {l3}".lower() for k in rural_kws):
+                        has_conflict = True
+
                     if has_conflict:
-                        print(f"[SEOGenerator] ⚠️ Gemini sinh chữ thumbnail xung đột thể loại '{genre}'. Đang thử lại (lần {attempt + 1}/3)...")
+                        print(f"[SEOGenerator] ⚠️ Gemini sinh chữ thumbnail xung đột thể loại/bối cảnh '{genre}' (line1='{l1}'). Đang thử lại (lần {attempt + 1}/3)...")
                         continue
 
                     if l1 and l2 and l3:
@@ -291,29 +306,38 @@ class SEOGenerator:
             except Exception as e:
                 print(f"[SEOGenerator] Lỗi khi tạo thumbnail_layers với Gemini (lần {attempt + 1}/3): {e}")
 
-        # Fallback thông minh TUYỆT ĐỐI BÁM THEO THỂ LOẠI (Cấm fallback ngầm sai thể loại)
+        # Fallback thông minh TUYỆT ĐỐI BÁM THEO BỐI CẢNH & THỂ LOẠI THẬT (Cấm gán nhãn Hào môn cho phim điền văn/nông thôn)
         print(f"[SEOGenerator] Áp dụng fallback chuẩn thể loại '{genre}' cho thumbnail...")
-        sum_lower = (rolling_summary + " " + movie_title + " " + fallback_title).lower()
+        sum_lower = f"{rolling_summary} {movie_title} {fallback_title} {script_corpus[:800]}".lower()
+
+        rural_kws = ["làm ruộng", "trồng trọt", "chủng điền", "điền văn", "nông sản", "nông thôn", "làng quê", "vườn rau", "chăn nuôi", "linh khí"]
+        is_rural_theme = any(k in sum_lower for k in rural_kws)
 
         if genre == cls.GENRE_ANCIENT:
             return {
-                "line1_red_brush": "CỔ TRANG",
+                "line1_red_brush": "CỔ TRANG XUYÊN KHÔNG" if "xuyên" in sum_lower else "CỔ TRANG CUNG ĐẤU",
                 "line2_big_yellow": "ĐOẠT QUYỀN",
                 "line3_yellow_block": "CUNG ĐÌNH CHẤN ĐỘNG!"
             }
         elif genre == cls.GENRE_TRANSMIGRATION:
             return {
-                "line1_red_brush": "TRỌNG SINH",
-                "line2_big_yellow": "VẢ MẶT",
+                "line1_red_brush": "ĐIỀN VĂN TRỌNG SINH" if is_rural_theme else "TRỌNG SINH BÁO THÙ",
+                "line2_big_yellow": "VẢ MẶT NGƯỢC DÒNG",
                 "line3_yellow_block": "CẢ GIA TỘC HỐI HẬN!"
             }
         elif genre == cls.GENRE_ACTION:
             return {
-                "line1_red_brush": "CHIẾN THẦN",
-                "line2_big_yellow": "QUY LÃI",
+                "line1_red_brush": "CHIẾN THẦN TRỞ LẠI",
+                "line2_big_yellow": "QUY LÃI PHÁ ĐẢO",
                 "line3_yellow_block": "TOÀN THÀNH RUN RẨY!"
             }
         elif genre == cls.GENRE_MODERN:
+            if is_rural_theme:
+                return {
+                    "line1_red_brush": "NÔNG SẢN LINH KHÍ" if "linh khí" in sum_lower else "ĐIỀN VĂN ĐỔI ĐỜI",
+                    "line2_big_yellow": "LÀM GIÀU ĐỘC BƯỚC",
+                    "line3_yellow_block": "LÀNG QUÊ ĐỔI ĐỜI CHẤN ĐỘNG!"
+                }
             if any(k in sum_lower for k in ["hào môn", "tổng tài", "tiểu thư", "mẹ kế", "thẩm gia", "cố gia"]):
                 return {
                     "line1_red_brush": "TIỂU THƯ THẬT",
@@ -326,14 +350,14 @@ class SEOGenerator:
             cand_ok, _ = QualityValidator.is_truncated_thumbnail_phrase(cand, min_words=2)
             if 2 <= len(c_words) <= 4 and not cand_ok:
                 return {
-                    "line1_red_brush": "ĐÔ THỊ HÀO MÔN",
+                    "line1_red_brush": "ĐÔ THỊ KỊCH TÍNH",
                     "line2_big_yellow": cand,
                     "line3_yellow_block": "SỰ THẬT CHẤN ĐỘNG ĐƯỢC PHƠI BÀY!"
                 }
             return {
-                "line1_red_brush": "HÀO MÔN THẾ GIA",
+                "line1_red_brush": "PHIM HAY TRỌN BỘ",
                 "line2_big_yellow": "QUAY VỀ BÁO THÙ",
-                "line3_yellow_block": "TỔNG TÀI HỐI HẬN!"
+                "line3_yellow_block": "KỊCH TÍNH TỚI PHÚT CUỐI!"
             }
 
         # Fallback chung

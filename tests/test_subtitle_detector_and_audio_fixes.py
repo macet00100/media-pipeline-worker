@@ -216,7 +216,7 @@ class TestSubtitleDetectorAndAudioFixes(unittest.TestCase):
     @patch("src.audio.tts_engine.TTSEngine._synthesize_isolated_vtt")
     @patch("src.audio.tts_engine.TTSEngine.get_audio_duration", return_value=3.2)
     def test_tts_prepare_text_used_on_opening_and_preserves_display_brand(self, mock_dur, mock_vtt):
-        """Kiểm tra TTS sử dụng 'Cu-un Mèo Phim' ngay từ câu mở đầu nhưng vẫn giữ 'Cool Mèo Phim' trên ASS/SEO."""
+        """Kiểm tra TTS sử dụng 'kênh Mèo Phim' ngay từ câu mở đầu nhưng vẫn giữ 'Cool Mèo Phim' trên ASS/SEO."""
         out_mp3 = str(self.test_dir / "open.mp3")
         out_vtt = str(self.test_dir / "open.vtt")
 
@@ -230,11 +230,13 @@ class TestSubtitleDetectorAndAudioFixes(unittest.TestCase):
         dur, timings = TTSEngine.synthesize_with_timestamps(src_open, out_mp3)
         self.assertEqual(dur, 3.2)
         spoken_arg = mock_vtt.call_args[0][0]
-        self.assertIn("Cu-un Mèo Phim", spoken_arg)
+        self.assertIn("kênh Mèo Phim", spoken_arg)
+        self.assertNotIn("kênh kênh", spoken_arg.lower())
         self.assertNotIn("Cool Mèo Phim", spoken_arg)
+        self.assertNotIn("Cu-un", spoken_arg)
         self.assertNotIn("Cun Mèo Phim", spoken_arg)
         self.assertTrue(any("Cool Mèo Phim" in t["text"] for t in timings))
-        self.assertFalse(any("Cu-un" in t["text"] for t in timings))
+        self.assertFalse(any("kênh Mèo Phim" in t["text"] for t in timings))
 
         with patch(
             "src.intelligence.seo_generator.GeminiClient.get_client_and_model",
@@ -269,6 +271,219 @@ class TestSubtitleDetectorAndAudioFixes(unittest.TestCase):
         raw2 = "Kẻ ác bị trừng trị thích đáng! Nếu thấy phim hấp dẫn, hãy bấm like và đăng ký kênh để ủng hộ nhé."
         out2 = ReviewWriter.strip_outro_duplicate_cta(raw2)
         self.assertEqual(out2, "Kẻ ác bị trừng trị thích đáng!")
+
+    # ==================================================================
+    # Bộ test kiểm chứng 5 vá lỗi mới sau kiểm toán HXTbKx1YzDw (lz_168025)
+    # ==================================================================
+    def test_final_chapter_endcard_trim_and_backward_expand_no_freeze(self):
+        """(a) Chương cuối chạm biên nguồn: cắt 6s end-card, mở rộng lùi ngược quỹ cảnh thay vì freeze > 1.5s."""
+        # Giả lập tập/chương cuối dài 180s nhưng Gemini chỉ đánh dấu clip tới giây 172..179 (chạm end-card 174..180)
+        # và cần 16s hình ảnh -> phải cắt bỏ [174..180] và mở rộng lùi ngược mượn cảnh chưa dùng trước 174s!
+        used = [(20.0, 120.0)]  # phần đầu 20..120 đã dùng
+        cuts = VoiceDrivenEditor.slice_visual_to_audio(
+            t_audio=16.0,
+            source_clip_ranges=[{"start": 168.0, "end": 180.0}],
+            used_intervals=used,
+            source_duration=180.0,
+            is_last_chapter=True,
+            allow_backward_expand=True,
+        )
+        total_visual = round(sum(c["duration"] for c in cuts), 2)
+        self.assertGreaterEqual(total_visual, 16.0 - VoiceDrivenEditor.MAX_TPAD_SEC)
+        for c in cuts:
+            self.assertLessEqual(
+                float(c.get("raw_end", c["end"])),
+                180.0 - VoiceDrivenEditor.END_CARD_TRIM_SEC + 0.05,
+                f"Phát hiện lát cắt chạm vùng end-card 6s cuối: {c}",
+            )
+        # Phải mượn thêm cảnh lùi ngược (< 168.0) thay vì để thiếu gây freeze
+        self.assertTrue(any(c["start"] < 168.0 for c in cuts), f"Không mở rộng lùi ngược lấy cảnh: {cuts}")
+
+    @patch("src.video.voice_driven_editor.TTSEngine.get_audio_duration")
+    @patch("src.video.voice_driven_editor.TTSEngine.synthesize_with_timestamps")
+    def test_final_chapter_render_caps_tpad_and_keeps_subtitles_to_end(self, mock_tts, mock_get_dur):
+        """(a2) Render thật chương cuối 45s với range gần EOF -> không đứng hình > 4s và ASS kéo kín tới câu cuối."""
+        import subprocess
+        from src.qa.validator import QualityValidator
+        from src.video.series_stitcher import SeriesStitcher
+
+        src_vid = str(self.test_dir / "final_ch_45s.mp4")
+        subprocess.run([
+            "ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc=duration=45:size=720x1280:rate=30",
+            "-f", "lavfi", "-i", "sine=frequency=500:duration=45",
+            "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", src_vid
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+
+        def _fake_tts(text, out_mp3, max_retries=8):
+            subprocess.run([
+                "ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=480:duration=6.5",
+                "-c:a", "libmp3lame", "-ar", "24000", "-ac", "1", out_mp3
+            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            sents = TTSEngine.split_into_sentences(text)
+            t0 = 0.0
+            timings = []
+            for idx, s in enumerate(sents):
+                s_dur = 6.5 / max(1, len(sents))
+                timings.append({
+                    "index": idx,
+                    "text": TTSEngine.normalize_narration_text(s),
+                    "start_sec": round(t0, 3),
+                    "end_sec": round(t0 + s_dur, 3),
+                    "duration": round(s_dur, 3),
+                })
+                t0 += s_dur
+            return 6.5, timings
+
+        mock_tts.side_effect = _fake_tts
+        mock_get_dur.side_effect = lambda p: SeriesStitcher.get_media_duration(p)
+
+        render_tmp = self.test_dir / "render_final_tmp"
+        out_mp4 = str(self.test_dir / "final_ch_rendered.mp4")
+        blocks = [
+            {
+                "script": "Lâm Long thu hoạch vụ mùa đầu tiên thắng lớn. Dân làng vỡ òa vui mừng.",
+                "source_clip_ranges": [{"start": 35.0, "end": 44.0}],
+            },
+            {
+                "script": "Cuối cùng cô đã đưa cả thôn vượt qua nghịch cảnh thành công rực rỡ.",
+                "source_clip_ranges": [{"start": 38.0, "end": 45.0}],
+            },
+        ]
+        ok = VoiceDrivenEditor.render_voice_driven_video(
+            source_video=src_vid,
+            narration_blocks=blocks,
+            output_video_path=out_mp4,
+            tmp_dir=str(render_tmp),
+            include_outro=False,
+            is_last_chapter=True,
+        )
+        self.assertTrue(ok)
+        self.assertTrue(os.path.exists(out_mp4))
+
+        freeze_ok, freeze_m = QualityValidator.detect_freeze_frames(out_mp4, min_freeze_sec=4.0)
+        self.assertTrue(freeze_ok, f"Chương cuối vẫn bị freeze-frame > 4s: {freeze_m}")
+
+        ass_p = str(render_tmp / "subtitles_profile.ass")
+        gap_ok, gap_m = QualityValidator.check_ass_trailing_gap(ass_p, out_mp4, max_gap_sec=4.0)
+        self.assertTrue(gap_ok, f"Phụ đề cuối bị trống > 4s: {gap_m}")
+        self.assertIn("thành công rực rỡ", Path(ass_p).read_text(encoding="utf-8"))
+
+    @patch("src.audio.tts_engine.TTSEngine._synthesize_isolated_vtt")
+    @patch("src.audio.tts_engine.TTSEngine.get_audio_duration", return_value=9.0)
+    def test_block_vtt_mismatch_never_drops_trailing_sentences(self, mock_dur, mock_vtt):
+        """(a3) Khi Block-VTT trả về ít cue hơn số câu, câu cuối tuyệt đối không bị rớt khỏi timings/.ass."""
+        out_mp3 = str(self.test_dir / "mismatch.mp3")
+
+        def _fake_vtt(text, media_p, vtt_p, voice=None, timeout_sec=40.0):
+            Path(media_p).write_bytes(b"ID3" + b"\x00" * 1000)
+            # Chỉ có 1 cue cho block gồm 3 câu
+            Path(vtt_p).write_text("WEBVTT\n\n00:00:00.000 --> 00:00:08.500\nGom toàn bộ đoạn\n", encoding="utf-8")
+            return True
+
+        mock_vtt.side_effect = _fake_vtt
+        text_3_sents = "Câu một mở đầu cảnh quay. Câu hai diễn biến cao trào. Câu ba chốt kết trọn vẹn."
+        dur, timings = TTSEngine.synthesize_with_timestamps(text_3_sents, out_mp3)
+        self.assertEqual(dur, 9.0)
+        self.assertEqual(len(timings), 3)
+        self.assertIn("Câu ba chốt kết trọn vẹn", timings[-1]["text"])
+        self.assertGreaterEqual(timings[-1]["end_sec"], 8.9)
+
+    def test_qa_gate_catches_freeze_frame_and_trailing_sub_gap(self):
+        """(b) QA Gate đánh FAIL khi có đoạn đứng hình > 4s (dù có noise=alls=5) hoặc trống sub cuối > 4s."""
+        import subprocess
+        from src.qa.validator import QualityValidator
+
+        # 1. Tạo video 2s động + 6s đóng băng tpad kèm noise=alls=5
+        frozen_vid = str(self.test_dir / "frozen_with_noise.mp4")
+        subprocess.run([
+            "ffmpeg", "-y", "-f", "lavfi", "-i", "testsrc=duration=2:size=576x1024:rate=30",
+            "-vf", "tpad=stop_mode=clone:stop_duration=6,pad=720:1280:72:128,eq=contrast=1.10:saturation=1.16:gamma=1.04,noise=alls=5:allf=t",
+            "-c:v", "libx264", "-preset", "ultrafast", frozen_vid
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+        ok_f, m_f = QualityValidator.detect_freeze_frames(frozen_vid, min_freeze_sec=4.0)
+        self.assertFalse(ok_f, f"QA Gate không bắt được freeze-frame > 4s: {m_f}")
+        self.assertGreater(m_f["max_freeze_duration_sec"], 4.0)
+
+        # 2. Phụ đề dừng ở 2.0s trên thân video dài 8.0s -> trống 6.0s > 4.0s -> FAIL
+        bad_ass = str(self.test_dir / "short_sub.ass")
+        Path(bad_ass).write_text(
+            "[Script Info]\nScriptType: v4.00+\n[Events]\n"
+            "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+            "Dialogue: 0,0:00:00.00,0:00:02.00,Default,,0,0,0,,Chỉ hiện hai giây đầu.\n",
+            encoding="utf-8",
+        )
+        ok_s, m_s = QualityValidator.check_ass_trailing_gap(bad_ass, frozen_vid, max_gap_sec=4.0)
+        self.assertFalse(ok_s, f"QA Gate không bắt được lỗi trống phụ đề > 4s: {m_s}")
+        self.assertGreater(m_s["trailing_gap_sec"], 4.0)
+
+    def test_story_bible_character_registry_locks_gender_and_fixes_name_repeat(self):
+        """(d) StoryBible khóa character_registry (giới tính/đại từ/vai trò) và ReviewWriter lọc lặp 'Lâm Long và Lâm Long'."""
+        from src.intelligence.story_bible import StoryBible
+
+        bible = StoryBible(series_id="test_lam_long_lock", series_title="Linh Khí Trồng Trọt")
+        try:
+            bible.batch_lock_character_registry({
+                "Lâm Long": {"gender": "nữ", "pronoun": "cô", "role": "Nữ chính"},
+                "Tống Hạo": {"gender": "nam", "pronoun": "anh", "role": "Nam chính"},
+            })
+            # Thử ghi đè ngược giới tính ở chương sau -> PHẢI giữ nguyên khóa cũ 'nữ'/'cô'
+            bible.lock_character("Lâm Long", "Lâm Long", role="Nam phụ", gender="nam", pronoun="anh")
+            self.assertEqual(bible.character_registry["Lâm Long"]["gender"], "nữ")
+            self.assertEqual(bible.character_registry["Lâm Long"]["pronoun"], "cô")
+
+            ctx = bible.format_prompt_context()
+            self.assertIn("Lâm Long", ctx)
+            self.assertIn("nữ", ctx)
+            self.assertIn("cô", ctx)
+            self.assertIn("character_registry", ctx)
+
+            bad_text = (
+                "Sáng hôm đó, Lâm Long và Lâm Long bắt đầu hái rau linh khí. "
+                "Sau đó Lâm Long tiết lộ với Lâm Long bí mật của vườn cây. "
+                "Lâm Long mỉm cười, anh lập tức gọi thương lái tới."
+            )
+            errs = ReviewWriter.detect_self_paired_name_errors(bad_text, known_names=["Lâm Long"])
+            self.assertGreaterEqual(len(errs), 2)
+
+            fixed = ReviewWriter.fix_self_paired_name_repetition(bad_text, known_names=["Lâm Long"])
+            fixed = ReviewWriter.enforce_character_pronouns(fixed, story_bible=bible)
+            self.assertNotIn("Lâm Long và Lâm Long", fixed)
+            self.assertNotIn("với Lâm Long", fixed)
+            self.assertIn("cô lập tức", fixed)
+            self.assertNotIn("mỉm cười, anh", fixed)
+        finally:
+            shutil.rmtree(bible.series_dir, ignore_errors=True)
+
+    @patch("src.intelligence.gemini_client.GeminiClient.get_client_and_model")
+    def test_thumbnail_line1_matches_rural_setting_not_hao_mon_do_thi(self, mock_client):
+        """(e) Thumbnail dòng 1 không gắn nhãn Hào Môn Đô Thị cho phim điền văn/trồng trọt nông sản."""
+        from unittest.mock import MagicMock
+
+        mock_ai = MagicMock()
+        mock_client.return_value = (mock_ai, "gemini-model")
+        # Giả lập lần 1 Gemini trả về 'HÀO MÔN ĐÔ THỊ' đá bối cảnh nông thôn -> bị từ chối và retry sang lần 2
+        r1 = MagicMock()
+        r1.text = (
+            '{"line1_red_brush": "HÀO MÔN ĐÔ THỊ", '
+            '"line2_big_yellow": "NÔNG SẢN CHÁY HÀNG", '
+            '"line3_yellow_block": "LÀNG QUÊ ĐỔI ĐỜI NHANH CHÓNG!"}'
+        )
+        r2 = MagicMock()
+        r2.text = (
+            '{"line1_red_brush": "NÔNG SẢN LINH KHÍ", '
+            '"line2_big_yellow": "NÔNG SẢN CHÁY HÀNG", '
+            '"line3_yellow_block": "LÀNG QUÊ ĐỔI ĐỜI NHANH CHÓNG!"}'
+        )
+        mock_ai.models.generate_content.side_effect = [r1, r2]
+
+        layers = SEOGenerator.generate_thumbnail_layers(
+            movie_title="Linh Khí Trồng Trọt Nông Sản Nhà Tôi Cháy Hàng",
+            rolling_summary="Cô gái về quê trồng rau bằng linh khí giúp nông dân làm giàu.",
+            genre=SEOGenerator.GENRE_MODERN,
+        )
+        self.assertEqual(mock_ai.models.generate_content.call_count, 2)
+        self.assertNotIn("HÀO MÔN", layers["line1_red_brush"])
+        self.assertEqual(layers["line1_red_brush"], "NÔNG SẢN LINH KHÍ")
 
 
 if __name__ == "__main__":

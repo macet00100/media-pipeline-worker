@@ -40,6 +40,122 @@ class ReviewWriter:
         text = re.sub(r"\s+", " ", text).strip()
         return text
 
+    @classmethod
+    def detect_self_paired_name_errors(
+        cls,
+        text: str,
+        known_names: Optional[List[str]] = None
+    ) -> List[str]:
+        """
+        Phát hiện các mẫu lặp tên nhân vật phi logic trong cùng mệnh đề:
+        VD: 'Lâm Long và Lâm Long...', 'Lâm Long tiết lộ với Lâm Long...', 'giữa Lâm Long và Lâm Long'.
+        """
+        if not text:
+            return []
+        found: List[str] = []
+        candidates: List[str] = []
+        for kn in (known_names or []):
+            kn_clean = re.sub(r"\s+", " ", str(kn or "")).strip()
+            if len(kn_clean.split()) >= 1 and len(kn_clean) >= 2:
+                candidates.append(re.escape(kn_clean))
+
+        # Tự phát hiện cụm tên riêng viết hoa >= 2 từ (Lâm Long, Tống Hạo, Trần Diệp...)
+        auto_caps = r"[A-ZÀ-Ỹ][a-zà-ỹĐđ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹĐđ]+){1,3}"
+        name_group = "|".join(candidates + [auto_caps]) if candidates else auto_caps
+
+        p1 = re.compile(
+            rf"(?:giữa\s+)?(?P<n>{name_group})\s+(?:và|cùng(?:\s+với)?|với)\s+(?P=n)\b",
+            flags=re.UNICODE,
+        )
+        p2 = re.compile(
+            rf"\b(?P<n>{name_group})\s+(?:[^.!?]{{1,45}}?\s+)?(?:với|cho|cùng|tới)\s+(?P=n)\b",
+            flags=re.UNICODE,
+        )
+        for m in p1.finditer(text):
+            found.append(m.group(0).strip())
+        for m in p2.finditer(text):
+            s = m.group(0).strip()
+            if s not in found:
+                found.append(s)
+        return found
+
+    @classmethod
+    def fix_self_paired_name_repetition(
+        cls,
+        text: str,
+        known_names: Optional[List[str]] = None
+    ) -> str:
+        """
+        Kiểm tra hậu kỳ và tự động sửa/loại bỏ các mẫu lặp tên vô lý dạng
+        '<Tên X> và <Tên X>' hoặc '<Tên X> ... với <Tên X>' trong kịch bản.
+        """
+        if not text:
+            return ""
+        candidates: List[str] = []
+        for kn in (known_names or []):
+            kn_clean = re.sub(r"\s+", " ", str(kn or "")).strip()
+            if len(kn_clean.split()) >= 1 and len(kn_clean) >= 2:
+                candidates.append(re.escape(kn_clean))
+
+        auto_caps = r"[A-ZÀ-Ỹ][a-zà-ỹĐđ]+(?:\s+[A-ZÀ-Ỹ][a-zà-ỹĐđ]+){1,3}"
+        name_group = "|".join(candidates + [auto_caps]) if candidates else auto_caps
+
+        cleaned = text
+        # 1. 'giữa Lâm Long và Lâm Long' -> 'bên phía Lâm Long' / 'Lâm Long và Lâm Long' -> 'Lâm Long'
+        cleaned = re.sub(
+            rf"\bgiữa\s+(?P<n>{name_group})\s+(?:và|cùng(?:\s+với)?|với)\s+(?P=n)\b",
+            r"\g<n>",
+            cleaned,
+            flags=re.IGNORECASE | re.UNICODE,
+        )
+        cleaned = re.sub(
+            rf"(?P<n>{name_group})\s+(?:và|cùng(?:\s+với)?)\s+(?P=n)\b",
+            r"\g<n>",
+            cleaned,
+            flags=re.UNICODE,
+        )
+        # 2. 'Lâm Long tiết lộ với Lâm Long rằng...' -> bỏ vế thừa ' với <Tên X>' / ' cùng <Tên X>'
+        p_action = re.compile(
+            rf"(?P<n>{name_group})(?P<mid>\s+[^.!?]{{1,45}}?)\s+(?:với|cho|cùng|tới)\s+(?P=n)\b",
+            flags=re.UNICODE,
+        )
+        for _ in range(3):
+            nxt = p_action.sub(r"\g<n>\g<mid>", cleaned)
+            if nxt == cleaned:
+                break
+            cleaned = nxt
+
+        return re.sub(r"\s+", " ", cleaned).strip()
+
+    @classmethod
+    def enforce_character_pronouns(cls, text: str, story_bible: Optional[Any] = None) -> str:
+        """
+        Kiểm tra nhất quán đại từ xưng hô trong cùng câu dựa trên character_registry đã khóa cứng:
+        Nếu câu chỉ nhắc tới duy nhất một nhân vật đã khóa giới tính nữ ('cô') mà AI lỡ trượt thành 'anh',
+        tự động chỉnh lại đúng đại từ đã khóa (chỉ sửa khi câu không nhắc tới bất kỳ nhân vật nam nào).
+        """
+        if not text or not story_bible or not getattr(story_bible, "character_registry", None):
+            return text
+        registry = story_bible.character_registry
+        female_names = [n for n, info in registry.items() if str(info.get("gender", "")).lower() == "nữ"]
+        male_names = [n for n, info in registry.items() if str(info.get("gender", "")).lower() == "nam"]
+        if not female_names and not male_names:
+            return text
+
+        sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+        fixed_sents = []
+        for sent in sentences:
+            has_f = [n for n in female_names if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", sent)]
+            has_m = [n for n in male_names if re.search(rf"(?<!\w){re.escape(n)}(?!\w)", sent)]
+            if len(has_f) == 1 and not has_m and not re.search(r"\b(anh\s+trai|anh\s+ta|chồng|nam|ông|chú|bố|cha)\b", sent, re.IGNORECASE):
+                req_pronoun = registry[has_f[0]].get("pronoun", "cô") or "cô"
+                sent = re.sub(rf"({re.escape(has_f[0])}[^.!?]{{0,40}}?,\s*)anh(\b)", rf"\1{req_pronoun}\2", sent)
+            elif len(has_m) == 1 and not has_f and not re.search(r"\b(cô\s+gái|chị|vợ|nữ|bà|mẹ|tiểu\s+thư)\b", sent, re.IGNORECASE):
+                req_pronoun = registry[has_m[0]].get("pronoun", "anh") or "anh"
+                sent = re.sub(rf"({re.escape(has_m[0])}[^.!?]{{0,40}}?,\s*)cô(\b)", rf"\1{req_pronoun}\2", sent)
+            fixed_sents.append(sent)
+        return " ".join(fixed_sents).strip()
+
     VISUAL_LOGIC_PROMPT_RULES = (
         "\n[RÀNG BUỘC LOGIC HÌNH ẢNH & MẠCH KỊCH BẢN BẮT BUỘC]\n"
         "1. KIỂM TRA CHÉO NHÂN VẬT & ĐỘ TUỔI VỚI HÌNH ẢNH: Đối chiếu kỹ người xuất hiện trong khung hình và ảnh/đạo cụ trên màn hình. "
@@ -213,6 +329,10 @@ class ReviewWriter:
         if "rolling_summary" in result and result["rolling_summary"]:
             result["rolling_summary"] = cls.clean_text_for_vietnamese(result["rolling_summary"])
 
+        known_names: List[str] = []
+        if story_bible and getattr(story_bible, "character_registry", None):
+            known_names = list(story_bible.character_registry.keys())
+
         prev_block_script = ""
         for block in result["narration_blocks"]:
             raw_script = block.get("script", "")
@@ -221,6 +341,12 @@ class ReviewWriter:
                 raw_script = story_bible.apply_glossary_to_text(raw_script)
 
             cleaned = cls.clean_text_for_vietnamese(raw_script)
+            rep_hits = cls.detect_self_paired_name_errors(cleaned, known_names=known_names)
+            if rep_hits:
+                print(f"[ReviewWriter] ⚠️ Phát hiện lỗi lặp tên phi logic {rep_hits} -> tự động chuẩn hóa sạch.")
+                cleaned = cls.fix_self_paired_name_repetition(cleaned, known_names=known_names)
+            if story_bible:
+                cleaned = cls.enforce_character_pronouns(cleaned, story_bible=story_bible)
             cleaned = cls.deduplicate_seam_overlap(prev_block_script, cleaned)
             block["script"] = cleaned
             if not block["script"]:

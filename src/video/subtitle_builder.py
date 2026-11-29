@@ -172,9 +172,11 @@ class SubtitleBuilder:
 
                     for lw in lines:
                         w_cnt = len(lw)
-                        line_dur = (w_cnt / total_w) * sent_dur if total_w > 0 else sent_dur
+                        line_dur = max(0.25, (w_cnt / total_w) * sent_dur if total_w > 0 else sent_dur)
                         line_start = curr_time
                         line_end = min(abs_sent_end, line_start + line_dur)
+                        if line_end <= line_start + 0.05:
+                            line_end = min(abs_sent_end + 0.25, line_start + 0.25)
 
                         start_str = cls._format_ass_time(line_start)
                         end_str = cls._format_ass_time(line_end)

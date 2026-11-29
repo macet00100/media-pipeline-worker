@@ -316,8 +316,9 @@ HÃY XEM KỸ TỪNG GIÂY CỦA VIDEO, NGHE THOẠI TIẾNG TRUNG VÀ ĐỌC PH
      c) MÀN HÌNH CHUYỂN TẬP / TITLE CARDS: Các đoạn màn hình đen hoặc bảng chữ ghi số tập (như '第一集', '第二集', '第1集', 'Tập 1', 'Tập 2'...) xuất hiện ở đầu hoặc giữa phim. BẮT BUỘC đánh dấu chính xác vào skip_ranges với reason 'title_card' để cắt bỏ triệt để!
      d) MỌI ĐOẠN QUẢNG CÁO CHÈN GIỮA PHIM (quảng cáo đồ ăn bim bim, app, web cờ bạc, mã QR hoặc cảnh diễn viên hiện đại lạc quẻ).
 
-3. SỔ NHỚ CỐT TRUYỆN (character_glossary & rolling_summary):
+3. SỔ NHỚ CỐT TRUYỆN & KHÓA GIỚI TÍNH (character_glossary & character_registry & rolling_summary):
    - Nhận diện đúng các nhân vật chính xuất hiện trong tập phim, chuyển tên tiếng Trung sang Tên Hán Việt chuẩn xác.
+   - BẮT BUỘC khai báo đầy đủ vào `character_registry`: giới tính (`nam` hoặc `nữ`), đại từ nhân xưng khóa cứng (`cô` cho nữ / `anh` cho nam, hoặc `bà`/`ông`) và vai trò. TUYỆT ĐỐI KHÔNG tự ý đổi giới tính hoặc đại từ của bất kỳ nhân vật nào đã khóa ở các chương trước (VD nữ chính đã là 'cô' thì mọi chương sau BẮT BUỘC gọi là 'cô', cấm gọi nhầm thành 'anh').
    - rolling_summary: Tóm tắt diễn biến thật của tập phim theo góc nhìn NGHIÊM TÚC, kịch tính, hấp dẫn. TUYỆT ĐỐI CẤM dùng từ lóng cợt nhả cho các tình tiết tai nạn, đau thương, cái chết!
 
 4. KỊCH BẢN REVIEW TIẾNG DẪN HÌNH CHI TIẾT:
@@ -326,7 +327,7 @@ HÃY XEM KỸ TỪNG GIÂY CỦA VIDEO, NGHE THOẠI TIẾNG TRUNG VÀ ĐỌC PH
    {ending_instruction}
    - Mỗi phân đoạn review khoảng 35 đến 50 từ tiếng Việt, kể chi tiết diễn biến, lời thoại kịch tính, hành động và cảm xúc nhân vật trong từng phân cảnh cụ thể.
    - BẮT BUỘC KHỚP CẢNH 1-1: Mỗi phân đoạn phải có `source_clip_ranges` là khoảng thời gian [start, end] trong video gốc của chính cảnh đó. CẤM TUYỆT ĐỐI lấy hình ảnh rơi vào đoạn Ending Credits ({ending_hint:.1f}s đến {v_dur:.1f}s) hoặc đoạn Title Cards!
-   - Lời đọc 100% bằng Tiếng Việt chuẩn ngữ pháp, xưng hô ngôi thứ ba, KHÔNG chứa chữ Hán, KHÔNG lặp câu vô nghĩa.
+   - Lời đọc 100% bằng Tiếng Việt chuẩn ngữ pháp, xưng hô ngôi thứ ba, KHÔNG chứa chữ Hán, KHÔNG lặp câu vô nghĩa. CẤM TUYỆT ĐỐI lỗi lặp tên nhân vật với chính mình trong cùng câu (như 'Lâm Long và Lâm Long...', 'Lâm Long tiết lộ với Lâm Long...').
    - CHUẨN PHÁT THANH TRUYỀN HÌNH: Dùng câu văn giàu cảm xúc, đúng ngữ pháp. Tránh dùng các từ nhạy cảm dễ bị hệ thống giọng đọc chặn như 'kết thúc cuộc đời', 'đâm nát', 'chém giết' (thay bằng 'qua đời', 'va chạm mạnh', 'hư hỏng nặng', 'nguy cấp').
 
 Trả về duy nhất định dạng JSON chuẩn:
@@ -336,6 +337,9 @@ Trả về duy nhất định dạng JSON chuẩn:
   "rolling_summary": "Tóm tắt cốt truyện tập này theo văn phong nghiêm túc...",
   "character_glossary": {{
     "Tên_Gốc_Trung": "Tên_Hán_Việt"
+  }},
+  "character_registry": {{
+    "Tên_Hán_Việt": {{"gender": "nữ", "pronoun": "cô", "role": "Nữ chính"}}
   }},
   "skip_ranges": [
     {{"start_sec": 0.0, "end_sec": 35.0, "reason": "opening_credits"}},
@@ -431,10 +435,15 @@ Trả về duy nhất định dạng JSON chuẩn:
                 except Exception: pass
 
     @classmethod
-    def select_best_thumbnail_frame(cls, candidate_frame_paths: List[str]) -> Tuple[int, str, float]:
+    def select_best_thumbnail_frame(
+        cls,
+        candidate_frame_paths: List[str],
+        story_context: Optional[Dict[str, Any]] = None
+    ) -> Tuple[int, str, float]:
         """
         Dùng Gemini Vision để thẩm định 6-8 khung hình ứng viên,
-        bắt buộc chọn 1 khung hình có khuôn mặt nhân vật chính rõ nét, biểu cảm kịch tính nhất.
+        ưu tiên tuyệt đối khung hình có khuôn mặt NHÂN VẬT CHÍNH trẻ/nổi bật xuất hiện nhiều nhất, biểu cảm rõ nét,
+        tránh chọn nhân vật phụ thoáng qua.
         Đồng thời ước lượng chính xác tọa độ tâm khuôn mặt (face_cx_ratio) để crop ảnh dọc 9:16 chuẩn xác.
         """
         if not candidate_frame_paths:
@@ -442,15 +451,32 @@ Trả về duy nhất định dạng JSON chuẩn:
 
         client, model_name = cls.get_client_and_model()
 
+        ctx_hint = ""
+        if isinstance(story_context, dict):
+            title_h = story_context.get("vietnamese_title") or story_context.get("series_title") or ""
+            reg_h = story_context.get("character_registry") or {}
+            main_chars = []
+            if isinstance(reg_h, dict):
+                for cname, info in list(reg_h.items())[:4]:
+                    if isinstance(info, dict):
+                        main_chars.append(f"{cname} ({info.get('gender', '')}, {info.get('role', '')})")
+            sum_h = str(story_context.get("rolling_summary", ""))[:350]
+            if title_h or main_chars or sum_h:
+                ctx_hint = (
+                    f"\nBỐI CẢNH PHIM '{title_h}': Nhân vật chính: {', '.join(main_chars) or 'Chưa liệt kê rõ'}. "
+                    f"Tóm tắt ngắn: {sum_h}\n"
+                )
+
         images = []
         prompt_parts = [
             "Bạn là chuyên gia thiết kế Thumbnail YouTube triệu view cho kênh phim. "
-            "Dưới đây là các khung hình được trích xuất từ các cảnh sạch của phim. "
-            "Hãy đánh giá từng ảnh và CHỌN DUY NHẤT 1 KHUNG HÌNH TỐT NHẤT theo tiêu chí:\n"
-            "1. Có khuôn mặt nhân vật chính rõ nét, ánh mắt và biểu cảm kịch tính (tức giận, đau đớn, kinh ngạc, sắc lẹm).\n"
-            "2. Tuyệt đối KHÔNG chọn cảnh chụp lưng, chụp chân, váy, cảnh mờ hoặc cảnh không có người.\n"
-            "3. ƯỚC LƯỢNG TỌA ĐỘ TÂM KHUÔN MẶT CHÍNH (theo chiều ngang từ 0.0 mép trái đến 1.0 mép phải, ví dụ 0.5 là chính giữa, 0.7 là lệch sang phải).\n"
-            "4. Trả về JSON: {\"selected_index\": <chỉ số từ 0 đến N-1>, \"reason\": \"lý do chọn\", \"face_cx_ratio\": <float từ 0.1 đến 0.9>}\n"
+            "Dưới đây là các khung hình được trích xuất từ các cảnh sạch của phim."
+            f"{ctx_hint}\n"
+            "Hãy đánh giá từng ảnh và CHỌN DUY NHẤT 1 KHUNG HÌNH TỐT NHẤT theo thứ tự ưu tiên nghiêm ngặt:\n"
+            "1. ƯU TIÊN SỐ 1 — NHÂN VẬT CHÍNH NỔI BẬT: Chọn khung hình có KHUÔN MẶT NHÂN VẬT CHÍNH trẻ trung/nổi bật xuất hiện xuyên suốt trung tâm phim (nam chính / nữ chính), ánh mắt sắc nét và biểu cảm kịch tính (tức giận, bất ngờ, quyết đoán, đối đầu). TUYỆT ĐỐI TRÁNH chọn nhân vật phụ thoáng qua, quần chúng, hoặc vai phụ mờ nhạt nếu trong các ứng viên có ảnh rõ mặt nhân vật chính!\n"
+            "2. RÕ MẶT & BỐ CỤC ĐẸP: Nửa thân trên hoặc cận mặt rõ nét, ánh sáng tốt, KHÔNG quay lưng, KHÔNG nhòe chuyển động, KHÔNG chỉ thấy chân/đồ vật.\n"
+            "3. ƯỚC LƯỢNG TỌA ĐỘ TÂM KHUÔN MẶT NHÂN VẬT CHÍNH (theo chiều ngang từ 0.0 mép trái đến 1.0 mép phải).\n"
+            "4. Trả về JSON: {\"selected_index\": <chỉ số từ 0 đến N-1>, \"reason\": \"lý do chọn nhân vật chính\", \"face_cx_ratio\": <float từ 0.1 đến 0.9>}\n"
         ]
 
         for idx, p in enumerate(candidate_frame_paths):

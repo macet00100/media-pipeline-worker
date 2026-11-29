@@ -47,14 +47,12 @@ class TTSEngine:
         """
         Chuẩn hóa text riêng cho giọng đọc NamMinhNeural:
         1. Gọi normalize_narration_text để đồng bộ 100% từ vựng với phụ đề ASS.
-        2. Phiên âm 'Cool Mèo Phim' -> 'Cu-un Mèo Phim' cho vi-VN-NamMinhNeural
-           (đã kiểm chứng tách âm nối /u/ rõ ràng, triệt tiêu hoàn toàn lỗi đọc dính âm mũi 'Cung').
-           LƯU Ý: Chữ hiển thị trên phụ đề ASS và SEO luôn giữ 100% là 'Cool Mèo Phim'.
+        2. Thay thế tự nhiên 'Cool Mèo Phim' / '@CoolMeoPhim' thành 'kênh Mèo Phim' khi đọc TTS
+           (tránh edge-tts tách rời gượng thành 'Cu Un'), trong khi phụ đề ASS và SEO vẫn giữ 100% 'Cool Mèo Phim'.
         3. Dấu chấm kết thúc câu chuẩn hóa.
         """
         t = cls.normalize_narration_text(text)
-        t = re.sub(r"@CoolMeoPhim", "kênh Cu-un Mèo Phim", t, flags=re.IGNORECASE)
-        t = re.sub(r"\bCool\s*Mèo\s*Phim\b", "Cu-un Mèo Phim", t, flags=re.IGNORECASE)
+        t = re.sub(r"(?:kênh\s+)?(?:@CoolMeoPhim|\bCool\s*Mèo\s*Phim\b)", "kênh Mèo Phim", t, flags=re.IGNORECASE)
         t = t.strip().rstrip('.,;:!?-–— ')
         if t:
             t = t[0].upper() + t[1:] + "."
@@ -254,24 +252,48 @@ class TTSEngine:
                         vtt_content = vf.read()
                     cues = cls.parse_vtt_cues(vtt_content)
                     if cues:
-                        sentence_timings = []
-                        for idx, cue in enumerate(cues):
-                            if idx < len(sentences):
-                                disp_text = cls.normalize_narration_text(sentences[idx])
-                            else:
-                                disp_text = re.sub(r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim", "Cool Mèo Phim", cue["text"], flags=re.IGNORECASE)
-                            c_start = 0.0 if idx == 0 else sentence_timings[-1]["end_sec"]
-                            c_end = max(c_start + 0.3, cue["end_sec"])
-                            sentence_timings.append({
-                                "index": idx,
-                                "text": disp_text,
-                                "start_sec": round(c_start, 3),
-                                "end_sec": round(c_end, 3),
-                                "duration": round(c_end - c_start, 3)
-                            })
+                        def _restore_brand(s: str) -> str:
+                            s = cls.normalize_narration_text(s)
+                            return re.sub(r"\bkênh\s+Mèo\s+Phim\b", "Cool Mèo Phim", s, flags=re.IGNORECASE)
 
-                        # Đảm bảo mốc kết thúc câu cuối bao quát toàn bộ audio
+                        sentence_timings = []
+                        if len(cues) == len(sentences):
+                            for idx, cue in enumerate(cues):
+                                disp_text = cls.normalize_narration_text(sentences[idx])
+                                c_start = 0.0 if idx == 0 else sentence_timings[-1]["end_sec"]
+                                c_end = max(c_start + 0.3, min(round(dur, 3), cue["end_sec"]))
+                                sentence_timings.append({
+                                    "index": idx,
+                                    "text": disp_text,
+                                    "start_sec": round(c_start, 3),
+                                    "end_sec": round(c_end, 3),
+                                    "duration": round(c_end - c_start, 3)
+                                })
+                        else:
+                            # edge-tts gộp hoặc tách cue khác số câu -> phân bổ toàn bộ len(sentences) theo tỷ lệ số từ trên [0, dur] để KHÔNG BAO GIỜ rớt câu cuối!
+                            word_counts = [max(1, len(s.split())) for s in sentences]
+                            total_w = max(1, sum(word_counts))
+                            cur_t = 0.0
+                            for idx, sent in enumerate(sentences):
+                                disp_text = cls.normalize_narration_text(sent) or sent.strip()
+                                if idx == len(sentences) - 1:
+                                    c_end = round(dur, 3)
+                                else:
+                                    share = (word_counts[idx] / float(total_w)) * dur
+                                    c_end = min(round(dur, 3), round(cur_t + max(0.3, share), 3))
+                                c_end = max(cur_t + 0.15, c_end)
+                                sentence_timings.append({
+                                    "index": idx,
+                                    "text": disp_text,
+                                    "start_sec": round(cur_t, 3),
+                                    "end_sec": round(c_end, 3),
+                                    "duration": round(c_end - cur_t, 3)
+                                })
+                                cur_t = c_end
+
+                        # Đảm bảo mốc kết thúc câu cuối bao quát toàn bộ audio thực tế
                         if sentence_timings:
+                            sentence_timings[-1]["text"] = _restore_brand(sentence_timings[-1]["text"])
                             sentence_timings[-1]["end_sec"] = max(sentence_timings[-1]["end_sec"], round(dur, 3))
                             sentence_timings[-1]["duration"] = round(sentence_timings[-1]["end_sec"] - sentence_timings[-1]["start_sec"], 3)
 
@@ -357,9 +379,9 @@ class TTSEngine:
                 start_sec = current_offset
                 end_sec = current_offset + dur
 
-                # 3. Ghi mốc timestamp chuẩn xác cho từng câu (đồng bộ từ vựng với lời đọc)
-                norm_disp_text = cls.normalize_narration_text(sent)
-                norm_disp_text = re.sub(r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim", "Cool Mèo Phim", norm_disp_text, flags=re.IGNORECASE)
+                # 3. Ghi mốc timestamp chuẩn xác cho từng câu (đồng bộ từ vựng với lời đọc, bảo toàn 'Cool Mèo Phim')
+                norm_disp_text = cls.normalize_narration_text(sent).strip() or sent.strip()
+                norm_disp_text = re.sub(r"\bkênh\s+Mèo\s+Phim\b", "Cool Mèo Phim", norm_disp_text, flags=re.IGNORECASE) if "Cool" not in norm_disp_text else norm_disp_text
                 sentence_timings.append({
                     "index": idx,
                     "text": norm_disp_text,
@@ -403,6 +425,9 @@ class TTSEngine:
                     except: pass
 
             final_duration = cls.get_audio_duration(output_path)
+            if sentence_timings and final_duration > 0:
+                sentence_timings[-1]["end_sec"] = max(sentence_timings[-1]["end_sec"], round(final_duration, 3))
+                sentence_timings[-1]["duration"] = round(sentence_timings[-1]["end_sec"] - sentence_timings[-1]["start_sec"], 3)
             cls._last_sentence_timings = sentence_timings
             print(f"[TTSEngine] Hoàn tất TTS: {final_duration:.2f}s ({len(sentences)} câu, {len(text.split())} từ)")
 

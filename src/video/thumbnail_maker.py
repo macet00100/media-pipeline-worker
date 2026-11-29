@@ -22,11 +22,12 @@ class ThumbnailMaker:
         cls,
         video_path: str,
         tmp_dir: str,
-        skip_ranges: Optional[List[Dict[str, Any]]] = None
+        skip_ranges: Optional[List[Dict[str, Any]]] = None,
+        story_bible: Optional[Dict[str, Any]] = None
     ) -> str:
         """
-        Trích xuất 6 khung hình ứng viên từ các đoạn sạch của phim
-        và dùng Gemini Vision chọn ra 1 khung hình có khuôn mặt nhân vật biểu cảm kịch tính nhất.
+        Trích xuất 8 khung hình ứng viên từ các đoạn sạch của phim
+        và dùng Gemini Vision chọn ra 1 khung hình có khuôn mặt nhân vật chính nổi bật, biểu cảm kịch tính nhất.
         """
         output_dir = os.path.join(tmp_dir, "thumb_candidates")
         os.makedirs(output_dir, exist_ok=True)
@@ -57,18 +58,18 @@ class ThumbnailMaker:
                     return True
             return False
 
-        # Chọn 6 mốc thời gian sạch phân bổ đều từ 15% đến 80%
+        # Chọn 8 mốc thời gian sạch phân bổ đều từ 12% đến 78%
         candidate_ts = []
-        num_samples = 14
+        num_samples = 16
         for i in range(1, num_samples + 1):
-            t = duration * (0.15 + (i / (num_samples + 1)) * 0.65)
+            t = duration * (0.12 + (i / (num_samples + 1)) * 0.66)
             if not is_in_skip(t):
                 candidate_ts.append(t)
-            if len(candidate_ts) >= 6:
+            if len(candidate_ts) >= 8:
                 break
 
         if not candidate_ts:
-            candidate_ts = [duration * 0.3, duration * 0.5, duration * 0.7]
+            candidate_ts = [duration * 0.25, duration * 0.45, duration * 0.65]
 
         candidate_frames = []
         for idx, ts in enumerate(candidate_ts):
@@ -89,7 +90,13 @@ class ThumbnailMaker:
 
         print(f"[ThumbnailMaker] Đã trích xuất {len(candidate_frames)} khung hình ứng viên sạch.")
         try:
-            sel_res = GeminiClient.select_best_thumbnail_frame(candidate_frames)
+            if story_bible:
+                try:
+                    sel_res = GeminiClient.select_best_thumbnail_frame(candidate_frames, story_context=story_bible)
+                except TypeError:
+                    sel_res = GeminiClient.select_best_thumbnail_frame(candidate_frames)
+            else:
+                sel_res = GeminiClient.select_best_thumbnail_frame(candidate_frames)
             if len(sel_res) == 3:
                 sel_idx, best_path, face_cx_ratio = sel_res
             else:
@@ -759,7 +766,12 @@ class ThumbnailMaker:
     ) -> Tuple[str, str]:
         """Tạo trọn bộ 2 phiên bản Thumbnail chất lượng cao từ video gốc sạch."""
         clean_source = cls.resolve_clean_video_source(video_path, raw_video_path=raw_video_path)
-        best_frame_path, face_cx_ratio = cls.select_best_frame_with_ai(clean_source, tmp_dir, skip_ranges=skip_ranges)
+        best_frame_path, face_cx_ratio = cls.select_best_frame_with_ai(
+            clean_source,
+            tmp_dir,
+            skip_ranges=skip_ranges,
+            story_bible=story_bible
+        )
 
         # Chỉ cân chỉnh sáng/nét nhẹ trên khung hình gốc sạch rồi mới vẽ chữ 3 tầng
         bg_v = cls.prepare_clean_background(

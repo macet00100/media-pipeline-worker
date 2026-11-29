@@ -591,6 +591,141 @@ class QualityValidator:
             return 0.0
 
     @classmethod
+    def detect_freeze_frames(cls, video_path: str, min_freeze_sec: float = 4.0) -> Tuple[bool, Dict[str, Any]]:
+        """
+        KIỂM TRA CHỐNG ĐỨNG HÌNH TĨNH (FREEZE-FRAME):
+        Quét vùng hiển thị chính bên trong phần thân video (loại trừ Outro cuối),
+        làm mượt nhiễu hạt tạm thời noise=alls=5 để bắt chính xác hiện tượng đóng băng khung hình > 4.0s
+        ở bất kỳ vị trí nào (giữa hoặc cuối thân).
+        """
+        if not os.path.exists(video_path):
+            return False, {"error": "File không tồn tại"}
+
+        total_dur = cls.get_video_duration(video_path)
+        outro_path = str(ASSETS_DIR / "outtro.mp4")
+        outro_dur = cls.get_video_duration(outro_path) if os.path.exists(outro_path) else 10.0
+        if outro_dur <= 0:
+            outro_dur = 10.0
+
+        # Tách riêng thân video (nếu video có gắn outro phía sau -> total_dur > outro_dur + 3.0)
+        body_dur = max(0.0, total_dur - outro_dur) if total_dur > outro_dur + 3.0 else total_dur
+        if body_dur <= min_freeze_sec:
+            return True, {"max_freeze_duration_sec": 0.0, "body_duration_sec": round(body_dur, 2)}
+
+        # Crop vùng nội dung trung tâm [0.12..0.88 x, 0.12..0.88 y] + scale/gblur để khử noise=alls=5:allf=t
+        vf_expr = (
+            f"crop=w=iw*0.76:h=ih*0.76:x=iw*0.12:y=ih*0.12,"
+            f"scale=180:-2,gblur=sigma=1.5,freezedetect=n=0.005:d={min_freeze_sec:.2f}"
+        )
+        cmd = [
+            "ffmpeg", "-nostdin", "-t", f"{body_dur:.2f}",
+            "-i", video_path, "-vf", vf_expr, "-f", "null", "-"
+        ]
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+            durations: List[float] = []
+            open_start: Optional[float] = None
+            for line in res.stderr.splitlines():
+                if "lavfi.freezedetect.freeze_start:" in line:
+                    m_st = re.search(r"freeze_start:\s*([0-9.]+)", line)
+                    if m_st:
+                        open_start = float(m_st.group(1))
+                elif "lavfi.freezedetect.freeze_duration:" in line:
+                    m_d = re.search(r"freeze_duration:\s*([0-9.]+)", line)
+                    if m_d:
+                        durations.append(float(m_d.group(1)))
+                elif "lavfi.freezedetect.freeze_end:" in line:
+                    open_start = None
+            # Nếu khung hình đứng cứng kéo dài tới tận cuối phần thân mà freezedetect chưa kịp in freeze_duration
+            if open_start is not None:
+                tail_freeze = max(0.0, body_dur - open_start)
+                if tail_freeze >= min_freeze_sec:
+                    durations.append(tail_freeze)
+
+            max_freeze = round(max(durations), 2) if durations else 0.0
+            passed = max_freeze <= min_freeze_sec
+            return passed, {
+                "max_freeze_duration_sec": max_freeze,
+                "freeze_segments_count": len(durations),
+                "body_duration_sec": round(body_dur, 2),
+                "threshold_sec": min_freeze_sec
+            }
+        except Exception as e:
+            return True, {"warning": str(e), "max_freeze_duration_sec": 0.0}
+
+    @classmethod
+    def check_ass_trailing_gap(
+        cls,
+        ass_path: str,
+        final_video_path: str,
+        max_gap_sec: float = 4.0
+    ) -> Tuple[bool, Dict[str, Any]]:
+        """
+        KIỂM TRA CHỐNG RỚT PHỤ ĐỀ CUỐI THÂN PHIM:
+        Khoảng thời gian từ dòng phụ đề .ass cuối cùng tới hết phần thân (trước Outro)
+        tuyệt đối không được trống quá 4.0s.
+        """
+        if not ass_path or not os.path.exists(ass_path):
+            return False, {"error": "Không tìm thấy file ASS", "trailing_gap_sec": None}
+
+        total_dur = cls.get_video_duration(final_video_path)
+        if total_dur <= 0:
+            return True, {"note": "Không đo được thời lượng video"}
+
+        outro_path = str(ASSETS_DIR / "outtro.mp4")
+        outro_dur = cls.get_video_duration(outro_path) if os.path.exists(outro_path) else 10.0
+        if outro_dur <= 0:
+            outro_dur = 10.0
+
+        has_outro = total_dur > outro_dur + 3.0
+        body_end = max(0.0, total_dur - outro_dur) if has_outro else total_dur
+
+        def parse_t(t_str: str) -> float:
+            parts = t_str.strip().split(":")
+            return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+
+        max_sub_end = 0.0
+        line_count = 0
+        with open(ass_path, "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("Dialogue:"):
+                    parts = line.split(",", 9)
+                    if len(parts) >= 10:
+                        try:
+                            e_t = parse_t(parts[2])
+                            max_sub_end = max(max_sub_end, e_t)
+                            line_count += 1
+                        except Exception:
+                            pass
+
+        if body_end <= max_gap_sec and line_count > 0:
+            gap = max(0.0, body_end - max_sub_end)
+            return gap <= max_gap_sec, {
+                "trailing_gap_sec": round(gap, 2),
+                "last_ass_end_sec": round(max_sub_end, 2),
+                "body_end_sec": round(body_end, 2),
+                "dialogue_lines": line_count
+            }
+
+        if line_count == 0:
+            return False, {
+                "error": "File ASS không có dòng thoại nào",
+                "trailing_gap_sec": round(body_end, 2),
+                "last_ass_end_sec": 0.0,
+                "body_end_sec": round(body_end, 2),
+                "dialogue_lines": 0
+            }
+
+        trailing_gap = round(max(0.0, body_end - max_sub_end), 2)
+        return trailing_gap <= max_gap_sec, {
+            "trailing_gap_sec": trailing_gap,
+            "last_ass_end_sec": round(max_sub_end, 2),
+            "body_end_sec": round(body_end, 2),
+            "dialogue_lines": line_count,
+            "threshold_sec": max_gap_sec
+        }
+
+    @classmethod
     def validate_review_package(
         cls,
         final_video_path: str,
@@ -734,6 +869,24 @@ class QualityValidator:
         else:
             report["checks"]["compression_ratio_standard"] = True
 
+        # 14. MỚI: Cấm đứng hình tĩnh liên tục > 4.0s ở bất kỳ vị trí nào trong phần thân
+        freeze_ok, freeze_metrics = cls.detect_freeze_frames(final_video_path, min_freeze_sec=4.0)
+        report["checks"]["no_freeze_frame"] = freeze_ok
+        report["metrics"]["freeze_detection"] = freeze_metrics
+
+        # 15. MỚI: Cấm trống phụ đề .ass ở cuối thân phim > 4.0s trước Outro
+        eff_ass_path = ass_subtitles_path
+        if not eff_ass_path and output_dir:
+            cand_ass = os.path.join(output_dir, "subtitles.ass")
+            if os.path.exists(cand_ass):
+                eff_ass_path = cand_ass
+        if eff_ass_path and final_video_path and os.path.exists(final_video_path):
+            sub_tail_ok, sub_tail_metrics = cls.check_ass_trailing_gap(eff_ass_path, final_video_path, max_gap_sec=4.0)
+        else:
+            sub_tail_ok, sub_tail_metrics = True, {"note": "Bỏ qua (không có ASS/video)"}
+        report["checks"]["ass_no_trailing_gap"] = sub_tail_ok
+        report["metrics"]["ass_trailing_gap"] = sub_tail_metrics
+
         # Đánh giá tổng thể
         all_passed = all(report["checks"].values())
         report["passed"] = all_passed
@@ -743,7 +896,7 @@ class QualityValidator:
         with open(qa_path, "w", encoding="utf-8") as f:
             json.dump(report, f, ensure_ascii=False, indent=2)
 
-        # In rõ ràng ra stdout bảng 13/13 tiêu chí QA Gate (tên tiêu chí, PASS/FAIL, giá trị thực tế vs ngưỡng)
+        # In rõ ràng ra stdout bảng 15/15 tiêu chí QA Gate (tên tiêu chí, PASS/FAIL, giá trị thực tế vs ngưỡng)
         if t_ok:
             genre_tag = t_metrics.get("genre") or "ok"
             thumb_desc = f"{t_metrics.get('size_kb', 0)}KB [{genre_tag}]: {t_metrics.get('line1', '')[:10]}/{t_metrics.get('line2', '')[:10]}"
@@ -761,6 +914,10 @@ class QualityValidator:
         else:
             comp_str = "Bỏ qua (không có raw dur)"
 
+        freeze_str = f"Tĩnh max: {freeze_metrics.get('max_freeze_duration_sec', 0.0):.2f}s" if "max_freeze_duration_sec" in freeze_metrics else str(freeze_metrics.get("error", "N/A"))
+        tail_gap_val = sub_tail_metrics.get("trailing_gap_sec")
+        tail_sub_str = f"Trống cuối: {tail_gap_val:.2f}s" if tail_gap_val is not None else str(sub_tail_metrics.get("note", sub_tail_metrics.get("error", "N/A")))
+
         table_rows = [
             (1, "Độ phân giải & Codec", "video_resolution_standard", v_res_str, "720x1280 hoặc 1280x720"),
             (2, "Thumbnail & Thể loại", "thumbnail_exists", thumb_desc, "Tồn tại > 10 KB & đúng thể loại"),
@@ -774,11 +931,13 @@ class QualityValidator:
             (10, "Quét lặp N-gram kịch bản", "no_ngram_repetition", "0 cụm lặp bất thường" if ngram_ok else f"Lặp '{ngram_metrics.get('repeated_phrase')}' ({ngram_metrics.get('consecutive_repeats')} lần)", "<= 3 lần lặp liên tiếp"),
             (11, "Chất lượng Subtitle ASS", "ass_subtitles_quality", f"Dài: {ass_metrics.get('long_lines_count', 0)}, Đè: {ass_metrics.get('overlaps_count', 0)} ({ass_metrics.get('total_dialogue_lines', 0)} dòng)" if ass_subtitles_path else "Bỏ qua (không có ASS)", "<= 65 kt/dòng, đè <= 0.20s"),
             (12, "Độ bền vững Logo", "logo_persistence", f"TB: {logo_metrics.get('average_correlation', 0.0):.2f} (Điểm: {logo_metrics.get('correlation_scores', [])})", "TB >= 0.35 hoặc >= 2 mốc >= 0.30"),
-            (13, "Tỷ lệ nén nội dung phim", "compression_ratio_standard", comp_str, ">= 8.0% hoặc thân >= 300s")
+            (13, "Tỷ lệ nén nội dung phim", "compression_ratio_standard", comp_str, ">= 8.0% hoặc thân >= 300s"),
+            (14, "Chống đứng hình tĩnh", "no_freeze_frame", freeze_str, "<= 4.00s"),
+            (15, "Phụ đề kín đến hết thân", "ass_no_trailing_gap", tail_sub_str, "Trống cuối <= 4.00s")
         ]
 
         print("\n" + "=" * 90)
-        print("📋 BẢNG ĐÁNH GIÁ 13 TIÊU CHÍ CHẤT LƯỢNG (QA GATE - COOL MÈO PHIM)")
+        print("📋 BẢNG ĐÁNH GIÁ 15 TIÊU CHÍ CHẤT LƯỢNG (QA GATE - COOL MÈO PHIM)")
         print("=" * 90)
         print(f"{'#':<3} | {'Tiêu chí':<25} | {'Kết quả':<9} | {'Giá trị thực tế':<28} | {'Ngưỡng yêu cầu'}")
         print("-" * 90)

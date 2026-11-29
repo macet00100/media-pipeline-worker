@@ -263,8 +263,9 @@ class TestQualityFixesBatch10(unittest.TestCase):
     def test_e_tts_phonetic_cool_meo_phim_keeps_ass_intact(self):
         src = "Chào mừng quý khán giả đến với Cool Mèo Phim! Hãy đăng ký @CoolMeoPhim ngay."
         tts_out = TTSEngine.prepare_tts_text(src)
-        self.assertIn("Cu-un Mèo Phim", tts_out)
+        self.assertIn("kênh Mèo Phim", tts_out)
         self.assertNotIn("Cool Mèo Phim", tts_out)
+        self.assertNotIn("Cu-un", tts_out)
 
         # Trong khi đó hiển thị ASS và normalize_narration_text luôn giữ nguyên "Cool Mèo Phim"
         norm_disp = TTSEngine.normalize_narration_text(src)

@@ -351,17 +351,21 @@ class SeriesStitcher:
         header_lines = []
         dialogue_lines = []
         cum_offset = 0.0
+        header_captured = False
 
         for ep_idx, ass_p in enumerate(episode_ass_paths):
-            if not os.path.exists(ass_p):
+            dur = episode_durations[ep_idx] if ep_idx < len(episode_durations) else 0.0
+            if not ass_p or not os.path.exists(ass_p):
+                cum_offset += dur
                 continue
             with open(ass_p, "r", encoding="utf-8") as f:
                 lines = f.readlines()
 
             in_events = False
+            capture_header_now = not header_captured
             for line in lines:
                 line_str = line.strip()
-                if ep_idx == 0:
+                if capture_header_now:
                     if line_str.startswith("[Events]"):
                         in_events = True
                         header_lines.append(line)
@@ -369,9 +373,8 @@ class SeriesStitcher:
                         header_lines.append(line)
                     elif line_str.startswith("Format:") and in_events:
                         header_lines.append(line)
-                
+
                 if line_str.startswith("Dialogue:"):
-                    # Dialogue: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                     parts = line_str.split(",", 9)
                     if len(parts) >= 10:
                         try:
@@ -379,17 +382,26 @@ class SeriesStitcher:
                             end_t = parse_ass_time(parts[2]) + cum_offset
                             parts[1] = format_ass_time(start_t)
                             parts[2] = format_ass_time(end_t)
+                            # Bảo toàn 'Cool Mèo Phim' trên ASS gộp
+                            parts[9] = re.sub(
+                                r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim",
+                                "Cool Mèo Phim",
+                                parts[9],
+                                flags=re.IGNORECASE,
+                            )
                             dialogue_lines.append(",".join(parts) + "\n")
                         except Exception:
                             dialogue_lines.append(line if line.endswith("\n") else line + "\n")
                     else:
                         dialogue_lines.append(line if line.endswith("\n") else line + "\n")
 
+            if capture_header_now and header_lines:
+                header_captured = True
+
             # Cộng dồn thời lượng tập này
-            dur = episode_durations[ep_idx] if ep_idx < len(episode_durations) else 0.0
             cum_offset += dur
 
-        # Sắp xếp và làm sạch mốc thời gian để 0% chồng lấn giữa các chương
+        # Sắp xếp và làm sạch mốc thời gian để 0% chồng lấn giữa các chương, bảo toàn dòng cuối
         parsed_dialogues = []
         for dl in dialogue_lines:
             p = dl.strip().split(",", 9)
@@ -397,7 +409,7 @@ class SeriesStitcher:
                 try:
                     st = parse_ass_time(p[1])
                     et = parse_ass_time(p[2])
-                    parsed_dialogues.append({"start": st, "end": et, "parts": p})
+                    parsed_dialogues.append({"start": st, "end": max(st + 0.1, et), "parts": p})
                 except Exception:
                     pass
 
@@ -409,6 +421,10 @@ class SeriesStitcher:
                 if prev["end"] > item["start"]:
                     prev["end"] = max(prev["start"] + 0.1, item["start"] - 0.02)
                     prev["parts"][2] = format_ass_time(prev["end"])
+                    item["start"] = max(item["start"], prev["end"] + 0.01)
+                    item["end"] = max(item["start"] + 0.1, item["end"])
+                    item["parts"][1] = format_ass_time(item["start"])
+                    item["parts"][2] = format_ass_time(item["end"])
             if item["end"] > item["start"] + 0.05:
                 clean_dlines.append(item)
 
