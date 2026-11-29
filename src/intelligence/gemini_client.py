@@ -262,9 +262,9 @@ class GeminiClient:
 
         if is_last_part:
             ending_instruction = (
-                "- LỜI KẾT TRỌN BỘ: Vì đây là phần kết thúc toàn bộ phim, ở cuối phân đoạn cuối cùng (trước Outro) BẮT BUỘC có lời kết: "
-                "'Hãy bấm like và đăng ký kênh Cool Mèo Phim để đón xem những bộ phim hấp dẫn tiếp theo nhé.' "
-                "TUYỆT ĐỐI KHÔNG NÓI 'hẹn gặp lại ở tập tiếp theo' vì video này là trọn bộ cả bộ phim đã xong!"
+                "- LỜI KẾT TRỌN BỘ: Vì đây là phần kết thúc toàn bộ phim và video Outro phía sau đã có sẵn giọng đọc kêu gọi Like & Đăng ký kênh, "
+                "ở cuối phân đoạn cuối cùng CHỈ viết 1 câu chốt trọn vẹn cái kết số phận các nhân vật, TUYỆT ĐỐI KHÔNG lặp lại câu kêu gọi "
+                "'hãy bấm like và đăng ký kênh...' và TUYỆT ĐỐI KHÔNG nói 'hẹn gặp lại ở tập tiếp theo'!"
             )
         else:
             ending_instruction = (

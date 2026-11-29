@@ -112,13 +112,14 @@ class SubtitleBuilder:
     def generate_ass_subtitles(
         cls,
         aligned_segments: List[Dict[str, Any]],
-        output_ass_path: str
+        output_ass_path: str,
+        y_center: Optional[int] = None
     ) -> str:
         """
         Sinh file phụ đề ASS tiếng Việt đồng bộ tuyệt đối theo mốc timestamp từng câu
         và chia dòng chuẩn 4-6 từ/dòng.
         """
-        center_y = Settings.FROSTED_GLASS_CENTER_Y
+        center_y = int(y_center) if y_center is not None else Settings.FROSTED_GLASS_CENTER_Y
         font_sz = Settings.SUBTITLE_FONT_SIZE_VERTICAL
         pos_tag = f"\\pos(360,{center_y})\\an5"
 
@@ -150,7 +151,7 @@ class SubtitleBuilder:
                 # 1. ĐỒNG BỘ TUYỆT ĐỐI THEO TỪNG CÂU VỚI TIMESTAMP FFPROBE
                 for sent in sentence_timings:
                     sent_text = re.sub(
-                        r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim",
+                        r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim",
                         "Cool Mèo Phim",
                         sent.get("text", ""),
                         flags=re.IGNORECASE
@@ -189,7 +190,7 @@ class SubtitleBuilder:
             else:
                 # Fallback: Chia theo câu và phân bổ thời lượng nếu chưa có sentence_timings
                 script = re.sub(
-                    r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim",
+                    r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim",
                     "Cool Mèo Phim",
                     seg.get("script", ""),
                     flags=re.IGNORECASE

@@ -31,7 +31,7 @@ class TTSEngine:
         Thay thế các từ dễ bị false-positive hoặc vấp từ ngữ nghĩa.
         GIỮ NGUYÊN thương hiệu hiển thị 'Cool Mèo Phim'.
         """
-        t = re.sub(r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim", "Cool Mèo Phim", text, flags=re.IGNORECASE)
+        t = re.sub(r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim", "Cool Mèo Phim", text, flags=re.IGNORECASE)
         t = re.sub(r"\b(?:chị\s+gái|chị)\s+Lâm\b", "người chị Lâm", t, flags=re.IGNORECASE)
         t = re.sub(r"\bbệnh\s+tim\b(?!\s*mạch)", "bệnh tim mạch", t, flags=re.IGNORECASE)
         t = re.sub(r"\bcon\s+tim\b", "trái tim", t, flags=re.IGNORECASE)
@@ -47,14 +47,14 @@ class TTSEngine:
         """
         Chuẩn hóa text riêng cho giọng đọc NamMinhNeural:
         1. Gọi normalize_narration_text để đồng bộ 100% từ vựng với phụ đề ASS.
-        2. Phiên âm 'Cool Mèo Phim' -> 'Cun Mèo Phim' chỉ cho engine TTS tiếng Việt đọc chuẩn,
-           tránh bị đọc nhầm thành 'Cung Mèo Phim'.
+        2. Phiên âm 'Cool Mèo Phim' -> 'Cu-un Mèo Phim' cho vi-VN-NamMinhNeural
+           (đã kiểm chứng tách âm nối /u/ rõ ràng, triệt tiêu hoàn toàn lỗi đọc dính âm mũi 'Cung').
            LƯU Ý: Chữ hiển thị trên phụ đề ASS và SEO luôn giữ 100% là 'Cool Mèo Phim'.
         3. Dấu chấm kết thúc câu chuẩn hóa.
         """
         t = cls.normalize_narration_text(text)
-        t = re.sub(r"@CoolMeoPhim", "kênh Cun Mèo Phim", t, flags=re.IGNORECASE)
-        t = re.sub(r"\bCool\s*Mèo\s*Phim\b", "Cun Mèo Phim", t, flags=re.IGNORECASE)
+        t = re.sub(r"@CoolMeoPhim", "kênh Cu-un Mèo Phim", t, flags=re.IGNORECASE)
+        t = re.sub(r"\bCool\s*Mèo\s*Phim\b", "Cu-un Mèo Phim", t, flags=re.IGNORECASE)
         t = t.strip().rstrip('.,;:!?-–— ')
         if t:
             t = t[0].upper() + t[1:] + "."
@@ -259,7 +259,7 @@ class TTSEngine:
                             if idx < len(sentences):
                                 disp_text = cls.normalize_narration_text(sentences[idx])
                             else:
-                                disp_text = re.sub(r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim", "Cool Mèo Phim", cue["text"], flags=re.IGNORECASE)
+                                disp_text = re.sub(r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim", "Cool Mèo Phim", cue["text"], flags=re.IGNORECASE)
                             c_start = 0.0 if idx == 0 else sentence_timings[-1]["end_sec"]
                             c_end = max(c_start + 0.3, cue["end_sec"])
                             sentence_timings.append({
@@ -359,7 +359,7 @@ class TTSEngine:
 
                 # 3. Ghi mốc timestamp chuẩn xác cho từng câu (đồng bộ từ vựng với lời đọc)
                 norm_disp_text = cls.normalize_narration_text(sent)
-                norm_disp_text = re.sub(r"(?:Cu\s*lờ|Kun)\s*Mèo\s*Phim", "Cool Mèo Phim", norm_disp_text, flags=re.IGNORECASE)
+                norm_disp_text = re.sub(r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim", "Cool Mèo Phim", norm_disp_text, flags=re.IGNORECASE)
                 sentence_timings.append({
                     "index": idx,
                     "text": norm_disp_text,

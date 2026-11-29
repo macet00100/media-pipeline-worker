@@ -46,7 +46,8 @@ class ReviewWriter:
         "Tuyệt đối KHÔNG miêu tả sai lệch độ tuổi, thế hệ hoặc giới tính (VD CẤM tuyệt đối câu phi logic như 'người phụ nữ trưởng thành trong ảnh chính là mình lúc nhỏ', "
         "hoặc nhầm trẻ nhỏ với người lớn, nhầm mẹ/chị với chính nhân vật khi còn nhỏ).\n"
         "2. CHỐNG LẶP MỐI NỐI CHƯƠNG: KHÔNG lặp lại từ khóa hoặc tóm tắt lại câu cuối của phần trước khi mở đầu khối thoại mới.\n"
-        "3. CÂU CHỐT TRỌN VẸN Ở PHẦN CUỐI: Nếu là phần cuối (is_last=True), BẮT BUỘC viết ít nhất 1 câu kết thúc trọn vẹn số phận các nhân vật chính, kết thúc bằng dấu chấm (.), không bỏ lửng.\n"
+        "3. CÂU CHỐT TRỌN VẸN Ở PHẦN CUỐI: Nếu là phần cuối (is_last=True), BẮT BUỘC viết ít nhất 1 câu kết thúc trọn vẹn số phận các nhân vật chính, "
+        "kết thúc bằng dấu chấm (.), KHÔNG bỏ lửng và KHÔNG chèn lời kêu gọi Like/Đăng ký kênh (vì video Outro đã có sẵn).\n"
     )
 
     @classmethod
@@ -59,8 +60,28 @@ class ReviewWriter:
         """Gắn các ràng buộc kiểm tra chéo hình ảnh/độ tuổi và mạch truyện vào context truyền cho Gemini."""
         extra = cls.VISUAL_LOGIC_PROMPT_RULES
         if is_last:
-            extra += "-> ĐÂY LÀ CHƯƠNG CUỐI CÙNG: Bắt buộc chốt hạ trọn vẹn cái kết thực tế của phim ở đoạn cuối cùng trước CTA.\n"
+            extra += "-> ĐÂY LÀ CHƯƠNG CUỐI CÙNG: Bắt buộc chốt hạ trọn vẹn cái kết thực tế của phim ở đoạn cuối cùng (không chèn CTA Like/Đăng ký kênh trùng lặp với Outro).\n"
         return ((base_summary or "").strip() + "\n" + extra).strip()
+
+    @classmethod
+    def strip_outro_duplicate_cta(cls, text: str) -> str:
+        """
+        Gỡ bỏ các câu kêu gọi Like / Đăng ký kênh bị trùng lặp với lời đọc sẵn trong video Outro ở cuối thân phim.
+        """
+        if not text:
+            return ""
+        cta_patterns = [
+            r"(?:nếu\s+thấy\s+(?:phim\s+)?hấp\s+dẫn[,\s]*)?(?:hãy|nhớ|đừng\s+quên)?\s*(?:bấm|nhấn)\s*like\s*(?:và|,)?\s*(?:chia\s*sẻ[,\s]*)?(?:bấm\s*)?(?:đăng\s*ký|theo\s*dõi|subscribe)\s*kênh.*$",
+            r"(?:hãy|đừng\s+quên)\s*(?:đăng\s*ký|theo\s*dõi)\s*kênh\s*(?:Cool\s*Mèo\s*Phim)?.*$",
+            r"(?:hẹn\s+gặp\s+lại\s+ở\s+tập\s+tiếp\s+theo|đón\s+xem\s+tập\s+tiếp\s+theo).*$",
+        ]
+        cleaned = text.strip()
+        for pat in cta_patterns:
+            candidate = re.sub(pat, "", cleaned, flags=re.IGNORECASE).strip()
+            if candidate != cleaned and candidate:
+                cleaned = candidate
+        cleaned = re.sub(r"[,;:\-–—]+$", "", cleaned).strip()
+        return cleaned
 
     @classmethod
     def deduplicate_stuttered_words(cls, text: str) -> str:

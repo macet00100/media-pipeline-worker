@@ -179,11 +179,12 @@ class TestQualityFixesBatch10(unittest.TestCase):
         self.assertLessEqual(Settings.SUBTITLE_FONT_SIZE_VERTICAL, 33)
         self.assertGreaterEqual(Settings.SUBTITLE_FONT_SIZE_HORIZONTAL, 33)
 
-        # Kiểm tra filtergraph của CopyrightShield vẽ kính mờ trực tiếp lên khung lồng 576x1024
+        # Kiểm tra filtergraph của CopyrightShield vẽ kính mờ mỏng trực tiếp lên khung lồng 576x1024
         body_f = CopyrightShield.get_body_render_filter(720, 1280, "sub.ass", "fonts", inset_ratio=0.80)
         self.assertIn("[v_in_fg]scale=576:1024", body_f)
         self.assertIn("crop=576:", body_f)
-        self.assertIn("boxblur=24:3", body_f)
+        self.assertIn("boxblur=", body_f)
+        self.assertIn("color=black@0.40:t=fill", body_f)
 
         # Kiểm tra file ASS xuất từ SubtitleBuilder sử dụng font mới & trọng tâm mới
         ass_out = str(self.test_dir / "check.ass")
@@ -262,13 +263,13 @@ class TestQualityFixesBatch10(unittest.TestCase):
     def test_e_tts_phonetic_cool_meo_phim_keeps_ass_intact(self):
         src = "Chào mừng quý khán giả đến với Cool Mèo Phim! Hãy đăng ký @CoolMeoPhim ngay."
         tts_out = TTSEngine.prepare_tts_text(src)
-        self.assertIn("Cun Mèo Phim", tts_out)
+        self.assertIn("Cu-un Mèo Phim", tts_out)
         self.assertNotIn("Cool Mèo Phim", tts_out)
 
         # Trong khi đó hiển thị ASS và normalize_narration_text luôn giữ nguyên "Cool Mèo Phim"
         norm_disp = TTSEngine.normalize_narration_text(src)
         self.assertIn("Cool Mèo Phim", norm_disp)
-        self.assertNotIn("Cun Mèo Phim", norm_disp)
+        self.assertNotIn("Cu-un Mèo Phim", norm_disp)
 
         ass_p = str(self.test_dir / "brand.ass")
         SubtitleBuilder.generate_ass_subtitles([{
@@ -277,10 +278,11 @@ class TestQualityFixesBatch10(unittest.TestCase):
             "end_sec": 5.0,
             "duration": 5.0,
             "actual_tts_duration": 5.0,
-            "script": "Chào mừng bạn đến với Cun Mèo Phim và Cool Mèo Phim."
+            "script": "Chào mừng bạn đến với Cu-un Mèo Phim, Cun Mèo Phim và Cool Mèo Phim."
         }], ass_p)
         ass_text = Path(ass_p).read_text(encoding="utf-8")
         self.assertIn("Cool Mèo Phim", ass_text)
+        self.assertNotIn("Cu-un Mèo Phim", ass_text)
         self.assertNotIn("Cun Mèo Phim", ass_text)
 
     def test_e_seam_stutter_dedup_closing_and_visual_logic_rules(self):
@@ -358,12 +360,12 @@ class TestQualityFixesBatch10(unittest.TestCase):
         self.assertGreaterEqual(real_dur, 4.55, f"Thân phim bị cắt cụt trước khi audio + đệm im lặng dứt hẳn: {real_dur:.2f}s")
         self.assertLessEqual(real_dur, 5.2)
 
-        # Kiểm tra phụ đề ASS trong render_tmp giữ đúng Cool Mèo Phim & kết thúc >= 4.0s
+        # Kiểm tra phụ đề ASS trong render_tmp giữ đúng Cool Mèo Phim & căn đúng tọa độ khung lồng
         ass_path = render_tmp / "subtitles_profile.ass"
         ass_text = ass_path.read_text(encoding="utf-8")
         self.assertIn("Cool Mèo Phim", ass_text)
         self.assertIn(f"Arial,{Settings.SUBTITLE_FONT_SIZE_VERTICAL},", ass_text)
-        self.assertIn(f"\\pos(360,{Settings.FROSTED_GLASS_CENTER_Y})", ass_text)
+        self.assertRegex(ass_text, r"\\pos\(360,\d+\)")
 
     @staticmethod
     def _probe_real_dur(media_path: str) -> float:

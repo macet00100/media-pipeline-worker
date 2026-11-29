@@ -184,15 +184,16 @@ def sanitize_narration_blocks(
         clean_blocks[0]["script"] = re.sub(r"^Chào mừng quý khán giả đến với Cool Mèo Phim[.,\s]*", "", clean_blocks[0]["script"], flags=re.IGNORECASE).strip()
 
     if is_last_ep and clean_blocks:
-        clean_blocks[-1]["script"] = re.sub(r"(?:hẹn gặp lại ở tập tiếp theo|đón xem tập tiếp theo).*$", "", clean_blocks[-1]["script"], flags=re.IGNORECASE).strip()
+        # Gỡ bỏ mọi câu kêu gọi Like / Đăng ký kênh bị lặp với giọng đọc có sẵn trong Outro cuối video
+        stripped = ReviewWriter.strip_outro_duplicate_cta(clean_blocks[-1]["script"])
+        if stripped:
+            clean_blocks[-1]["script"] = stripped
         ReviewWriter.ensure_complete_closing_sentence(clean_blocks, is_last=True)
-        if not re.search(r"đăng ký kênh Cool Mèo Phim", clean_blocks[-1]["script"], re.IGNORECASE):
-            clean_blocks[-1]["script"] = clean_blocks[-1]["script"] + " Hãy bấm like và đăng ký kênh Cool Mèo Phim để đón xem những bộ phim hấp dẫn tiếp theo nhé."
     elif not is_last_ep and clean_blocks:
         for b in clean_blocks:
-            b["script"] = re.sub(r"Hãy bấm like và đăng ký kênh.*$", "", b["script"], flags=re.IGNORECASE).strip()
-            b["script"] = re.sub(r"hẹn gặp lại ở tập tiếp theo.*$", "", b["script"], flags=re.IGNORECASE).strip()
-            b["script"] = re.sub(r"đón xem tập tiếp theo.*$", "", b["script"], flags=re.IGNORECASE).strip()
+            stripped_b = ReviewWriter.strip_outro_duplicate_cta(b["script"])
+            if stripped_b:
+                b["script"] = stripped_b
             ReviewWriter.ensure_complete_closing_sentence([b], is_last=True)
 
     return clean_blocks

@@ -603,11 +603,71 @@ class VoiceDrivenEditor:
         return visual_cuts
 
     @classmethod
+    def compute_chapter_subtitle_geometry(
+        cls,
+        probe_info: Dict[str, Any],
+        sub_detection: Optional[Dict[str, Any]] = None,
+        inset_ratio: float = 0.80,
+        avg_zoom: float = 1.13
+    ) -> Dict[str, Any]:
+        """
+        Quy đổi tọa độ dải phụ đề gốc [y_min_norm, y_max_norm] qua phép zoom trung bình
+        và khung lồng 80% về tọa độ cố định trên khung thành phẩm:
+        - fg_glass_y, fg_glass_h (tọa độ chẵn bên trong khung lồng 80% để che nền mỏng gọn black@0.38-0.42).
+        - y_center, sub_pos (tọa độ tâm \\pos của phụ đề .ass tiếng Việt trên canvas tổng).
+        - Khi has_sub=False -> dùng vị trí thẩm mỹ mặc định ~78% khung lồng.
+        """
+        profile: OrientationProfile = probe_info["profile"]
+        w, h = profile.width, profile.height
+        cx = w // 2
+        inner_w = (round(w * inset_ratio) // 2) * 2
+        inner_h = (round(h * inset_ratio) // 2) * 2
+        inner_x = (w - inner_w) // 2
+        inner_y = (h - inner_h) // 2
+
+        slim_glass_h = 112 if h > w else 92
+        det = sub_detection or {}
+        has_sub = bool(det.get("has_sub", False))
+
+        if has_sub and det.get("y_min_norm") is not None and det.get("y_max_norm") is not None:
+            raw_y_min = float(det["y_min_norm"])
+            raw_y_max = float(det["y_max_norm"])
+            raw_center_norm = 0.5 * (raw_y_min + raw_y_max)
+            zoomed_center_norm = max(0.54, min(0.91, 0.5 + avg_zoom * (raw_center_norm - 0.5)))
+            fg_center_target = zoomed_center_norm * inner_h
+        else:
+            raw_y_min = None
+            raw_y_max = None
+            fg_center_target = 0.78 * inner_h
+
+        fg_glass_y = max(
+            8,
+            min(inner_h - slim_glass_h - 8, (int(round(fg_center_target - slim_glass_h / 2.0)) // 2) * 2)
+        )
+        fg_center_actual = fg_glass_y + slim_glass_h // 2
+        y_center = (int(round(inner_y + fg_center_actual)) // 2) * 2
+
+        return {
+            "has_sub": has_sub,
+            "raw_y_min_norm": raw_y_min,
+            "raw_y_max_norm": raw_y_max,
+            "inner_w": inner_w,
+            "inner_h": inner_h,
+            "inner_x": inner_x,
+            "inner_y": inner_y,
+            "fg_glass_y": fg_glass_y,
+            "fg_glass_h": slim_glass_h,
+            "y_center": y_center,
+            "sub_pos": rf"\pos({cx},{y_center})"
+        }
+
+    @classmethod
     def generate_profile_subtitles_ass(
         cls,
         subtitles_data: List[Dict[str, Any]],
         output_ass_path: str,
-        profile: OrientationProfile
+        profile: OrientationProfile,
+        custom_sub_pos: Optional[str] = None
     ):
         r"""
         Sinh file phụ đề ASS chuẩn hóa theo Profile:
@@ -633,7 +693,7 @@ class VoiceDrivenEditor:
         raw_events = []
         for sub in subtitles_data:
             text = re.sub(r"[\u4e00-\u9fff]+", "", sub.get("text", "")).strip()
-            text = re.sub(r"(?:Cu\s*lờ|Kun|Cun)\s*Mèo\s*Phim", "Cool Mèo Phim", text, flags=re.IGNORECASE)
+            text = re.sub(r"(?:Cu\s*lờ|Kun|Cun|Cu-?un|Cu-?ul|Kool)\s*Mèo\s*Phim", "Cool Mèo Phim", text, flags=re.IGNORECASE)
             text = re.sub(r"\s+", " ", text).strip()
             if not text:
                 continue
@@ -678,7 +738,7 @@ class VoiceDrivenEditor:
         # 3. Tạo header và events
         font_name = profile.sub_font
         fontsize = profile.sub_fontsize
-        pos_tag = profile.sub_pos
+        pos_tag = custom_sub_pos or profile.sub_pos
 
         header = f"""[Script Info]
 Title: Cool Mèo Phim Subtitles ({profile.name})
@@ -783,10 +843,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         tmp_path = Path(tmp_dir)
         tmp_path.mkdir(parents=True, exist_ok=True)
 
-        # 1. Nhận diện tỷ lệ
+        # 1. Nhận diện tỷ lệ & Tự động dò dải phụ đề gốc theo chương (OpenCV + NumPy)
+        from src.video.subtitle_detector import SubtitleBandDetector
         probe_info = cls.probe_video(source_video)
         profile: OrientationProfile = probe_info["profile"]
-        print(f"[VoiceDrivenEditor] Kích hoạt hồ sơ: {profile.name} ({probe_info['width']}x{probe_info['height']})")
+        sub_detection = SubtitleBandDetector.detect_subtitle_band(source_video)
+        sub_geom = cls.compute_chapter_subtitle_geometry(probe_info, sub_detection, inset_ratio=0.80, avg_zoom=1.13)
+        print(
+            f"[VoiceDrivenEditor] Kích hoạt hồ sơ: {profile.name} ({probe_info['width']}x{probe_info['height']}) | "
+            f"Sub gốc={'y=[' + str(sub_geom['raw_y_min_norm']) + ', ' + str(sub_geom['raw_y_max_norm']) + ']' if sub_geom['has_sub'] else 'KHÔNG CÓ'} -> "
+            f"Khung 80% glass=({sub_geom['fg_glass_y']}..{sub_geom['fg_glass_y'] + sub_geom['fg_glass_h']}), ASS={sub_geom['sub_pos']}"
+        )
 
         # 2. Xử lý kịch bản, TTS và Lát cắt hình ảnh
         from src.intelligence.review_writer import ReviewWriter
@@ -826,10 +893,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             script_text = ReviewWriter.deduplicate_seam_overlap(prev_script_text, raw_script)
             if not script_text:
                 script_text = ReviewWriter.deduplicate_stuttered_words(raw_script)
-            prev_script_text = script_text
-            clip_ranges = block.get("source_clip_ranges", [])
             is_first = (idx == 0)
             is_last = (idx == num_valid - 1)
+            if is_last:
+                script_text = ReviewWriter.strip_outro_duplicate_cta(script_text) or script_text
+            prev_script_text = script_text
+            clip_ranges = block.get("source_clip_ranges", [])
 
             # Nghỉ thở tự nhiên 1.2s giữa các khối kịch bản (trừ khối đầu tiên)
             b_pause = 0.0 if is_first else pause_dur
@@ -952,10 +1021,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         # 4. Cắt và nối các lát cắt hình ảnh từ phim gốc với Lá Chắn Bản Quyền Lớp 1 & Lớp 2
         from src.video.copyright_shield import CopyrightShield
 
-        # Kính mờ tiền zoom trên ảnh thô (width x height) che 70%..88% bề rộng 100%, tránh tint đen lệch khi zoom
-        raw_sub_y = round((profile.height * 0.69) / 2) * 2
-        raw_sub_h = round((profile.height * 0.19) / 2) * 2
-
         sliced_video_clips = []
         for c_idx, cut in enumerate(all_cuts):
             clip_out = str(tmp_path / f"cut_{c_idx}.mp4")
@@ -965,16 +1030,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             c_speed = cut.get("speed", 1.16 if (c_idx % 2 == 1) else 1.22)
             raw_read_dur = round(c_dur * c_speed + 0.15, 3)
 
-            # Lớp 1 (hflip + speed luân phiên) + Lớp 2 (blur che kín sub Trung TRƯỚC zoom) + Zoom lát
+            # Lớp 1 (hflip + speed luân phiên) + Lớp 2 (xóa đúng dải [y_min_norm, y_max_norm] TRƯỚC zoom khi has_sub=True) + Zoom lát
             cut_filter = CopyrightShield.get_cut_filter(
                 width=profile.width,
                 height=profile.height,
-                frosted_glass_y=raw_sub_y,
-                frosted_glass_h=raw_sub_h,
-                frosted_glass_w=profile.width,
                 zoom_ratio=c_zoom,
                 speed_factor=c_speed,
-                apply_dark_tint=False
+                apply_dark_tint=False,
+                sub_y_min_norm=sub_geom["raw_y_min_norm"],
+                sub_y_max_norm=sub_geom["raw_y_max_norm"],
+                has_sub=sub_geom["has_sub"]
             )
 
             cmd_cut = [
@@ -1035,9 +1100,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             if res_pad.returncode == 0 and os.path.exists(padded_visual) and os.path.getsize(padded_visual) > 5000:
                 raw_stitched_video = padded_visual
 
-        # 5. Tạo file phụ đề ASS chuẩn theo Profile
+        # 5. Tạo file phụ đề ASS chuẩn theo Profile & căn đúng trọng tâm dải nền từng chương
         ass_sub_path = str(tmp_path / "subtitles_profile.ass")
-        cls.generate_profile_subtitles_ass(all_subtitles, ass_sub_path, profile)
+        cls.generate_profile_subtitles_ass(
+            all_subtitles,
+            ass_sub_path,
+            profile,
+            custom_sub_pos=sub_geom["sub_pos"]
+        )
 
         # 6. Render thân phim hoàn chỉnh với Lá Chắn Bản Quyền Lớp 3 & Lớp 4
         movie_body_path = str(tmp_path / "movie_body_rendered.mp4")
@@ -1049,7 +1119,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         safe_ass = Path(ass_sub_path).resolve().as_posix().replace(":", "\\:")
         safe_fonts = Path(fonts_dir).resolve().as_posix().replace(":", "\\:")
 
-        # FILTERGRAPH 4 LỚP: Nền mờ sâu + Khung lồng thật 80% ở giữa + Viền kép tương phản cao + Logo + Subtitle ASS
+        # FILTERGRAPH 4 LỚP: Nền mờ sâu + Khung lồng thật 80% + Dải nền kính mờ mỏng tự căn + Logo + Subtitle ASS
         v_filters = CopyrightShield.get_body_render_filter(
             width=profile.width,
             height=profile.height,
@@ -1058,7 +1128,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             logo_size=profile.logo_size,
             logo_x=profile.logo_x,
             logo_y=profile.logo_y,
-            inset_ratio=0.80
+            inset_ratio=0.80,
+            fg_glass_y=sub_geom["fg_glass_y"],
+            fg_glass_h=sub_geom["fg_glass_h"],
+            has_sub=sub_geom["has_sub"]
         )
 
         # Hòa âm: Giọng đọc 150% + BGM 6% (nếu có)

@@ -1,5 +1,5 @@
 import os
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from config.settings import Settings
 
 
@@ -28,24 +28,49 @@ class CopyrightShield:
         cls,
         width: int,
         height: int,
-        frosted_glass_y: int,
-        frosted_glass_h: int,
-        frosted_glass_w: int,
+        frosted_glass_y: int = 0,
+        frosted_glass_h: int = 0,
+        frosted_glass_w: int = 0,
         zoom_ratio: float = 1.08,
         speed_factor: float = 1.18,
-        apply_dark_tint: bool = True
+        apply_dark_tint: bool = True,
+        sub_y_min_norm: Optional[float] = None,
+        sub_y_max_norm: Optional[float] = None,
+        has_sub: bool = True
     ) -> str:
         """
         Bộ lọc xử lý từng lát cắt hình ảnh:
         - Lật gương (hflip) + tăng tốc xen kẽ 1.15x - 1.25x (setpts=PTS/{speed_factor})
-        - Che sub Trung TRƯỚC KHI zoom (boxblur=24:3 + tùy chọn tint đen)
-        - Phóng zoom_ratio (1.08x hoặc 1.18x) và crop tâm về đúng kích thước chuẩn.
+        - Khi has_sub=True: Che sub Trung tại chính xác dải [sub_y_min_norm, sub_y_max_norm]
+          TRƯỚC KHI zoom & lồng khung 80% để chữ Hán không thể trượt lệch ra ngoài.
+        - Khi has_sub=False: Không làm mờ video gốc bừa bãi, chỉ hflip + speed + zoom.
+        - Phóng zoom_ratio (1.08x hoặc 1.18x) và crop tâm về đúng kích thước chẵn YUV420P.
         """
         zoom_w = round(width * zoom_ratio / 2) * 2
         zoom_h = round(height * zoom_ratio / 2) * 2
-        glass_y = max(0, min(height - 2, round(frosted_glass_y / 2) * 2))
-        glass_h = max(2, min(height - glass_y, round(frosted_glass_h / 2) * 2))
-        glass_w = max(2, min(width, round(frosted_glass_w / 2) * 2))
+
+        if not has_sub:
+            return (
+                f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
+                f"crop={width}:{height},setsar=1,fps={Settings.VIDEO_FPS},"
+                f"hflip,setpts=PTS/{speed_factor:.2f},"
+                f"scale={zoom_w}:{zoom_h}:flags=lanczos,"
+                f"crop={width}:{height}[v_out]"
+            )
+
+        if sub_y_min_norm is not None and sub_y_max_norm is not None:
+            raw_y = max(0, min(height - 2, (int(round(sub_y_min_norm * height)) // 2) * 2))
+            raw_end = max(raw_y + 2, min(height, (int(round(sub_y_max_norm * height)) // 2) * 2))
+            glass_y = raw_y
+            glass_h = max(2, min(height - glass_y, ((raw_end - raw_y) // 2) * 2))
+            glass_w = max(2, (width // 2) * 2)
+        else:
+            glass_y = max(0, min(height - 2, round(frosted_glass_y / 2) * 2))
+            glass_h = max(2, min(height - glass_y, round(frosted_glass_h / 2) * 2))
+            glass_w = max(2, min(width, round((frosted_glass_w or width) / 2) * 2))
+
+        luma_r = max(4, min(22, min(glass_w, glass_h) // 4))
+        chroma_r = max(2, min(11, min(glass_w, glass_h) // 8))
         tint_filter = (
             f",drawbox=x=0:y=0:w={glass_w}:h={glass_h}:color=black@0.35:t=fill"
             if apply_dark_tint else ""
@@ -57,7 +82,7 @@ class CopyrightShield:
             f"hflip,setpts=PTS/{speed_factor:.2f}[v_hf];"
             f"[v_hf]split=2[v_base][v_sub];"
             f"[v_sub]crop={glass_w}:{glass_h}:0:{glass_y},"
-            f"boxblur=24:3{tint_filter}[v_glass];"
+            f"boxblur={luma_r}:3:{chroma_r}:3{tint_filter}[v_glass];"
             f"[v_base][v_glass]overlay=0:{glass_y}[v_masked];"
             f"[v_masked]scale={zoom_w}:{zoom_h}:flags=lanczos,"
             f"crop={width}:{height}[v_out]"
@@ -74,37 +99,64 @@ class CopyrightShield:
         logo_size: int = 120,
         logo_x: int = 32,
         logo_y: int = 32,
-        inset_ratio: float = 0.80
+        inset_ratio: float = 0.80,
+        fg_glass_y: Optional[int] = None,
+        fg_glass_h: Optional[int] = None,
+        has_sub: bool = True
     ) -> str:
         """
         Bộ lọc ghép thân phim hoàn thiện (Lớp 3 + Lớp 4) chống Meta Rights Manager:
-        - Lớp 3: Nền mờ động sâu (boxblur=32:4 + tối 50%) + Khung lồng thật 80% (78-82%) ở giữa.
-                 Dải kính mờ che phụ đề được tính theo hệ tọa độ thực của khung lồng 80%
-                 (phủ kín 70%-86% chiều cao khung phim gốc bên trong 576x1024).
-                 Khung lồng có viền kép tương phản rõ nét: viền ngoài tối (black@0.70:t=4) + viền trong sáng (white@0.45:t=2).
-                 Biến đổi điện ảnh (contrast 1.10, saturation 1.16, gamma 1.04) + nhiễu hạt phim (noise=alls=5:allf=t).
-        - Lớp 4: Logo Mèo Thần Tài (32, 32) + Phụ đề ASS tiếng Việt căn giữa trọng tâm dải kính mờ mới.
+        - Lớp 3: Nền mờ động sâu (boxblur=32:4 + tối 50%) + Khung lồng thật 80% ở giữa.
+                 Dải nền kính mờ mỏng gọn (độ trong thanh thoát black@0.38-0.42, vừa đủ ôm 2 dòng chữ Việt 32pt)
+                 tự căn theo tọa độ thực (fg_glass_y, fg_glass_h) của dải phụ đề từng chương.
+                 Khi has_sub=False chỉ dùng lớp phủ tối nhẹ thanh thoát cho chữ Việt, không làm mờ video gốc.
+        - Lớp 4: Logo Mèo Thần Tài (32, 32) + Phụ đề ASS tiếng Việt căn giữa đúng trọng tâm dải nền.
         """
         inner_w = round(width * inset_ratio / 2) * 2
         inner_h = round(height * inset_ratio / 2) * 2
         inner_x = (width - inner_w) // 2
         inner_y = (height - inner_h) // 2
 
-        # Tọa độ thực trong khung lồng 80% (576x1024 -> y_rel=712..892, h=180; 1024x576 -> y_rel=400..500, h=100)
-        fg_glass_y = round((inner_h * 0.695) / 2) * 2
-        fg_glass_h = round((inner_h * 0.176) / 2) * 2
-        fg_glass_h = max(2, min(inner_h - fg_glass_y, fg_glass_h))
+        default_h = 112 if height > width else 92
+        glass_h = (round(fg_glass_h / 2) * 2) if fg_glass_h is not None else default_h
+        glass_h = max(2, min(inner_h - 16, glass_h))
+
+        if fg_glass_y is not None:
+            glass_y = round(fg_glass_y / 2) * 2
+        else:
+            # Mặc định thẩm mỹ ~78% chiều cao khung lồng 80%
+            glass_y = round((inner_h * 0.78 - glass_h / 2.0) / 2) * 2
+        glass_y = max(8, min(inner_h - glass_h - 8, glass_y))
+
+        luma_r = max(4, min(18, min(inner_w, glass_h) // 4))
+        chroma_r = max(2, min(9, min(inner_w, glass_h) // 8))
+
+        if has_sub:
+            glass_chain = (
+                f"[v_fg_sub]crop={inner_w}:{glass_h}:0:{glass_y},"
+                f"boxblur={luma_r}:2:{chroma_r}:2,"
+                f"drawbox=x=0:y=0:w={inner_w}:h={glass_h}:color=black@0.40:t=fill[v_fg_glass];"
+                f"[v_fg_base][v_fg_glass]overlay=0:{glass_y},"
+            )
+            fg_prefix = (
+                f"[v_in_fg]scale={inner_w}:{inner_h}:flags=lanczos,"
+                f"eq=contrast=1.10:saturation=1.16:gamma=1.04,noise=alls=5:allf=t,"
+                f"split=2[v_fg_base][v_fg_sub];"
+                f"{glass_chain}"
+            )
+        else:
+            # Không có phụ đề gốc: không làm mờ khung hình, chỉ thêm lớp tint mảnh để đọc rõ chữ Việt
+            fg_prefix = (
+                f"[v_in_fg]scale={inner_w}:{inner_h}:flags=lanczos,"
+                f"eq=contrast=1.10:saturation=1.16:gamma=1.04,noise=alls=5:allf=t,"
+                f"drawbox=x=0:y={glass_y}:w={inner_w}:h={glass_h}:color=black@0.38:t=fill,"
+            )
 
         filters = (
             f"[0:v]split=2[v_in_bg][v_in_fg];"
             f"[v_in_bg]scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
             f"boxblur=32:4,drawbox=x=0:y=0:w={width}:h={height}:color=black@0.50:t=fill[v_bg];"
-            f"[v_in_fg]scale={inner_w}:{inner_h}:flags=lanczos,"
-            f"eq=contrast=1.10:saturation=1.16:gamma=1.04,noise=alls=5:allf=t,"
-            f"split=2[v_fg_base][v_fg_sub];"
-            f"[v_fg_sub]crop={inner_w}:{fg_glass_h}:0:{fg_glass_y},"
-            f"boxblur=24:3,drawbox=x=0:y=0:w={inner_w}:h={fg_glass_h}:color=black@0.42:t=fill[v_fg_glass];"
-            f"[v_fg_base][v_fg_glass]overlay=0:{fg_glass_y},"
+            f"{fg_prefix}"
             f"drawbox=x=0:y=0:w={inner_w}:h={inner_h}:color=black@0.70:t=4,"
             f"drawbox=x=4:y=4:w={inner_w-8}:h={inner_h-8}:color=white@0.45:t=2[v_fg];"
             f"[v_bg][v_fg]overlay={inner_x}:{inner_y}[v_shielded];"
