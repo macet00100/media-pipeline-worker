@@ -234,7 +234,8 @@ class SEOGenerator:
                     f"- line2_big_yellow: ĐÚNG 3–4 TỪ HOÀN CHỈNH TRỌN NGHĨA bám sát cao trào thật của phim.\n"
                     f"- line3_yellow_block: ĐÚNG 4–5 TỪ HOÀN CHỈNH TRỌN NGHĨA bám sát kết quả thực tế, TUYỆT ĐỐI KHÔNG lặp 'CẢ NHÀ QUỲ XIN'.\n"
                     f"- TÍNH THỐNG NHẤT 3 TẦNG: Dòng 1 (bối cảnh thật) PHẢI khớp 100% cùng thế giới/câu chuyện với Dòng 2 và Dòng 3, cấm đá bối cảnh nhau.\n"
-                    "- QUY TẮC BẮT BUỘC: Mỗi dòng PHẢI là một cụm từ hoàn chỉnh trọn vẹn ngữ nghĩa tiếng Việt. CẤM tuyệt đối cắt cụt giữa cụm từ hoặc bỏ lửng từ cuối (VD CẤM: 'BÍ MẬT HÀO', 'PHÁT HIỆN BÍ', 'CÔ VỢ CỦA', 'SỰ THẬT BỊ').\n\n"
+                    "- QUY TẮC BẮT BUỘC: Mỗi dòng PHẢI là một cụm từ hoàn chỉnh trọn vẹn ngữ nghĩa tiếng Việt. CẤM tuyệt đối cắt cụt giữa cụm từ hoặc bỏ lửng từ cuối (VD CẤM: 'BÍ MẬT HÀO', 'PHÁT HIỆN BÍ', 'CÔ VỢ CỦA', 'SỰ THẬT BỊ').\n"
+                    "- CẤM CẮT LỬNG THÀNH NGỮ 4 CHỮ: Không dùng thành ngữ 4 chữ nếu không đủ chỗ viết trọn cả 2 vế (TUYỆT ĐỐI CẤM bỏ lửng nửa vế cuối như 'DỞ KHÓC' [của dở khóc dở cười], 'TIẾN THOÁI' [của tiến thoái lưỡng nan], 'SINH TỬ' lửng nghĩa, 'DỞ SỐNG', 'BÁN TÍN', 'NGHÌN CÂN'...). Nếu thiếu chỗ, hãy thay bằng cụm kết trọn nghĩa (VD: 'ĐÊM TÂN HÔN SÓNG GIÓ', 'ĐÊM TÂN HÔN BẤT NGỜ').\n\n"
                     f"YÊU CẦU CẤU TRÚC JSON CHÍNH XÁC:\n"
                     f"{{\n"
                     f'  "line1_red_brush": "2-3 từ bối cảnh/hook",\n'

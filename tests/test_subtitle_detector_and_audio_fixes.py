@@ -13,6 +13,7 @@ from main import sanitize_narration_blocks
 from src.audio.tts_engine import TTSEngine
 from src.intelligence.review_writer import ReviewWriter
 from src.intelligence.seo_generator import SEOGenerator
+from src.qa.validator import QualityValidator
 from src.video.copyright_shield import CopyrightShield
 from src.video.subtitle_builder import SubtitleBuilder
 from src.video.subtitle_detector import SubtitleBandDetector
@@ -484,6 +485,185 @@ class TestSubtitleDetectorAndAudioFixes(unittest.TestCase):
         self.assertEqual(mock_ai.models.generate_content.call_count, 2)
         self.assertNotIn("HÀO MÔN", layers["line1_red_brush"])
         self.assertEqual(layers["line1_red_brush"], "NÔNG SẢN LINH KHÍ")
+
+    def test_detect_movie_subtitle_band_clamps_height_with_heavy_motion_noise(self):
+        """(a, c) detect_movie_subtitle_band luôn giữ độ dày <= 0.15 và y_min >= 0.54 dù có nhiễu chuyển động dày ở 0.50-0.90."""
+        out_path = str(self.test_dir / "movie_noisy_motion_sub.mp4")
+        w, h, fps, dur = 540, 960, 10, 10
+        writer = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+        rng = np.random.default_rng(42)
+        lines = [
+            "CHUONG MOT HOI KY",
+            "BONG NHIEN PHAT HIEN RA",
+            "SU THAT KHO TIN NAY",
+            "KHONG THE NGUOI NGOAI BIET",
+        ]
+        try:
+            for i in range(fps * dur):
+                img = np.zeros((h, w, 3), dtype=np.uint8)
+                # Gây nhiễu chuyển động liên tục khắp vùng 0.48 - 0.91 trong MỌI khung hình
+                for k in range(5):
+                    y_box = int(h * (0.48 + 0.08 * ((i + k * 2) % 5)))
+                    x_box = int(rng.integers(int(w * 0.16), int(w * 0.72)))
+                    col = (int(rng.integers(40, 135)), int(rng.integers(40, 135)), int(rng.integers(40, 135)))
+                    cv2.rectangle(img, (x_box, y_box), (min(w - 20, x_box + 85), min(h - 20, y_box + 26)), col, -1)
+                    cv2.line(img, (int(w * 0.18), y_box + 8), (int(w * 0.80), y_box + 14), (110, 110, 110), 2)
+
+                # Intro (0-0.5s) và End-card (9.2-10s) không có sub, còn lại có sub cố định ở ~68%
+                if 5 <= i < 92:
+                    y_sub = int(round(h * 0.68))
+                    txt = lines[(i // 4) % len(lines)]
+                    cv2.putText(img, txt, (int(w * 0.16), y_sub), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 0, 0), 4, cv2.LINE_AA)
+                    cv2.putText(img, txt, (int(w * 0.16), y_sub), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (255, 255, 255), 2, cv2.LINE_AA)
+                writer.write(img)
+        finally:
+            writer.release()
+
+        det = SubtitleBandDetector.detect_movie_subtitle_band(out_path, num_frames=42)
+        self.assertTrue(det["has_sub"], f"Phải bắt trúng dải sub dù có nhiễu chuyển động 0.50-0.90: {det}")
+        band_h = det["y_max_norm"] - det["y_min_norm"]
+        self.assertLessEqual(band_h, 0.15, f"Độ dày vượt trần 0.15: {det}")
+        self.assertGreaterEqual(band_h, 0.08)
+        self.assertGreaterEqual(det["y_min_norm"], 0.54, f"y_min chạm vùng mặt nhân vật: {det}")
+        self.assertLessEqual(det["y_min_norm"], 0.68)
+        self.assertGreaterEqual(det["y_max_norm"], 0.68)
+
+    def test_detect_movie_subtitle_band_survives_action_segments_without_false_negative(self):
+        """(b, c) Không rơi về has_sub=False khi có 1-2 đoạn hành động hỗn loạn xen giữa các đoạn có phụ đề."""
+        out_path = str(self.test_dir / "movie_action_interleaved.mp4")
+        w, h, fps, dur = 540, 960, 10, 12
+        writer = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+        lines = [
+            "HAU GIA KHONG DUNG DAN",
+            "TINH THE DA THAY DOI",
+            "KE THUA BI VACH TRAN",
+            "TOAN THANH RUNG DONG",
+        ]
+        try:
+            for i in range(fps * dur):
+                img = np.zeros((h, w, 3), dtype=np.uint8)
+                t_sec = i / float(fps)
+                # 2 đoạn cảnh hành động hỗn loạn không có phụ đề (giây 3.0-4.2 và 8.0-9.5)
+                in_action = (3.0 <= t_sec < 4.2) or (8.0 <= t_sec < 9.5)
+                if in_action:
+                    for b in range(7):
+                        yx = int(h * (0.50 + 0.05 * ((i + b) % 8)))
+                        xx = int(((i * 37 + b * 61) % max(40, w - 180)) + 60)
+                        cv2.rectangle(img, (xx, yx), (xx + 110, yx + 34), (190, 190, 190), 2)
+                        cv2.rectangle(img, (xx + 5, yx + 5), (xx + 95, yx + 28), (45, 45, 45), -1)
+                else:
+                    y_sub = int(round(h * 0.67))
+                    txt = lines[(i // 4) % len(lines)]
+                    cv2.putText(img, txt, (int(w * 0.16), y_sub), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 0, 0), 4, cv2.LINE_AA)
+                    cv2.putText(img, txt, (int(w * 0.16), y_sub), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (255, 255, 255), 2, cv2.LINE_AA)
+                writer.write(img)
+        finally:
+            writer.release()
+
+        det = SubtitleBandDetector.detect_movie_subtitle_band(out_path, num_frames=40)
+        self.assertTrue(det["has_sub"], f"Không được rơi về has_sub=False khi chỉ có 2 đoạn hành động xen giữa: {det}")
+        self.assertLessEqual(det["y_max_norm"] - det["y_min_norm"], 0.15)
+        self.assertGreaterEqual(det["y_min_norm"], 0.54)
+        self.assertLessEqual(det["y_min_norm"], 0.67)
+        self.assertGreaterEqual(det["y_max_norm"], 0.67)
+
+    @patch("src.intelligence.gemini_client.GeminiClient.get_client_and_model")
+    def test_thumbnail_rejects_half_idiom_dem_tan_hon_do_khoc(self, mock_client):
+        """(d) is_truncated_thumbnail_phrase đánh FAIL cụm lửng thành ngữ 'ĐÊM TÂN HÔN DỞ KHÓC' & SEOGenerator retry."""
+        from unittest.mock import MagicMock
+
+        bad_trunc, reason = QualityValidator.is_truncated_thumbnail_phrase("ĐÊM TÂN HÔN DỞ KHÓC", min_words=2)
+        self.assertTrue(bad_trunc, "Phải đánh FAIL chuỗi cắt lửng thành ngữ 'ĐÊM TÂN HÔN DỞ KHÓC'")
+        self.assertIn("DỞ KHÓC", reason)
+
+        for half_bad in ["RƠI VÀO TIẾN THOÁI", "TÂM LÝ BÁN TÍN", "BI KỊCH DỞ CƯỜI"]:
+            t_flag, _ = QualityValidator.is_truncated_thumbnail_phrase(half_bad, min_words=2)
+            self.assertTrue(t_flag, f"Phải đánh FAIL nửa thành ngữ '{half_bad}'")
+
+        for valid_phrase in ["ĐÊM TÂN HÔN DỞ KHÓC DỞ CƯỜI", "ĐÊM TÂN HÔN BẤT NGỜ", "TRẬN CHIẾN SINH TỬ"]:
+            ok_flag, ok_r = QualityValidator.is_truncated_thumbnail_phrase(valid_phrase, min_words=2)
+            self.assertFalse(ok_flag, f"Cụm trọn nghĩa '{valid_phrase}' không được đánh FAIL ({ok_r})")
+
+        mock_ai = MagicMock()
+        mock_client.return_value = (mock_ai, "gemini-model")
+        r1 = MagicMock()
+        r1.text = (
+            '{"line1_red_brush": "CỔ TRANG CUNG ĐẤU", '
+            '"line2_big_yellow": "NHẠC PHỤ THỬ TÀI", '
+            '"line3_yellow_block": "ĐÊM TÂN HÔN DỞ KHÓC"}'
+        )
+        r2 = MagicMock()
+        r2.text = (
+            '{"line1_red_brush": "CỔ TRANG CUNG ĐẤU", '
+            '"line2_big_yellow": "NHẠC PHỤ THỬ TÀI", '
+            '"line3_yellow_block": "ĐÊM TÂN HÔN BẤT NGỜ!"}'
+        )
+        mock_ai.models.generate_content.side_effect = [r1, r2]
+        layers = SEOGenerator.generate_thumbnail_layers(
+            movie_title="Hầu Gia Không Đứng Đắn",
+            rolling_summary="Phim cổ trang cung đấu, đêm tân hôn nhạc phụ thử tài chàng rể xuyên không.",
+            genre=SEOGenerator.GENRE_ANCIENT,
+        )
+        self.assertEqual(mock_ai.models.generate_content.call_count, 2)
+        self.assertEqual(layers["line3_yellow_block"], "ĐÊM TÂN HÔN BẤT NGỜ!")
+
+    def test_detect_movie_subtitle_band_pure_uniform_noise_no_sub_returns_false(self):
+        """(e2) Video chỉ có nhiễu chuyển động đều khắp khung, hoàn toàn KHÔNG có phụ đề -> has_sub=False."""
+        out_path = str(self.test_dir / "movie_pure_uniform_noise.mp4")
+        w, h, fps, dur = 360, 640, 10, 6
+        writer = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
+        rng = np.random.default_rng(7)
+        try:
+            for i in range(fps * dur):
+                # Nhiễu đều đồng nhất khắp ROI, không có dải chữ tập trung nào
+                img = rng.integers(30, 120, size=(h, w, 3), dtype=np.uint8)
+                writer.write(img)
+        finally:
+            writer.release()
+
+        det = SubtitleBandDetector.detect_movie_subtitle_band(out_path, num_frames=36)
+        self.assertFalse(det["has_sub"], f"Video chỉ có nhiễu đồng đều không có sub phải trả has_sub=False: {det}")
+
+    @patch("src.video.subtitle_detector.SubtitleBandDetector.detect_movie_subtitle_band")
+    @patch("src.video.subtitle_detector.SubtitleBandDetector.detect_subtitle_band")
+    def test_render_reuses_passed_movie_sub_detection_without_redetect(self, mock_chap_det, mock_movie_det):
+        """Khi main.py truyền sub_detection đồng thuận toàn phim, render_voice_driven_video dùng lại tọa độ đó không dò lại."""
+        vid = self._create_synthetic_sub_video("reuse_geom_src.mp4", mode="sub", sub_y_ratio=0.68, duration_sec=4)
+        fixed_det = {
+            "has_sub": True,
+            "y_min_norm": 0.62,
+            "y_max_norm": 0.74,
+            "y_center_norm": 0.68,
+            "confidence": 9.5,
+            "frame_width": 720,
+            "frame_height": 1280,
+            "y_min_px": 794,
+            "y_max_px": 948,
+            "h_px": 154,
+            "frames_sampled": 42,
+            "reason": "detected",
+        }
+        out_mp4 = str(self.test_dir / "reuse_geom_out.mp4")
+        ok = VoiceDrivenEditor.render_voice_driven_video(
+            source_video=vid,
+            narration_blocks=[{
+                "script": "Chào mừng khán giả đến với Cool Mèo Phim, Hầu gia bất ngờ phát hiện bí mật.",
+                "source_clip_ranges": [{"start": 0.0, "end": 3.8}],
+            }],
+            output_video_path=out_mp4,
+            tmp_dir=str(self.test_dir / "reuse_geom_tmp"),
+            include_outro=False,
+            is_last_chapter=False,
+            sub_detection=fixed_det,
+        )
+        self.assertTrue(ok)
+        mock_chap_det.assert_not_called()
+        mock_movie_det.assert_not_called()
+        geom = VoiceDrivenEditor.compute_chapter_subtitle_geometry(
+            VoiceDrivenEditor.probe_video(vid), fixed_det
+        )
+        self.assertAlmostEqual(geom["raw_y_min_norm"], 0.62)
+        self.assertAlmostEqual(geom["raw_y_max_norm"], 0.74)
 
 
 if __name__ == "__main__":

@@ -24,6 +24,7 @@ from src.intelligence.review_writer import ReviewWriter
 from src.intelligence.seo_generator import SEOGenerator
 from src.audio.sync_aligner import SyncAligner
 from src.video.subtitle_builder import SubtitleBuilder
+from src.video.subtitle_detector import SubtitleBandDetector
 from src.video.voice_driven_editor import VoiceDrivenEditor, CompressionPlanner
 from src.video.series_stitcher import SeriesStitcher
 from src.video.thumbnail_maker import ThumbnailMaker
@@ -295,6 +296,7 @@ def process_drama_voice_driven(
     first_ep_raw_for_thumb = None
     common_profile = None
     multimodal_primary = None
+    movie_sub_detection = progress_data.get("movie_sub_detection")
 
     raw_total_movie_duration = 0.0
 
@@ -330,6 +332,16 @@ def process_drama_voice_driven(
             ep_raw_dur = probe_info["duration"]
             raw_total_movie_duration += ep_raw_dur
             print(f"[MAIN] Thời lượng file gốc Tập {ep_idx}/{total_episodes}: {ep_raw_dur:.1f}s ({ep_raw_dur/60:.1f} phút)")
+
+            # Dò phụ đề đồng thuận 1 lần duy nhất trên raw_ep_001.mp4 rồi khóa đồng nhất cho toàn bộ các chương/tập
+            if movie_sub_detection is None:
+                movie_sub_detection = SubtitleBandDetector.detect_movie_subtitle_band(raw_ep_video)
+                progress_data["movie_sub_detection"] = movie_sub_detection
+                try:
+                    with open(progress_file, "w", encoding="utf-8") as pf:
+                        json.dump(progress_data, pf, ensure_ascii=False, indent=2)
+                except Exception:
+                    pass
 
             # KIỂM TRA ĐIỀU KIỆN CHIA CHƯƠNG THEO THỜI GIAN (TIME-BASED CHAPTER CHUNKING)
             # Nếu tập/phim dài trên 12 phút (> 720s) -> Chia thành các chương 8-10 phút (gộp phần đuôi < 240s vào chương kế trước)
@@ -460,7 +472,8 @@ def process_drama_voice_driven(
                         tmp_dir=str(work_tmp),
                         drama_type=drama_type,
                         include_outro=False,
-                        is_last_chapter=is_global_last
+                        is_last_chapter=is_global_last,
+                        sub_detection=movie_sub_detection
                     )
                     if not render_ok or not os.path.exists(chk_rendered_mp4):
                         raise RuntimeError(f"Lỗi render checkpoint chương {ch_tag}")
@@ -541,7 +554,8 @@ def process_drama_voice_driven(
                     tmp_dir=str(work_tmp),
                     drama_type=drama_type,
                     include_outro=False,
-                    is_last_chapter=is_last
+                    is_last_chapter=is_last,
+                    sub_detection=movie_sub_detection
                 )
                 if not render_ok or not os.path.exists(ep_rendered_mp4):
                     raise RuntimeError(f"Lỗi render checkpoint tập {ep_idx}")

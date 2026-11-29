@@ -405,6 +405,20 @@ class QualityValidator:
         "lộ": {"bộc", "tiết", "rầm"},           # LỘ ở cuối sau giới từ/danh từ cắt cụt? Wait: CHỒNG CŨ LỘ != ĐỂ LỘ (bị/để lộ OK) -> handled carefully below
     }
 
+    # Các vế đầu thành ngữ 4 chữ bị bỏ lửng cuối cụm (thiếu vế đối xứng)
+    INCOMPLETE_HALF_IDIOM_TAILS = {
+        ("dở", "khóc"): "dở khóc dở cười",
+        ("tiến", "thoái"): "tiến thoái lưỡng nan",
+        ("dở", "sống"): "dở sống dở chết",
+        ("sống", "dở"): "sống dở chết dở",
+        ("bán", "tín"): "bán tín bán nghi",
+        ("nửa", "tin"): "nửa tin nửa ngờ",
+        ("tiền", "mất"): "tiền mất tật mang",
+        ("một", "mất"): "một mất một còn",
+        ("lên", "voi"): "lên voi xuống chó",
+        ("nghìn", "cân"): "nghìn cân treo sợi tóc",
+    }
+
     @classmethod
     def is_truncated_thumbnail_phrase(cls, text: str, min_words: int = 2) -> Tuple[bool, str]:
         """
@@ -431,6 +445,13 @@ class QualityValidator:
         # 2. Kết thúc bằng từ nối / giới từ / trợ từ bỏ lửng giữa cụm
         if last_w in cls.DANGLING_END_WORDS:
             return True, f"bị ngắt cụt tại từ chức năng '{last_w.upper()}'"
+
+        # 2b. Kết thúc bằng nửa vế thành ngữ 4 chữ bị cắt lửng (VD: 'ĐÊM TÂN HÔN DỞ KHÓC')
+        if (prev_w, last_w) in cls.INCOMPLETE_HALF_IDIOM_TAILS:
+            full_idiom = cls.INCOMPLETE_HALF_IDIOM_TAILS[(prev_w, last_w)]
+            return True, f"bỏ lửng thành ngữ '{prev_w.upper()} {last_w.upper()}' (chưa trọn '{full_idiom}')"
+        if (prev_w, last_w) == ("dở", "cười") and words[-4:] != ["dở", "khóc", "dở", "cười"]:
+            return True, "bỏ lửng thành ngữ 'DỞ CƯỜI' (thiếu vế 'dở khóc dở cười')"
 
         # 3. Kết thúc bằng từ ghép bị chặt mất vế sau (VD: 'BÍ MẬT HÀO')
         for broken_tail, allowed_prev in cls.INCOMPLETE_TAIL_MODIFIERS.items():

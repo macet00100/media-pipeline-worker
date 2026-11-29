@@ -932,11 +932,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         tmp_dir: str,
         drama_type: str = "short_drama",
         include_outro: bool = True,
-        is_last_chapter: bool = False
+        is_last_chapter: bool = False,
+        sub_detection: Optional[Dict[str, Any]] = None
     ) -> bool:
         """
         Quy trình Dựng Tiếng Dẫn Hình toàn diện:
-        1. Nhận diện tỷ lệ bằng ffprobe -> Khởi tạo Profile (Dọc hoặc Ngang).
+        1. Nhận diện tỷ lệ bằng ffprobe -> Khởi tạo Profile (Dọc hoặc Ngang), dùng dải sub đồng thuận toàn phim (hoặc tự dò toàn file nếu chưa truyền).
         2. Tổng hợp giọng đọc TTS và đo thời lượng T_audio từng câu.
         3. Cắt lát hình ảnh 2.0-2.8s từ source_clip_ranges khớp từng T_audio (tự động loại 6s end-card & mở rộng lùi ngược ở chương cuối).
         4. Render video áp dụng kính mờ Frosted Glass + Logo + Subtitle ASS theo đúng Profile (tpad tối đa <= 1.5s).
@@ -945,11 +946,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         tmp_path = Path(tmp_dir)
         tmp_path.mkdir(parents=True, exist_ok=True)
 
-        # 1. Nhận diện tỷ lệ & Tự động dò dải phụ đề gốc theo chương (OpenCV + NumPy)
+        # 1. Nhận diện tỷ lệ & Dùng dải phụ đề đồng thuận toàn phim (hoặc tự dò toàn video nếu chưa truyền)
         from src.video.subtitle_detector import SubtitleBandDetector
         probe_info = cls.probe_video(source_video)
         profile: OrientationProfile = probe_info["profile"]
-        sub_detection = SubtitleBandDetector.detect_subtitle_band(source_video)
+        if sub_detection is None:
+            sub_detection = SubtitleBandDetector.detect_movie_subtitle_band(source_video)
         sub_geom = cls.compute_chapter_subtitle_geometry(probe_info, sub_detection, inset_ratio=0.80, avg_zoom=1.13)
         print(
             f"[VoiceDrivenEditor] Kích hoạt hồ sơ: {profile.name} ({probe_info['width']}x{probe_info['height']}) | "
