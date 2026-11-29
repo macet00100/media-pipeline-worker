@@ -18,7 +18,7 @@
       "synopsis": "",
       "director": "",
       "actors": "",
-      "status": "queued",
+      "status": "processed",
       "score": 75,
       "score_breakdown": {
         "hook_score": 22,
@@ -375,5 +375,5 @@
     }
   ],
   "total_items": 12,
-  "last_updated": "2026-11-29T09:35:13.747248"
+  "last_updated": "2026-11-29T14:09:02.021600"
 }
