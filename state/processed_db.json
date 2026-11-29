@@ -177,6 +177,31 @@
       "title": "长公主逼我入赘，我成了摄政王",
       "reason": "Pre-flight failed: http_status_404_at_ep_1",
       "failed_at": "2026-11-29T07:02:36.431147"
+    },
+    "lz_168025": {
+      "title": "灵气种田：我家生鲜全网抢断货第二季",
+      "reason": "Pre-flight failed: http_status_404_at_ep_1",
+      "failed_at": "2026-11-29T22:04:54.283985"
+    },
+    "lz_168023": {
+      "title": "此爱难两清",
+      "reason": "Pre-flight failed: ts_speed_too_slow (17.2KB/s < 25KB/s)",
+      "failed_at": "2026-11-29T22:05:19.297562"
+    },
+    "lz_168022": {
+      "title": "冒牌天师",
+      "reason": "Pre-flight failed: ts_segment_download_error_HTTPSConnectionPool(host='lzv34.com', po",
+      "failed_at": "2026-11-29T22:06:10.858557"
+    },
+    "ff_100473": {
+      "title": "这里是火星",
+      "reason": "Pre-flight failed: ts_segment_download_error_HTTPSConnectionPool(host='super.ffzy-onl",
+      "failed_at": "2026-11-29T22:07:06.221418"
+    },
+    "ff_100582": {
+      "title": "神手皇子",
+      "reason": "Pre-flight failed: ts_speed_too_slow (21.7KB/s < 25KB/s)",
+      "failed_at": "2026-11-29T22:07:39.582112"
     }
   },
   "pending_review": {
@@ -324,7 +349,7 @@
       "completed_at": "2026-11-29T14:09:02.018824"
     }
   },
-  "last_updated": "2026-11-29T14:09:02.020820",
+  "last_updated": "2026-11-29T22:07:39.582154",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
