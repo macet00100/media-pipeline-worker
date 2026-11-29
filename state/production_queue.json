@@ -1,36 +1,6 @@
 {
   "queue": [
     {
-      "id": "lz_168026",
-      "vod_id": "168026",
-      "source_id": "lz",
-      "source_name": "Lượng Tử (Quantum)",
-      "title": "刚子裁缝铺",
-      "category": "short_drama",
-      "episodes_count": 1,
-      "is_completed": true,
-      "completion_verified": true,
-      "total_episodes": 1,
-      "m3u8_groups": [
-        "https://lzv34.com/20261123/15578_d789c280/index.m3u8"
-      ],
-      "poster_url": "https://p.lzp261118.com/upload/vod/20261125-1/77814e06115a70ee6e7d9f548650983a.jpg",
-      "synopsis": "",
-      "director": "",
-      "actors": "",
-      "status": "processed",
-      "score": 75,
-      "score_breakdown": {
-        "hook_score": 22,
-        "viral_score": 16,
-        "completeness_score": 20,
-        "copyright_score": 14,
-        "total_score": 75,
-        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
-      },
-      "queued_at": "2026-11-26T19:19:04.919118"
-    },
-    {
       "id": "lz_168031",
       "vod_id": "168031",
       "source_id": "lz",
@@ -48,7 +18,7 @@
       "synopsis": "",
       "director": "",
       "actors": "",
-      "status": "processed",
+      "status": "queued",
       "score": 75,
       "score_breakdown": {
         "hook_score": 22,
@@ -84,8 +54,38 @@
       "m3u8_groups": [
         "https://lzv34.com/20261123/15576_57082fef/index.m3u8"
       ],
-      "status": "processed",
+      "status": "queued",
       "queued_at": "2026-11-27T04:09:15.862245"
+    },
+    {
+      "id": "lz_168026",
+      "vod_id": "168026",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "刚子裁缝铺",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "total_episodes": 1,
+      "m3u8_groups": [
+        "https://lzv34.com/20261123/15578_d789c280/index.m3u8"
+      ],
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261125-1/77814e06115a70ee6e7d9f548650983a.jpg",
+      "synopsis": "",
+      "director": "",
+      "actors": "",
+      "status": "processed",
+      "score": 75,
+      "score_breakdown": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "queued_at": "2026-11-26T19:19:04.919118"
     },
     {
       "id": "lz_168024",
