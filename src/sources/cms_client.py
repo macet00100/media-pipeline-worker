@@ -1,16 +1,42 @@
 import os
+import ssl
+import time
 import json
 import urllib.request
 import urllib.parse
+import urllib.error
 from typing import Dict, Any, List, Optional, Tuple
+
+import requests
+from requests.adapters import HTTPAdapter
+
 from config.settings import Settings
 from src.state.state_manager import StateManager
+
+
+class _ResilientTLSAdapter(HTTPAdapter):
+    """HTTPAdapter với SSLContext chịu lỗi ngắt TLS thiếu close_notify (OpenSSL 3 UNEXPECTED_EOF_WHILE_READING)."""
+
+    def __init__(self, ssl_context: ssl.SSLContext, *args, **kwargs):
+        self._ssl_context = ssl_context
+        super().__init__(*args, **kwargs)
+
+    def init_poolmanager(self, connections, maxsize, block=False, **pool_kwargs):
+        pool_kwargs["ssl_context"] = self._ssl_context
+        return super().init_poolmanager(connections, maxsize, block=block, **pool_kwargs)
+
+    def proxy_manager_for(self, proxy, **proxy_kwargs):
+        proxy_kwargs["ssl_context"] = self._ssl_context
+        return super().proxy_manager_for(proxy, **proxy_kwargs)
+
 
 class CMSClient:
     """
     Client kết nối chuẩn MacCMS API (Lượng Tử & Phi Phàm)
-    có cơ chế tự động chuyển đổi dự phòng (failover) và lọc danh sách đen.
+    có cơ chế retry TLS/Tor (3s -> 6s -> 12s), tự động chuyển đổi dự phòng (failover) và lọc danh sách đen.
     """
+
+    RETRY_BACKOFF_SECONDS: Tuple[int, ...] = (3, 6, 12)
 
     VIRAL_KEYWORDS = [
         "打脸", "豪门", "总裁", "婆媳", "千金", "真假千金", "重回", "重生",
@@ -43,24 +69,93 @@ class CMSClient:
         return urllib.request.Request(url, headers=headers)
 
     @classmethod
-    def _fetch_url(cls, url: str, timeout: int = 15) -> Optional[Dict[str, Any]]:
-        handlers = []
-        if Settings.HTTP_PROXY:
-            proxy_handler = urllib.request.ProxyHandler({
-                "http": Settings.HTTP_PROXY,
-                "https": Settings.HTTP_PROXY
-            })
-            handlers.append(proxy_handler)
+    def _get_proxy_url(cls) -> Optional[str]:
+        proxy = (
+            getattr(Settings, "HTTP_PROXY", None)
+            or os.getenv("http_proxy")
+            or os.getenv("HTTP_PROXY")
+            or os.getenv("https_proxy")
+            or os.getenv("HTTPS_PROXY")
+        )
+        if proxy and str(proxy).strip():
+            return str(proxy).strip()
+        return None
 
-        opener = urllib.request.build_opener(*handlers)
-        req = cls._create_request(url)
-        try:
-            with opener.open(req, timeout=timeout) as resp:
-                raw = resp.read().decode("utf-8", errors="ignore")
-                return json.loads(raw)
-        except Exception as e:
-            print(f"[CMSClient] Lỗi kết nối {url}: {e}")
-            return None
+    @classmethod
+    def _build_session(cls, relaxed_tls: bool = False) -> requests.Session:
+        """Khởi tạo requests.Session với TLS adapter ổn định qua Tor/CDN."""
+        ctx = ssl.create_default_context()
+        # Chống lỗi OpenSSL 3 STRICT EOF khi server Trung Quốc/Tor đóng kết nối thiếu close_notify
+        ctx.options |= getattr(ssl, "OP_IGNORE_UNEXPECTED_EOF", 0)
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        if relaxed_tls:
+            try:
+                ctx.set_ciphers("DEFAULT:@SECLEVEL=1")
+            except ssl.SSLError:
+                pass
+
+        session = requests.Session()
+        adapter = _ResilientTLSAdapter(ctx)
+        session.mount("https://", adapter)
+        session.mount("http://", adapter)
+        return session
+
+    @classmethod
+    def _fetch_url(cls, url: str, timeout: int = 15) -> Optional[Dict[str, Any]]:
+        """
+        Tải JSON từ MacCMS API qua requests.Session + TLS fallback adapter,
+        tự động xoay mạch Tor (nếu đi qua proxy) và retry tối đa 3 lần (backoff 3s -> 6s -> 12s).
+        """
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Connection": "close",
+        }
+        proxy_url = cls._get_proxy_url()
+        proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else None
+        max_retries = len(cls.RETRY_BACKOFF_SECONDS)
+
+        for attempt in range(max_retries + 1):
+            session = cls._build_session(relaxed_tls=(attempt >= 2))
+            if proxies:
+                session.proxies.update(proxies)
+            try:
+                resp = session.get(url, headers=headers, timeout=timeout)
+                if resp.status_code in (403, 429) or resp.status_code >= 500:
+                    raise requests.exceptions.ConnectionError(f"http_status_{resp.status_code}")
+                resp.raise_for_status()
+                return resp.json()
+            except (
+                requests.exceptions.SSLError,
+                requests.exceptions.ProxyError,
+                requests.exceptions.ConnectionError,
+                requests.exceptions.Timeout,
+                ssl.SSLError,
+                urllib.error.URLError,
+                ConnectionResetError,
+                OSError,
+                json.JSONDecodeError,
+                ValueError,
+            ) as e:
+                print(f"[CMSClient] Lỗi kết nối {url} (lần {attempt + 1}/{max_retries + 1}): {e}")
+                if attempt < max_retries:
+                    delay = cls.RETRY_BACKOFF_SECONDS[attempt]
+                    if proxy_url:
+                        try:
+                            from src.sources.downloader import Downloader
+                            Downloader.reload_tor_circuit()
+                        except Exception:
+                            pass
+                    print(f"[CMSClient] ⏳ Đợi {delay}s rồi thử lại kết nối CMS API...")
+                    time.sleep(delay)
+                    continue
+                return None
+            finally:
+                try:
+                    session.close()
+                except Exception:
+                    pass
+        return None
 
     @classmethod
     def fetch_candidates(cls, limit: int = 10, preferred_source: Optional[str] = None) -> List[Dict[str, Any]]:

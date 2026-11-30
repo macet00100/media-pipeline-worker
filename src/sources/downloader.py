@@ -280,6 +280,112 @@ class Downloader:
 
         return False
 
+    TRANSIENT_NETWORK_MARKERS: Tuple[str, ...] = (
+        "ts_speed_too_slow",
+        "httpsconnectionpool",
+        "httpconnectionpool",
+        "connectionerror",
+        "connectionreseterror",
+        "remotedisconnected",
+        "chunkedencodingerror",
+        "timeout",
+        "readtimeout",
+        "connecttimeout",
+        "timed out",
+        "sslerror",
+        "unexpected_eof_while_reading",
+        "eof occurred in violation of protocol",
+        "proxyerror",
+        "network_error_",
+        "ts_segment_download_error_",
+        "ts_segment_too_short",
+        "newconnectionerror",
+        "maxretryerror",
+        "protocolerror",
+        "readerror",
+        "http_status_403",
+        "http_status_429",
+        "http_status_500",
+        "http_status_502",
+        "http_status_503",
+        "http_status_504",
+        "ts_segment_http_403",
+        "ts_segment_http_429",
+        "ts_segment_http_500",
+        "ts_segment_http_502",
+        "ts_segment_http_503",
+        "ts_segment_http_504",
+    )
+
+    @classmethod
+    def is_transient_network_error(cls, reason_or_exc: Any) -> bool:
+        """Nhận diện lỗi mạng/Tor tạm thời (chậm, SSL EOF, kết nối/timeout, rate-limit CDN)."""
+        msg = str(reason_or_exc or "").lower()
+        return any(marker in msg for marker in cls.TRANSIENT_NETWORK_MARKERS)
+
+    @classmethod
+    def _get_active_proxy(cls) -> Optional[str]:
+        """Lấy địa chỉ HTTP/HTTPS proxy (Tor) đang cấu hình."""
+        proxy = (
+            os.getenv("http_proxy")
+            or os.getenv("HTTP_PROXY")
+            or os.getenv("https_proxy")
+            or os.getenv("HTTPS_PROXY")
+            or getattr(Settings, "HTTP_PROXY", None)
+        )
+        if proxy and str(proxy).strip():
+            return str(proxy).strip()
+        return None
+
+    @classmethod
+    def get_proxy_exit_ip(cls, timeout: int = 5) -> Optional[str]:
+        """Kiểm tra nhanh IP exit hiện tại của Tor proxy (trả về None nếu không dùng proxy hoặc lỗi)."""
+        proxy = cls._get_active_proxy()
+        if not proxy:
+            return None
+        proxies = {"http": proxy, "https": proxy}
+        for ip_url in ("https://api.ipify.org", "http://checkip.amazonaws.com"):
+            try:
+                resp = requests.get(ip_url, proxies=proxies, timeout=timeout)
+                if resp.status_code == 200:
+                    candidate = (resp.text or "").strip().splitlines()[0].strip()
+                    if candidate and len(candidate) <= 45 and "<" not in candidate and " " not in candidate:
+                        return candidate
+            except Exception:
+                continue
+        return None
+
+    @classmethod
+    def rotate_tor_until_new_ip(
+        cls,
+        prev_ip: Optional[str] = None,
+        max_attempts: int = 2
+    ) -> Tuple[bool, Optional[str]]:
+        """
+        Xoay mạch Tor và đối chiếu IP exit mới thực sự khác prev_ip.
+        Trả về (rotated_ok, new_ip).
+        """
+        if prev_ip is None:
+            prev_ip = cls.get_proxy_exit_ip()
+
+        last_ip = prev_ip
+        rotated_any = False
+        for attempt in range(max(1, int(max_attempts))):
+            ok = cls.reload_tor_circuit()
+            if not ok:
+                return rotated_any, last_ip
+            rotated_any = True
+            new_ip = cls.get_proxy_exit_ip()
+            if new_ip is None:
+                return True, None
+            last_ip = new_ip
+            if prev_ip is None or new_ip != prev_ip:
+                print(f"[Downloader] 🌐 Đã đổi sang IP Tor mới: {prev_ip or '?'} -> {new_ip}")
+                return True, new_ip
+            if attempt + 1 < max(1, int(max_attempts)):
+                print(f"[Downloader] ⚠️ Mạch Tor vẫn giữ IP cũ ({new_ip}), thử xoay lại...")
+        return rotated_any, last_ip
+
     @classmethod
     def _is_valid_ts_file(cls, path: Path) -> bool:
         """Kiểm tra phân đoạn .ts hợp lệ: tồn tại, kích thước > 1024 bytes và không phải HTML lỗi."""

@@ -13,6 +13,7 @@ import requests
 from config.settings import Settings, BASE_DIR, STATE_DIR
 from src.state.state_manager import StateManager
 from src.sources.cms_client import CMSClient
+from src.sources.downloader import Downloader
 
 class MovieCurator:
     """
@@ -241,7 +242,7 @@ class MovieCurator:
                 if idx == 0:
                     first_manifest_text = chunk
             except Exception as e:
-                return False, f"network_error_ep_{idx+1}_{str(e)[:40]}"
+                return False, f"network_error_ep_{idx+1}_{type(e).__name__}_{str(e)[:40]}"
 
         # Tải thử 256 KB của phân đoạn video .ts đầu tiên để kiểm tra CDN sống thực tế
         if first_manifest_text:
@@ -249,6 +250,7 @@ class MovieCurator:
             if ts_url:
                 ts_host = urllib.parse.urlparse(ts_url).netloc.lower()
                 if not ts_host.endswith(".m3u8") and not any(ind in ts_url.lower() for ind in mock_indicators) and ts_host:
+                    ts_resp = None
                     try:
                         t_start = time.time()
                         ts_resp = requests.get(ts_url, headers=headers, proxies=proxies, timeout=10, stream=True)
@@ -276,9 +278,114 @@ class MovieCurator:
 
                         print(f"[Curator] ✅ Khám link sống & tải mẫu .ts mượt: {ts_url[:65]}... ({len(downloaded_data)/1024:.0f}KB, {speed_kb_s:.1f} KB/s)")
                     except Exception as e:
-                        return False, f"ts_segment_download_error_{str(e)[:40]}"
+                        return False, f"ts_segment_download_error_{type(e).__name__}_{str(e)[:40]}"
+                    finally:
+                        close_fn = getattr(ts_resp, "close", None) if ts_resp is not None else None
+                        if callable(close_fn):
+                            try:
+                                close_fn()
+                            except Exception:
+                                pass
 
         return True, "ok"
+
+    DEAD_SOURCE_REASONS: Tuple[str, ...] = (
+        "no_urls",
+        "http_status_404",
+        "ts_segment_http_404",
+        "invalid_m3u8_header",
+        "html_error_page",
+        "ts_segment_is_html_error",
+    )
+
+    @classmethod
+    def is_dead_source_reason(cls, reason: str) -> bool:
+        """Kiểm tra lý do phản ánh nguồn phim thật sự chết (404 / M3U8 rỗng / không phải playlist)."""
+        low = str(reason or "").lower()
+        return any(tag in low for tag in cls.DEAD_SOURCE_REASONS)
+
+    @classmethod
+    def is_transient_preflight_reason(cls, reason: str, distinct_ips_confirmed_dead: int = 0) -> bool:
+        """
+        Tách bạch lỗi mạng/Tor tạm thời khỏi phim chết thật:
+        - Mọi lỗi ts_speed_too_slow, HTTPSConnectionPool, SSLError, Timeout, ProxyError, 403/429/5xx -> tạm thời.
+        - Lỗi 404/invalid_m3u8 khi mới chỉ kiểm tra trên < 2 IP Tor khác nhau -> tạm thời (chống CDN chặn IP exit).
+        """
+        if Downloader.is_transient_network_error(reason):
+            return True
+        if cls.is_dead_source_reason(reason) and str(reason or "").lower() != "no_urls":
+            return distinct_ips_confirmed_dead < 2
+        return False
+
+    @classmethod
+    def preflight_check_with_tor_retry(
+        cls,
+        m3u8_urls: List[str],
+        max_retries: int = 2
+    ) -> Dict[str, Any]:
+        """
+        Khám link sống kèm tự động xoay mạch Tor (tối đa max_retries lần, xác nhận đổi IP)
+        và phân loại rõ 'ok' | 'transient_network' | 'permanent_dead':
+        - Chỉ kết luận 'permanent_dead' khi m3u8 rỗng ('no_urls') HOẶC nguồn chết (404/invalid)
+          được xác nhận qua ít nhất 2 IP Tor khác nhau.
+        - Lỗi tốc độ chậm (ts_speed_too_slow), SSL, Timeout, HTTPSConnectionPool luôn là 'transient_network'.
+        """
+        if not m3u8_urls:
+            return {
+                "alive": False,
+                "reason": "no_urls",
+                "reasons": ["no_urls"],
+                "error_kind": "permanent_dead",
+                "attempts": 0,
+                "distinct_ips_tested": 0,
+                "dead_ips": [],
+            }
+
+        cur_ip = Downloader.get_proxy_exit_ip()
+        ips_tested: List[str] = [cur_ip] if cur_ip else []
+        dead_ips: List[str] = []
+        reasons: List[str] = []
+        total_budget = 1 + max(0, int(max_retries))
+
+        for attempt in range(total_budget):
+            req_timeout = 8 if attempt == 0 else 12
+            is_alive, reason = cls.preflight_check_m3u8(m3u8_urls, timeout=req_timeout)
+            if is_alive:
+                return {
+                    "alive": True,
+                    "reason": reason,
+                    "reasons": reasons + [reason],
+                    "error_kind": "ok",
+                    "attempts": attempt + 1,
+                    "distinct_ips_tested": max(1, len(ips_tested)) if cur_ip else len(ips_tested),
+                    "dead_ips": dead_ips,
+                }
+
+            reasons.append(reason)
+            if cls.is_dead_source_reason(reason) and cur_ip and cur_ip not in dead_ips:
+                dead_ips.append(cur_ip)
+
+            if attempt + 1 < total_budget:
+                print(
+                    f"[Curator] ⚠️ Tái khám link lần {attempt + 1}/{total_budget} chưa thành công ({reason}) "
+                    f"-> Kích hoạt xoay mạch Tor mới và thử khám lại..."
+                )
+                _, new_ip = Downloader.rotate_tor_until_new_ip(prev_ip=cur_ip)
+                if new_ip:
+                    cur_ip = new_ip
+                    if cur_ip not in ips_tested:
+                        ips_tested.append(cur_ip)
+
+        error_kind = "permanent_dead" if len(dead_ips) >= 2 else "transient_network"
+        return {
+            "alive": False,
+            "reason": reasons[-1],
+            "reasons": reasons,
+            "error_kind": error_kind,
+            "attempts": total_budget,
+            "distinct_ips_tested": len(ips_tested),
+            "dead_ips": dead_ips,
+        }
 
     @classmethod
     def detect_category(cls, item: Dict[str, Any], scan_type: str = "") -> str:
@@ -515,8 +622,9 @@ class MovieCurator:
                 })
                 continue
 
-            # 5c. Pre-flight check: Khám link sống (xác nhận HTTP 200 và header #EXTM3U)
-            is_alive, live_reason = cls.preflight_check_m3u8(m3u8_groups)
+            # 5c. Pre-flight check: Khám link sống (xoay mạch Tor tối đa 1 lần nếu nghẽn tạm thời)
+            pre_res = cls.preflight_check_with_tor_retry(m3u8_groups, max_retries=1)
+            is_alive, live_reason = pre_res["alive"], pre_res["reason"]
             if not is_alive:
                 stats["rejected_details"].append({
                     "title": vod_name,

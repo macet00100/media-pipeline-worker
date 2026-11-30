@@ -911,12 +911,14 @@ def main():
 
     successful_runs = []
     consecutive_transient_errors = 0
+    consecutive_network_errors = 0
     for cand in candidates_to_try:
         if cand["id"] in StateManager.get_ignored_ids():
             print(f"[MAIN] Bỏ qua phim đã xử lý hoặc đang chờ duyệt: {cand['title']} ({cand['id']})")
             continue
 
-        # Pre-flight check link sống trước khi tải: kiểm tra nhanh .m3u8 và mảnh .ts đầu tiên
+        # Pre-flight check link sống trước khi tải: tự động xoay mạch Tor tối đa 2 lần,
+        # bảo toàn trạng thái 'queued' khi lỗi mạng/Tor/tốc độ chậm hoặc mới chỉ 404 trên 1 IP Tor.
         m3u8_groups = cand.get("m3u8_groups", [])
         if not m3u8_groups:
             print(f"[MAIN] ⚠️ Bỏ qua {cand['title']} ({cand['id']}) do không có link m3u8.")
@@ -924,16 +926,37 @@ def main():
             continue
 
         print(f"\n[MAIN] 🔍 Tái khám link sống trước khi tải: {cand['title']} ({cand['id']})...")
-        is_alive, check_msg = MovieCurator.preflight_check_m3u8(m3u8_groups, timeout=8)
-        if not is_alive:
-            print(f"[MAIN] ⚠️ Tái khám link lần 1 chưa thành công ({check_msg}) -> Kích hoạt xoay mạch Tor mới và thử khám lại...")
-            Downloader.reload_tor_circuit()
-            is_alive, check_msg = MovieCurator.preflight_check_m3u8(m3u8_groups, timeout=12)
-
-        if not is_alive:
-            print(f"[MAIN] ⚠️ Bỏ qua {cand['title']} ({cand['id']}) do link hỏng/404 sau khi đã đổi mạch ({check_msg}). Chuyển sang phim kế tiếp...")
-            StateManager.mark_failed(cand["id"], f"Pre-flight failed: {check_msg}", cand["title"])
+        pre_res = MovieCurator.preflight_check_with_tor_retry(m3u8_groups, max_retries=2)
+        if not pre_res["alive"]:
+            check_msg = pre_res.get("reason", "unknown")
+            if pre_res.get("error_kind") == "permanent_dead":
+                print(
+                    f"[MAIN] ❌ Bỏ qua {cand['title']} ({cand['id']}) do xác nhận chết nguồn trên "
+                    f"{pre_res.get('distinct_ips_tested', 0)} IP Tor ({check_msg}). Chuyển sang phim kế tiếp..."
+                )
+                StateManager.mark_failed(
+                    cand["id"],
+                    f"Pre-flight failed (verified >=2 Tor IPs): {check_msg}",
+                    cand["title"],
+                )
+            else:
+                consecutive_network_errors += 1
+                print(
+                    f"[MAIN] ⚠️ Lỗi mạng/Tor tạm thời ở pre-flight [{cand['title']}] ({cand['id']}) "
+                    f"[liên tiếp #{consecutive_network_errors}/3]: {check_msg}"
+                )
+                print(f"[MAIN] 🛡️ Bảo toàn [{cand['id']}]: KHÔNG ghi vào failed_ids, giữ nguyên trạng thái 'queued'.")
+                if consecutive_network_errors >= 3:
+                    alert_msg = (
+                        "⚠️ *[Cool Mèo Phim] DỪNG SỚM DO LỖI MẠNG / TOR TẠM THỜI*\n\n"
+                        f"Đã có *{consecutive_network_errors} phim liên tiếp* gặp lỗi mạng/Tor ở pre-flight (`{cand['id']}`: `{check_msg}`).\n"
+                        "Pipeline dừng sớm để tránh lãng phí tài nguyên Runner. Toàn bộ hàng chờ được bảo toàn `queued`."
+                    )
+                    print(f"[MAIN] 🛑 Có {consecutive_network_errors} phim liên tiếp lỗi mạng/Tor -> Dừng sớm pipeline, giữ nguyên hàng chờ queued!")
+                    Publisher.send_telegram_alert(alert_msg)
+                    sys.exit(1)
             continue
+        consecutive_network_errors = 0
 
         print(f"\n[MAIN] >>> Bắt đầu sản xuất ứng viên: {cand['title']} ({cand['id']}) <<<")
         try:
