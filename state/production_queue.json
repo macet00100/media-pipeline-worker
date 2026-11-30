@@ -372,8 +372,102 @@
         "total_score": 75,
         "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
       }
+    },
+    {
+      "id": "lz_168812",
+      "vod_id": "168812",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "重生那年我翻身",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 82,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 82,
+        "reasoning": "Phim có đề tài viral [重生], yếu tố hook kịch tính [重生], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261129-1/c3121536cf77b7da6546f008b6579088.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261128/16148_7eac804f/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-11-30T07:13:06.431366"
+    },
+    {
+      "id": "lz_168826",
+      "vod_id": "168826",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "我哥悔婚后我接手冰山总裁",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 79,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 79,
+        "reasoning": "Phim có đề tài viral [总裁], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261129-1/e04ec3535e4fc35f87a44b324dbad5bb.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261128/16163_43bc0aaa/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-11-30T07:13:06.431366"
+    },
+    {
+      "id": "lz_167154",
+      "vod_id": "167154",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "无声的回响",
+      "category": "long_series",
+      "episodes_count": 14,
+      "total_episodes": 14,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 76,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 76,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [真相], độ trọn vẹn 14 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261120-1/1542c1817f634d5077894677e98eae9e.webp",
+      "m3u8_groups": [
+        "https://v.lzcdn27.com/20261120/22357_c70330f1/index.m3u8",
+        "https://v.lzcdn27.com/20261120/22356_990a4cc7/index.m3u8",
+        "https://v.lzcdn27.com/20261120/22358_18441b93/index.m3u8",
+        "https://v.lzcdn27.com/20261121/22411_98429db1/index.m3u8",
+        "https://v.lzcdn27.com/20261122/22439_af21bd47/index.m3u8",
+        "https://v.lzcdn27.com/20261123/22476_c2235ca1/index.m3u8",
+        "https://v.lzcdn27.com/20261124/22535_b1892637/index.m3u8",
+        "https://v.lzcdn27.com/20261125/22580_2bce48fc/index.m3u8",
+        "https://v.lzcdn27.com/20261126/22624_86282884/index.m3u8",
+        "https://v.lzcdn27.com/20261127/22686_918eba67/index.m3u8",
+        "https://v.lzcdn27.com/20261128/22759_093bb0ce/index.m3u8",
+        "https://v.lzcdn27.com/20261129/22874_e81715cc/index.m3u8",
+        "https://v.lzcdn27.com/20261129/22886_5d5827a8/index.m3u8",
+        "https://v.lzcdn27.com/20261129/22887_aaf30567/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-11-30T07:13:06.431366"
     }
   ],
-  "total_items": 12,
-  "last_updated": "2026-11-29T22:07:39.582972"
+  "total_items": 15,
+  "last_updated": "2026-11-30T08:09:09.413779"
 }
