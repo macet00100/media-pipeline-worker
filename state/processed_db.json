@@ -9,7 +9,8 @@
     "lz_168812",
     "lz_168025",
     "lz_168023",
-    "lz_168022"
+    "lz_168022",
+    "lz_168826"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -246,6 +247,15 @@
       "coverage_percent": 88.7,
       "schedule_slot": "2026-12-02T11:30:00+07:00",
       "created_at": "2026-12-01T07:56:35.454601"
+    },
+    "lz_168826": {
+      "title": "Sau Khi Anh Trai Hủy Hôn, Tôi Tiếp Quản Tổng Tài Băng Giá",
+      "raw_title": "我哥悔婚后我接手冰山总裁",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我哥悔婚后我接手冰山总裁_20261201_220302",
+      "qa_passed": true,
+      "coverage_percent": 88.8,
+      "schedule_slot": "2026-12-02T17:30:00+07:00",
+      "created_at": "2026-12-01T23:00:03.112104"
     }
   },
   "completed": {
@@ -482,9 +492,39 @@
         "title": "Review Trọn Bộ Đạo Sĩ Rởm | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-01T07:56:35.452688"
+    },
+    "lz_168826": {
+      "title": "Review Trọn Bộ Sau Khi Anh Trai Hủy Hôn, Tôi Tiếp Quản Tổng Tài Băng Giá | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我哥悔婚后我接手冰山总裁_20261201_220302",
+      "schedule_slot": "2026-12-02T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "a3Vwz5qCc9Q",
+        "video_url": "https://www.youtube.com/watch?v=a3Vwz5qCc9Q",
+        "publish_at_utc": "2026-12-02T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Sau Khi Anh Trai Hủy Hôn, Tôi Tiếp Quản Tổng Tài Băng Giá | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2249413426456740",
+        "video_url": "https://www.facebook.com/watch/?v=2249413426456740",
+        "scheduled_publish_time": 1796207400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我哥悔婚后我接手冰山总裁_20261201_220302/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Sau Khi Anh Trai Hủy Hôn, Tôi Tiếp Quản Tổng Tài Băng Giá | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-01T23:00:03.109367"
     }
   },
-  "last_updated": "2026-12-01T07:56:35.454618",
+  "last_updated": "2026-12-01T23:00:03.112128",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
