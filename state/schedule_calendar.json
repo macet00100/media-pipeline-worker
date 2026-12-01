@@ -157,6 +157,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-02 11:30": {
+      "slot_key": "2026-12-02 11:30",
+      "slot_vn": "2026-12-02T11:30:00+07:00",
+      "publish_at_utc": "2026-12-02T04:30:00Z",
+      "scheduled_publish_timestamp": 1796185800,
+      "golden_hour": "11:30",
+      "date": "2026-12-02",
+      "video_id": "lz_168022",
+      "title": "Review Trọn Bộ Đạo Sĩ Rởm | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/冒牌天师_20261201_070251",
+      "allocated_at": "2026-12-01T14:44:44.617660+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -309,7 +324,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-02 11:30",
+      "slot_vn": "2026-12-02T11:30:00+07:00",
+      "publish_at_utc": "2026-12-02T04:30:00Z",
+      "scheduled_publish_timestamp": 1796185800,
+      "golden_hour": "11:30",
+      "date": "2026-12-02",
+      "video_id": "lz_168022",
+      "title": "Review Trọn Bộ Đạo Sĩ Rởm | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/冒牌天师_20261201_070251",
+      "allocated_at": "2026-12-01T14:44:44.617660+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-01T11:34:18.528862+07:00"
+  "last_updated": "2026-12-01T14:44:44.617924+07:00"
 }
