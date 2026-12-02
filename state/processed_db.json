@@ -182,6 +182,21 @@
       "title": "长公主逼我入赘，我成了摄政王",
       "reason": "Pre-flight failed: http_status_404_at_ep_1",
       "failed_at": "2026-11-29T07:02:36.431147"
+    },
+    "lz_167154": {
+      "title": "无声的回响",
+      "reason": "Tải tập #4 thất bại từ: https://v.lzcdn27.com/20261121/22411_98429db1/index.m3u8",
+      "failed_at": "2026-12-02T04:55:59.557984"
+    },
+    "ff_100473": {
+      "title": "这里是火星",
+      "reason": "Tải tập #5 thất bại từ: https://super.ffzy-online6.com/20261120/46089_ff8d9fee/index.m3u8",
+      "failed_at": "2026-12-02T05:18:53.062175"
+    },
+    "ff_100582": {
+      "title": "神手皇子",
+      "reason": "Tải tập #15 thất bại từ: https://super.ffzy-online6.com/20261127/46652_a46f93fa/index.m3u8",
+      "failed_at": "2026-12-02T06:20:48.094644"
     }
   },
   "pending_review": {
@@ -524,7 +539,7 @@
       "completed_at": "2026-12-01T23:00:03.109367"
     }
   },
-  "last_updated": "2026-12-01T23:00:03.112128",
+  "last_updated": "2026-12-02T06:20:48.094685",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
