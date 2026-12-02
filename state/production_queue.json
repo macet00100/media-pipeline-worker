@@ -466,8 +466,104 @@
       ],
       "status": "failed",
       "queued_at": "2026-11-30T07:13:06.431366"
+    },
+    {
+      "id": "lz_169209",
+      "vod_id": "169209",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "离婚后才知生父是首富",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 82,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 23,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 82,
+        "reasoning": "Phim có đề tài viral [首富, 离婚], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261202-1/f4bf5bf70492bb8ab57251a03881d3b6.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261202/16597_e38893a8/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-02T07:15:47.587590"
+    },
+    {
+      "id": "lz_169201",
+      "vod_id": "169201",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "我，下山之后",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 79,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 79,
+        "reasoning": "Phim có đề tài viral [下山], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261202-1/3e37a567cceb3135330167ac8894da6e.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261202/16588_65b9bcc4/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-02T07:15:47.587590"
+    },
+    {
+      "id": "ff_100626",
+      "vod_id": "100626",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "生化危机9420",
+      "category": "long_series",
+      "episodes_count": 16,
+      "total_episodes": 16,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 79,
+      "curation_details": {
+        "hook_score": 28,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 79,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [危机, 秘密], độ trọn vẹn 16 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://pic.feifeixiang.com/upload/vod/20261130-1/b06f113ae52bcd7e4a1591878e5a9756.jpg",
+      "m3u8_groups": [
+        "https://svip.feifei-play.com/20261130/48157_029a2821/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48158_5ebc3880/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48159_7fb81e85/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48160_0df5f890/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48161_f4ed3f6a/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48162_fb6bb127/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48163_c16c4407/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48164_db2ee7f2/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48165_4f4255f7/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48166_94040071/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48167_f0b80244/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48168_1a4006a9/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48169_286142eb/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48170_e26c55ed/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48171_4f411e2a/index.m3u8",
+        "https://svip.feifei-play.com/20261130/48172_8551ef0d/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-02T07:15:47.587590"
     }
   ],
-  "total_items": 15,
-  "last_updated": "2026-12-02T06:20:48.095792"
+  "total_items": 18,
+  "last_updated": "2026-12-02T08:23:18.607235"
 }

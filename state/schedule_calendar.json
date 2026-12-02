@@ -187,6 +187,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-03 11:30": {
+      "slot_key": "2026-12-03 11:30",
+      "slot_vn": "2026-12-03T11:30:00+07:00",
+      "publish_at_utc": "2026-12-03T04:30:00Z",
+      "scheduled_publish_timestamp": 1796272200,
+      "golden_hour": "11:30",
+      "date": "2026-12-03",
+      "video_id": "lz_169209",
+      "title": "Review Trọn Bộ Sau Khi Ly Hôn Mới Biết Bố Đẻ Là Tỷ Phú | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/离婚后才知生父是首富_20261202_071556",
+      "allocated_at": "2026-12-02T15:09:17.633093+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -369,7 +384,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-03 11:30",
+      "slot_vn": "2026-12-03T11:30:00+07:00",
+      "publish_at_utc": "2026-12-03T04:30:00Z",
+      "scheduled_publish_timestamp": 1796272200,
+      "golden_hour": "11:30",
+      "date": "2026-12-03",
+      "video_id": "lz_169209",
+      "title": "Review Trọn Bộ Sau Khi Ly Hôn Mới Biết Bố Đẻ Là Tỷ Phú | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/离婚后才知生父是首富_20261202_071556",
+      "allocated_at": "2026-12-02T15:09:17.633093+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-02T05:46:49.857704+07:00"
+  "last_updated": "2026-12-02T15:09:17.633432+07:00"
 }
