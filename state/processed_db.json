@@ -198,6 +198,31 @@
       "title": "神手皇子",
       "reason": "Tải tập #15 thất bại từ: https://super.ffzy-online6.com/20261127/46652_a46f93fa/index.m3u8",
       "failed_at": "2026-12-02T06:20:48.094644"
+    },
+    "lz_169201": {
+      "title": "我，下山之后",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-02T22:15:43.963446"
+    },
+    "ff_100626": {
+      "title": "生化危机9420",
+      "reason": "Tải tập #5 thất bại từ: https://svip.feifei-play.com/20261130/48161_f4ed3f6a/index.m3u8",
+      "failed_at": "2026-12-02T22:35:06.705571"
+    },
+    "lz_169216": {
+      "title": "首辅家的药膳小妻",
+      "reason": "Tải tập #1 thất bại từ: https://lzv34.com/20261202/16602_763a2b58/index.m3u8",
+      "failed_at": "2026-12-02T23:05:58.815561"
+    },
+    "lz_169215": {
+      "title": "他的第二人格先爱我",
+      "reason": "Tải tập #1 thất bại từ: https://lzv34.com/20261202/16601_d6d159ac/index.m3u8",
+      "failed_at": "2026-12-02T23:36:31.113619"
+    },
+    "ff_100643": {
+      "title": "打拼第二季",
+      "reason": "Tải tập #4 thất bại từ: https://super.ffzy-online6.com/20261201/46986_cb875061/index.m3u8",
+      "failed_at": "2026-12-02T23:53:51.740326"
     }
   },
   "pending_review": {
@@ -579,7 +604,7 @@
       "completed_at": "2026-12-02T08:23:18.603557"
     }
   },
-  "last_updated": "2026-12-02T08:23:18.606103",
+  "last_updated": "2026-12-02T23:53:51.740363",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

@@ -518,7 +518,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261202/16588_65b9bcc4/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-02T07:15:47.587590"
     },
     {
@@ -560,10 +560,104 @@
         "https://svip.feifei-play.com/20261130/48171_4f411e2a/index.m3u8",
         "https://svip.feifei-play.com/20261130/48172_8551ef0d/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-02T07:15:47.587590"
+    },
+    {
+      "id": "lz_169216",
+      "vod_id": "169216",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "首辅家的药膳小妻",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261202-1/df21e97940fdbdd056ca957606039dca.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261202/16602_763a2b58/index.m3u8"
+      ],
+      "status": "failed",
+      "queued_at": "2026-12-02T22:15:24.813668"
+    },
+    {
+      "id": "lz_169215",
+      "vod_id": "169215",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "他的第二人格先爱我",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261202-1/1f68b1a2dea8b34bd942551aa6c79c64.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261202/16601_d6d159ac/index.m3u8"
+      ],
+      "status": "failed",
+      "queued_at": "2026-12-02T22:15:24.813668"
+    },
+    {
+      "id": "ff_100643",
+      "vod_id": "100643",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "打拼第二季",
+      "category": "long_series",
+      "episodes_count": 14,
+      "total_episodes": 14,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 78,
+      "curation_details": {
+        "hook_score": 28,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 78,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [危机, 秘密], độ trọn vẹn 14 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://pic.feifeixiang.com/upload/vod/20261201-1/860aa84952dbcdfc366340b7f8982b5e.jpg",
+      "m3u8_groups": [
+        "https://super.ffzy-online6.com/20261201/46983_89186f00/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46984_0498053f/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46985_8ad38a1a/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46986_cb875061/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46987_313d7aa0/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46988_34161775/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46989_d0d78613/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46990_31bcaa3b/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46991_a23d5628/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46992_b56a4eea/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46993_ebce2c7b/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46994_ff6d3a10/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46995_6bf454a2/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46996_8b1bf458/index.m3u8"
+      ],
+      "status": "failed",
+      "queued_at": "2026-12-02T22:15:24.813668"
     }
   ],
-  "total_items": 18,
-  "last_updated": "2026-12-02T08:23:18.607235"
+  "total_items": 21,
+  "last_updated": "2026-12-02T23:53:51.741602"
 }
