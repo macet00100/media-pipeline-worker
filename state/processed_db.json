@@ -11,7 +11,8 @@
     "lz_168023",
     "lz_168022",
     "lz_168826",
-    "lz_169209"
+    "lz_169209",
+    "lz_169214"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -306,6 +307,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-03T11:30:00+07:00",
       "created_at": "2026-12-02T08:23:18.606083"
+    },
+    "lz_169214": {
+      "title": "Trọng Sinh Về Thập Niên 70 Với Không Gian Vô Tận",
+      "raw_title": "倒计时72小时，我囤爆空间重返七零",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/倒计时72小时我囤爆空间重返七零_20261203_041204",
+      "qa_passed": true,
+      "coverage_percent": 88.7,
+      "schedule_slot": "2026-12-03T20:30:00+07:00",
+      "created_at": "2026-12-03T04:56:14.634248"
     }
   },
   "completed": {
@@ -602,9 +612,39 @@
         "title": "Review Trọn Bộ Sau Khi Ly Hôn Mới Biết Bố Đẻ Là Tỷ Phú | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-02T08:23:18.603557"
+    },
+    "lz_169214": {
+      "title": "Review Trọn Bộ Trọng Sinh Về Thập Niên 70 Với Không Gian Vô Tận | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/倒计时72小时我囤爆空间重返七零_20261203_041204",
+      "schedule_slot": "2026-12-03T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "X4WrXRwsJzo",
+        "video_url": "https://www.youtube.com/watch?v=X4WrXRwsJzo",
+        "publish_at_utc": "2026-12-03T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Trọng Sinh Về Thập Niên 70 Với Không Gian Vô Tận | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1092569777135716",
+        "video_url": "https://www.facebook.com/watch/?v=1092569777135716",
+        "scheduled_publish_time": 1796304600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/倒计时72小时我囤爆空间重返七零_20261203_041204/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Trọng Sinh Về Thập Niên 70 Với Không Gian Vô Tận | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-03T04:56:14.630986"
     }
   },
-  "last_updated": "2026-12-02T23:53:51.740363",
+  "last_updated": "2026-12-03T04:56:14.634268",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

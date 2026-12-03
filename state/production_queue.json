@@ -656,8 +656,105 @@
       ],
       "status": "failed",
       "queued_at": "2026-12-02T22:15:24.813668"
+    },
+    {
+      "id": "lz_169214",
+      "vod_id": "169214",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "倒计时72小时，我囤爆空间重返七零",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261202-1/fed2962238b6e73448ec93609822931c.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261202/16600_d8fed1ef/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-03T04:11:55.434436"
+    },
+    {
+      "id": "lz_169213",
+      "vod_id": "169213",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "丈夫躲债潜逃，我带俩娃还债养家",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261202-1/ed068577555190db78824eb76ce6206a.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261202/16599_e69e30ca/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-03T04:11:55.434436"
+    },
+    {
+      "id": "ff_100604",
+      "vod_id": "100604",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "惊枝之一诺两世",
+      "category": "long_series",
+      "episodes_count": 17,
+      "total_episodes": 17,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 77,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 77,
+        "reasoning": "Phim có đề tài viral [夺权], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 17 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://pic.feifeixiang.com/upload/vod/20261128-1/aa0151d03eea0007fb9edee905bfadd2.jpg",
+      "m3u8_groups": [
+        "https://svip.feifei-play.com/20261128/48079_0c6daff5/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48080_c5e11c9d/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48081_baf5ecd8/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48082_027d77b7/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48083_90513943/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48084_363d93b8/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48085_65eb5db4/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48086_b37245bd/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48087_bc79c67c/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48088_b5dd47c6/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48089_7a045a32/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48090_1e90713e/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48091_7446f620/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48092_ec2f34a3/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48093_2dfdfda0/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48094_e554409d/index.m3u8",
+        "https://svip.feifei-play.com/20261128/48095_7fa9c80a/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-03T04:11:55.434436"
     }
   ],
-  "total_items": 21,
-  "last_updated": "2026-12-02T23:53:51.741602"
+  "total_items": 24,
+  "last_updated": "2026-12-03T04:56:14.635614"
 }
