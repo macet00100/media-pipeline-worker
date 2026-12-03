@@ -708,7 +708,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261202/16599_e69e30ca/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-03T04:11:55.434436"
     },
     {
@@ -753,8 +753,100 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-03T04:11:55.434436"
+    },
+    {
+      "id": "lz_169211",
+      "vod_id": "169211",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "婆婆她舞破三年伪装",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261202-1/f1a46ca0af0c646b81bcea83b5889fa4.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261202/16595_691352a2/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-03T07:13:45.241987"
+    },
+    {
+      "id": "lz_169210",
+      "vod_id": "169210",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "读档吧，厨神！",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261202-1/8add68b0e4899babb35b16f253feba20.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261202/16596_6cf0e571/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-03T07:13:45.241987"
+    },
+    {
+      "id": "ff_100682",
+      "vod_id": "100682",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "怒火觉醒",
+      "category": "long_series",
+      "episodes_count": 12,
+      "total_episodes": 12,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 80,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 80,
+        "reasoning": "Phim có đề tài viral [复仇], yếu tố hook kịch tính [复仇], độ trọn vẹn 12 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://pic.feifeixiang.com/upload/vod/20261203-1/039a2d77969f7e8830924e8de638f749.jpg",
+      "m3u8_groups": [
+        "https://svip.feifei-play.com/20261203/48280_eeb5561f/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48281_58df5c4f/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48282_0bdfd2a6/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48283_b193a18a/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48284_c338a057/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48285_2bd1085a/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48286_64aa5488/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48287_87786131/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48288_7493c174/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48289_0d810f5f/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48290_0425c3c6/index.m3u8",
+        "https://svip.feifei-play.com/20261203/48291_f01368ba/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-03T07:13:45.241987"
     }
   ],
-  "total_items": 24,
-  "last_updated": "2026-12-03T04:56:14.635614"
+  "total_items": 27,
+  "last_updated": "2026-12-03T07:51:36.461915"
 }

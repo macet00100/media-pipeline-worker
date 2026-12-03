@@ -12,7 +12,8 @@
     "lz_168022",
     "lz_168826",
     "lz_169209",
-    "lz_169214"
+    "lz_169214",
+    "lz_169213"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -316,6 +317,15 @@
       "coverage_percent": 88.7,
       "schedule_slot": "2026-12-03T20:30:00+07:00",
       "created_at": "2026-12-03T04:56:14.634248"
+    },
+    "lz_169213": {
+      "title": "Gánh Nợ Đời",
+      "raw_title": "丈夫躲债潜逃，我带俩娃还债养家",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/丈夫躲债潜逃我带俩娃还债养家_20261203_071353",
+      "qa_passed": true,
+      "coverage_percent": 88.4,
+      "schedule_slot": "2026-12-04T11:30:00+07:00",
+      "created_at": "2026-12-03T07:51:36.461074"
     }
   },
   "completed": {
@@ -642,9 +652,39 @@
         "title": "Review Trọn Bộ Trọng Sinh Về Thập Niên 70 Với Không Gian Vô Tận | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-03T04:56:14.630986"
+    },
+    "lz_169213": {
+      "title": "Review Trọn Bộ Gánh Nợ Đời | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/丈夫躲债潜逃我带俩娃还债养家_20261203_071353",
+      "schedule_slot": "2026-12-04T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "-UnLPyFknaY",
+        "video_url": "https://www.youtube.com/watch?v=-UnLPyFknaY",
+        "publish_at_utc": "2026-12-04T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Gánh Nợ Đời | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2849761975424669",
+        "video_url": "https://www.facebook.com/watch/?v=2849761975424669",
+        "scheduled_publish_time": 1796358600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/丈夫躲债潜逃我带俩娃还债养家_20261203_071353/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Gánh Nợ Đời | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-03T07:51:36.459077"
     }
   },
-  "last_updated": "2026-12-03T04:56:14.634268",
+  "last_updated": "2026-12-03T07:51:36.461087",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

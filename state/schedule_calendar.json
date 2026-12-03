@@ -217,6 +217,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-04 11:30": {
+      "slot_key": "2026-12-04 11:30",
+      "slot_vn": "2026-12-04T11:30:00+07:00",
+      "publish_at_utc": "2026-12-04T04:30:00Z",
+      "scheduled_publish_timestamp": 1796358600,
+      "golden_hour": "11:30",
+      "date": "2026-12-04",
+      "video_id": "lz_169213",
+      "title": "Review Trọn Bộ Gánh Nợ Đời | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/丈夫躲债潜逃我带俩娃还债养家_20261203_071353",
+      "allocated_at": "2026-12-03T14:41:29.969389+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -429,7 +444,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-04 11:30",
+      "slot_vn": "2026-12-04T11:30:00+07:00",
+      "publish_at_utc": "2026-12-04T04:30:00Z",
+      "scheduled_publish_timestamp": 1796358600,
+      "golden_hour": "11:30",
+      "date": "2026-12-04",
+      "video_id": "lz_169213",
+      "title": "Review Trọn Bộ Gánh Nợ Đời | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/丈夫躲债潜逃我带俩娃还债养家_20261203_071353",
+      "allocated_at": "2026-12-03T14:41:29.969389+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-03T11:45:55.470696+07:00"
+  "last_updated": "2026-12-03T14:41:29.969680+07:00"
 }
