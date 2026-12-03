@@ -232,6 +232,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-04 17:30": {
+      "slot_key": "2026-12-04 17:30",
+      "slot_vn": "2026-12-04T17:30:00+07:00",
+      "publish_at_utc": "2026-12-04T10:30:00Z",
+      "scheduled_publish_timestamp": 1796380200,
+      "golden_hour": "17:30",
+      "date": "2026-12-04",
+      "video_id": "lz_169211",
+      "title": "Review Trọn Bộ Mẹ Chồng Giả Tàn Tật | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/婆婆她舞破三年伪装_20261203_220253",
+      "allocated_at": "2026-12-04T05:44:12.020977+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -459,7 +474,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-04 17:30",
+      "slot_vn": "2026-12-04T17:30:00+07:00",
+      "publish_at_utc": "2026-12-04T10:30:00Z",
+      "scheduled_publish_timestamp": 1796380200,
+      "golden_hour": "17:30",
+      "date": "2026-12-04",
+      "video_id": "lz_169211",
+      "title": "Review Trọn Bộ Mẹ Chồng Giả Tàn Tật | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/婆婆她舞破三年伪装_20261203_220253",
+      "allocated_at": "2026-12-04T05:44:12.020977+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-03T14:41:29.969680+07:00"
+  "last_updated": "2026-12-04T05:44:12.021289+07:00"
 }
