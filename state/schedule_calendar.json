@@ -262,6 +262,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-05 11:30": {
+      "slot_key": "2026-12-05 11:30",
+      "slot_vn": "2026-12-05T11:30:00+07:00",
+      "publish_at_utc": "2026-12-05T04:30:00Z",
+      "scheduled_publish_timestamp": 1796445000,
+      "golden_hour": "11:30",
+      "date": "2026-12-05",
+      "video_id": "lz_169492",
+      "title": "Review Trọn Bộ Trọng Sinh Trở Về Các Sư Huynh Bảo Vệ Ta | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/重生归来师兄们护我登顶_20261204_081120",
+      "allocated_at": "2026-12-04T16:25:38.724955+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -519,7 +534,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-05 11:30",
+      "slot_vn": "2026-12-05T11:30:00+07:00",
+      "publish_at_utc": "2026-12-05T04:30:00Z",
+      "scheduled_publish_timestamp": 1796445000,
+      "golden_hour": "11:30",
+      "date": "2026-12-05",
+      "video_id": "lz_169492",
+      "title": "Review Trọn Bộ Trọng Sinh Trở Về Các Sư Huynh Bảo Vệ Ta | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/重生归来师兄们护我登顶_20261204_081120",
+      "allocated_at": "2026-12-04T16:25:38.724955+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-04T12:40:13.833064+07:00"
+  "last_updated": "2026-12-04T16:25:38.725319+07:00"
 }
