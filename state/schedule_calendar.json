@@ -247,6 +247,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-04 20:30": {
+      "slot_key": "2026-12-04 20:30",
+      "slot_vn": "2026-12-04T20:30:00+07:00",
+      "publish_at_utc": "2026-12-04T13:30:00Z",
+      "scheduled_publish_timestamp": 1796391000,
+      "golden_hour": "20:30",
+      "date": "2026-12-04",
+      "video_id": "lz_169210",
+      "title": "Review Trọn Bộ Trở Lại Làm Vua Bếp | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/读档吧厨神_20261204_044423",
+      "allocated_at": "2026-12-04T12:40:13.832752+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -489,7 +504,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-04 20:30",
+      "slot_vn": "2026-12-04T20:30:00+07:00",
+      "publish_at_utc": "2026-12-04T13:30:00Z",
+      "scheduled_publish_timestamp": 1796391000,
+      "golden_hour": "20:30",
+      "date": "2026-12-04",
+      "video_id": "lz_169210",
+      "title": "Review Trọn Bộ Trở Lại Làm Vua Bếp | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/读档吧厨神_20261204_044423",
+      "allocated_at": "2026-12-04T12:40:13.832752+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-04T05:44:12.021289+07:00"
+  "last_updated": "2026-12-04T12:40:13.833064+07:00"
 }
