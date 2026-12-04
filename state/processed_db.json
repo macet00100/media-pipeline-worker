@@ -16,7 +16,8 @@
     "lz_169213",
     "lz_169211",
     "lz_169210",
-    "lz_169492"
+    "lz_169492",
+    "lz_169491"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -366,6 +367,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-05T11:30:00+07:00",
       "created_at": "2026-12-04T09:38:07.879667"
+    },
+    "lz_169491": {
+      "title": "Tù Giam Tình Yêu, Tái Sinh Hận Thù",
+      "raw_title": "画地为牢，烬爱重生",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/画地为牢烬爱重生_20261204_221351",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-05T17:30:00+07:00",
+      "created_at": "2026-12-04T23:26:01.633695"
     }
   },
   "completed": {
@@ -812,9 +822,39 @@
         "title": "Review Trọn Bộ Trọng Sinh Trở Về Các Sư Huynh Bảo Vệ Ta | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-04T09:38:07.876513"
+    },
+    "lz_169491": {
+      "title": "Review Trọn Bộ Tù Giam Tình Yêu, Tái Sinh Hận Thù | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/画地为牢烬爱重生_20261204_221351",
+      "schedule_slot": "2026-12-05T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "dW-y3QIV7mw",
+        "video_url": "https://www.youtube.com/watch?v=dW-y3QIV7mw",
+        "publish_at_utc": "2026-12-05T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Tù Giam Tình Yêu, Tái Sinh Hận Thù | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1873517217111970",
+        "video_url": "https://www.facebook.com/watch/?v=1873517217111970",
+        "scheduled_publish_time": 1796466600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/画地为牢烬爱重生_20261204_221351/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Tù Giam Tình Yêu, Tái Sinh Hận Thù | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-04T23:26:01.631228"
     }
   },
-  "last_updated": "2026-12-04T09:38:07.879687",
+  "last_updated": "2026-12-04T23:26:01.633712",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
