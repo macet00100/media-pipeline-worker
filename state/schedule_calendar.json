@@ -292,6 +292,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-05 20:30": {
+      "slot_key": "2026-12-05 20:30",
+      "slot_vn": "2026-12-05T20:30:00+07:00",
+      "publish_at_utc": "2026-12-05T13:30:00Z",
+      "scheduled_publish_timestamp": 1796477400,
+      "golden_hour": "20:30",
+      "date": "2026-12-05",
+      "video_id": "lz_169498",
+      "title": "Review Trọn Bộ Tiểu Trù Nương Thay Gả, Vương Gia Chán Ăn Cần Ta Cứu Mạng | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/替嫁小厨娘厌食王爷靠我续命_20261205_043329",
+      "allocated_at": "2026-12-05T12:32:30.508796+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -579,7 +594,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-05 20:30",
+      "slot_vn": "2026-12-05T20:30:00+07:00",
+      "publish_at_utc": "2026-12-05T13:30:00Z",
+      "scheduled_publish_timestamp": 1796477400,
+      "golden_hour": "20:30",
+      "date": "2026-12-05",
+      "video_id": "lz_169498",
+      "title": "Review Trọn Bộ Tiểu Trù Nương Thay Gả, Vương Gia Chán Ăn Cần Ta Cứu Mạng | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/替嫁小厨娘厌食王爷靠我续命_20261205_043329",
+      "allocated_at": "2026-12-05T12:32:30.508796+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-05T06:14:00.217128+07:00"
+  "last_updated": "2026-12-05T12:32:30.509083+07:00"
 }
