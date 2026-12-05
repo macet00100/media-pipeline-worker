@@ -307,6 +307,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-06 17:30": {
+      "slot_key": "2026-12-06 17:30",
+      "slot_vn": "2026-12-06T17:30:00+07:00",
+      "publish_at_utc": "2026-12-06T10:30:00Z",
+      "scheduled_publish_timestamp": 1796553000,
+      "golden_hour": "17:30",
+      "date": "2026-12-06",
+      "video_id": "lz_169647",
+      "title": "Review Trọn Bộ Tỉnh Táo Trước Mặt, Lún Sâu Sau Lưng | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/人前清醒人后沉沦_20261205_220304",
+      "allocated_at": "2026-12-06T05:52:57.605191+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -609,7 +624,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-06 17:30",
+      "slot_vn": "2026-12-06T17:30:00+07:00",
+      "publish_at_utc": "2026-12-06T10:30:00Z",
+      "scheduled_publish_timestamp": 1796553000,
+      "golden_hour": "17:30",
+      "date": "2026-12-06",
+      "video_id": "lz_169647",
+      "title": "Review Trọn Bộ Tỉnh Táo Trước Mặt, Lún Sâu Sau Lưng | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/人前清醒人后沉沦_20261205_220304",
+      "allocated_at": "2026-12-06T05:52:57.605191+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-05T12:32:30.509083+07:00"
+  "last_updated": "2026-12-06T05:52:57.605569+07:00"
 }
