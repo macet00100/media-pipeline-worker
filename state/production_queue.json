@@ -1086,7 +1086,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261204/16872_6a2f9385/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-05T07:16:25.702899"
     },
     {
@@ -1129,8 +1129,103 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-05T07:16:25.702899"
+    },
+    {
+      "id": "lz_169633",
+      "vod_id": "169633",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "昏迷三年，我终于看清真相",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 78,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 78,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [真相], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261205-1/7a98aecbe361b953a1ed7fe154efa8e6.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261204/16856_eef4c0e6/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-06T04:16:08.791041"
+    },
+    {
+      "id": "lz_169651",
+      "vod_id": "169651",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "闺蜜用我会员卡退款婚纱，我不忍了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261205-1/67061907643e94df41d86ddac2b5c697.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261204/16870_6444a6d2/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-06T04:16:08.791041"
+    },
+    {
+      "id": "lz_169785",
+      "vod_id": "169785",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "折金枝(AI漫剧)",
+      "category": "long_series",
+      "episodes_count": 15,
+      "total_episodes": 15,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 80,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 80,
+        "reasoning": "Phim có đề tài viral [重生], yếu tố hook kịch tính [重生], độ trọn vẹn 15 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261206-1/237dea1c76a70e926c1f5a829712481a.png",
+      "m3u8_groups": [
+        "https://v.lfthirtytwo.com/20261206/13067_a6df8d31/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13064_ecde5a02/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13069_9b493317/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13065_6cb3f977/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13068_25f10deb/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13066_20f53f0f/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13071_a9ad7b99/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13070_239c76ed/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13072_072164d8/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13074_d65801d3/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13075_7ba31091/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13073_29959bc0/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13076_879aedcb/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13077_8e6bec08/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13078_66704216/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-06T04:16:08.791041"
     }
   ],
-  "total_items": 36,
-  "last_updated": "2026-12-05T23:03:31.536217"
+  "total_items": 39,
+  "last_updated": "2026-12-06T05:33:01.812949"
 }

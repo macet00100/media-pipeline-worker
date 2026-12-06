@@ -322,6 +322,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-06 20:30": {
+      "slot_key": "2026-12-06 20:30",
+      "slot_vn": "2026-12-06T20:30:00+07:00",
+      "publish_at_utc": "2026-12-06T13:30:00Z",
+      "scheduled_publish_timestamp": 1796563800,
+      "golden_hour": "20:30",
+      "date": "2026-12-06",
+      "video_id": "lz_169649",
+      "title": "Review Trọn Bộ Sóng Gió Sầu Riêng | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/榴莲风波后她查清了真相_20261206_041617",
+      "allocated_at": "2026-12-06T12:20:12.900981+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -639,7 +654,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-06 20:30",
+      "slot_vn": "2026-12-06T20:30:00+07:00",
+      "publish_at_utc": "2026-12-06T13:30:00Z",
+      "scheduled_publish_timestamp": 1796563800,
+      "golden_hour": "20:30",
+      "date": "2026-12-06",
+      "video_id": "lz_169649",
+      "title": "Review Trọn Bộ Sóng Gió Sầu Riêng | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/榴莲风波后她查清了真相_20261206_041617",
+      "allocated_at": "2026-12-06T12:20:12.900981+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-06T05:52:57.605569+07:00"
+  "last_updated": "2026-12-06T12:20:12.901378+07:00"
 }

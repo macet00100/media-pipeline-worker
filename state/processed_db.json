@@ -19,7 +19,8 @@
     "lz_169492",
     "lz_169491",
     "lz_169498",
-    "lz_169647"
+    "lz_169647",
+    "lz_169649"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -411,6 +412,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-06T17:30:00+07:00",
       "created_at": "2026-12-05T23:03:31.534578"
+    },
+    "lz_169649": {
+      "title": "Sóng Gió Sầu Riêng",
+      "raw_title": "榴莲风波后，她查清了真相",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/榴莲风波后她查清了真相_20261206_041617",
+      "qa_passed": true,
+      "coverage_percent": 88.8,
+      "schedule_slot": "2026-12-06T20:30:00+07:00",
+      "created_at": "2026-12-06T05:33:01.811283"
     }
   },
   "completed": {
@@ -947,9 +957,39 @@
         "title": "Review Trọn Bộ Tỉnh Táo Trước Mặt, Lún Sâu Sau Lưng | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-05T23:03:31.530965"
+    },
+    "lz_169649": {
+      "title": "Review Trọn Bộ Sóng Gió Sầu Riêng | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/榴莲风波后她查清了真相_20261206_041617",
+      "schedule_slot": "2026-12-06T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "fMD6890pjvE",
+        "video_url": "https://www.youtube.com/watch?v=fMD6890pjvE",
+        "publish_at_utc": "2026-12-06T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Sóng Gió Sầu Riêng | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "4438475139796988",
+        "video_url": "https://www.facebook.com/watch/?v=4438475139796988",
+        "scheduled_publish_time": 1796563800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/榴莲风波后她查清了真相_20261206_041617/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Sóng Gió Sầu Riêng | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-06T05:33:01.807395"
     }
   },
-  "last_updated": "2026-12-05T23:03:31.534598",
+  "last_updated": "2026-12-06T05:33:01.811305",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
