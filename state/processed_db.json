@@ -21,7 +21,8 @@
     "lz_169498",
     "lz_169647",
     "lz_169649",
-    "lz_169633"
+    "lz_169633",
+    "lz_169651"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -431,6 +432,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-07T11:30:00+07:00",
       "created_at": "2026-12-06T08:27:25.738947"
+    },
+    "lz_169651": {
+      "title": "Âm Mưu Tráo Đổi Váy Cưới",
+      "raw_title": "闺蜜用我会员卡退款婚纱，我不忍了",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闺蜜用我会员卡退款婚纱我不忍了_20261206_220256",
+      "qa_passed": true,
+      "coverage_percent": 88.7,
+      "schedule_slot": "2026-12-07T17:30:00+07:00",
+      "created_at": "2026-12-06T23:04:01.072205"
     }
   },
   "completed": {
@@ -1027,9 +1037,39 @@
         "title": "Review Trọn Bộ Hôn Mê Ba Năm, Tôi Cuối Cùng Đã Thấy Rõ Sự Thật | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-06T08:27:25.735005"
+    },
+    "lz_169651": {
+      "title": "Review Trọn Bộ Âm Mưu Tráo Đổi Váy Cưới | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闺蜜用我会员卡退款婚纱我不忍了_20261206_220256",
+      "schedule_slot": "2026-12-07T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "xjc6d0hnTKg",
+        "video_url": "https://www.youtube.com/watch?v=xjc6d0hnTKg",
+        "publish_at_utc": "2026-12-07T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Âm Mưu Tráo Đổi Váy Cưới | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1864941348180542",
+        "video_url": "https://www.facebook.com/watch/?v=1864941348180542",
+        "scheduled_publish_time": 1796639400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闺蜜用我会员卡退款婚纱我不忍了_20261206_220256/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Âm Mưu Tráo Đổi Váy Cưới | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-06T23:04:01.067751"
     }
   },
-  "last_updated": "2026-12-06T08:27:25.738973",
+  "last_updated": "2026-12-06T23:04:01.072228",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
