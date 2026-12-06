@@ -104,28 +104,38 @@ def test_compression_planner():
     assert all(r["end"] <= 560.0 for r in filtered)
 
 def test_visual_slice_algorithm():
-    # Audio dài 14.5 giây
+    # Audio dài 14.5 giây - kiểm tra chế độ Full-Bleed mặc định
     t_audio = 14.5
     source_ranges = [{"start": 10.0, "end": 60.0}]
-    cuts = VoiceDrivenEditor.slice_visual_to_audio(t_audio, source_ranges)
+    cuts = VoiceDrivenEditor.slice_visual_to_audio(t_audio, source_ranges, full_bleed=True)
 
     # 1. Tổng thời lượng các lát cắt phải khớp đúng T_audio
     total_dur = round(sum(c["duration"] for c in cuts), 2)
     assert abs(total_dur - t_audio) <= 0.05, f"Tổng thời lượng lát cắt {total_dur} != {t_audio}"
 
-    # 2. Mỗi lát cắt nằm trong khoảng 2.0s - 2.8s (tối đa 3.0s), có xen kẽ zoom và tốc độ
+    # 2. Mỗi lát cắt nằm trong khoảng 2.0s - 2.8s (tối đa 3.0s), biến thiên zoom 1.08-1.12 & speed 1.04-1.08 + offset ±2%
     for c in cuts:
         assert c["duration"] <= 3.0, f"Lát cắt quá dài: {c['duration']}s"
         assert c["duration"] >= 1.9, f"Lát cắt quá ngắn: {c['duration']}s"
-        assert "speed" in c and 1.15 <= c["speed"] <= 1.25, f"Tốc độ lát cắt không hợp lệ: {c.get('speed')}"
-        assert "zoom" in c and c["zoom"] in (1.08, 1.18), f"Zoom lát cắt không hợp lệ: {c.get('zoom')}"
+        assert "speed" in c and 1.04 <= c["speed"] <= 1.08, f"Tốc độ full-bleed không hợp lệ: {c.get('speed')}"
+        assert "zoom" in c and c["zoom"] in (1.08, 1.10, 1.12), f"Zoom full-bleed không hợp lệ: {c.get('zoom')}"
+        assert abs(float(c.get("crop_offset_x", 0.0))) <= 0.025
+        assert abs(float(c.get("crop_offset_y", 0.0))) <= 0.025
 
-    # 3. Non-contiguous Jump-Cut: Lát cắt kế tiếp trong cùng dải gốc phải nhảy cóc >= 4.0s
+    # 3. Non-contiguous Jump-Cut: Lát cắt kế tiếp trong cùng dải gốc phải nhảy cóc >= 3.5s
     for i in range(len(cuts) - 1):
         c_cur = cuts[i]
         c_next = cuts[i + 1]
         jump = c_next["start"] - c_cur["end"]
-        assert jump >= 4.0, f"Khoảng nhảy cóc giữa lát {i} và {i+1} quá ngắn: {jump}s (< 4.0s)"
+        assert jump >= 3.5, f"Khoảng nhảy cóc giữa lát {i} và {i+1} quá ngắn: {jump}s (< 3.5s)"
+
+    # 4. Kiểm tra nhánh fallback legacy (full_bleed=False)
+    legacy_cuts = VoiceDrivenEditor.slice_visual_to_audio(t_audio, source_ranges, full_bleed=False)
+    for c in legacy_cuts:
+        assert 1.15 <= c["speed"] <= 1.25
+        assert c["zoom"] in (1.08, 1.18)
+    for i in range(len(legacy_cuts) - 1):
+        assert legacy_cuts[i + 1]["start"] - legacy_cuts[i]["end"] >= 4.0
 
 def test_dual_orientation_probe(tmp_path):
     # Test dò video dọc
@@ -148,25 +158,37 @@ def test_ass_subtitles_for_profiles(tmp_path):
         {"start": 4.5, "end": 9.0, "text": "Đối phương không hề nao núng trước lời đe dọa."}
     ]
 
+    # Chế độ Full-Bleed mặc định
     ass_v = str(tmp_path / "sub_v.ass")
     VoiceDrivenEditor.generate_profile_subtitles_ass(sub_data, ass_v, VERTICAL_PROFILE)
     assert os.path.exists(ass_v)
     with open(ass_v, "r", encoding="utf-8") as f:
         content_v = f.read()
-    assert VERTICAL_PROFILE.sub_pos in content_v
-    assert r"\pos(360,930)" in content_v
+    assert r"\pos(360,998)" in content_v
     assert "Arial,32," in content_v
+    assert "3.2,2.0" in content_v
     assert "PlayResX: 720" in content_v
     assert "PlayResY: 1280" in content_v
+
+    # Nhánh fallback Legacy 80% inset
+    ass_v_leg = str(tmp_path / "sub_v_leg.ass")
+    VoiceDrivenEditor.generate_profile_subtitles_ass(sub_data, ass_v_leg, VERTICAL_PROFILE, full_bleed=False)
+    content_v_leg = open(ass_v_leg, "r", encoding="utf-8").read()
+    assert VERTICAL_PROFILE.sub_pos in content_v_leg
+    assert r"\pos(360,930)" in content_v_leg
 
     ass_h = str(tmp_path / "sub_h.ass")
     VoiceDrivenEditor.generate_profile_subtitles_ass(sub_data, ass_h, HORIZONTAL_PROFILE)
     assert os.path.exists(ass_h)
     with open(ass_h, "r", encoding="utf-8") as f:
         content_h = f.read()
-    assert HORIZONTAL_PROFILE.sub_pos in content_h
+    assert r"\pos(640,562)" in content_h
     assert "PlayResX: 1280" in content_h
     assert "PlayResY: 720" in content_h
+
+    ass_h_leg = str(tmp_path / "sub_h_leg.ass")
+    VoiceDrivenEditor.generate_profile_subtitles_ass(sub_data, ass_h_leg, HORIZONTAL_PROFILE, full_bleed=False)
+    assert HORIZONTAL_PROFILE.sub_pos in open(ass_h_leg, "r", encoding="utf-8").read()
 
 def test_series_stitcher_and_checkpoint(tmp_path):
     test_id = "test_series_batch"
@@ -263,14 +285,34 @@ def test_cloud_storage_manager(tmp_path):
 
 def test_copyright_shield_filter_and_inset():
     from src.video.copyright_shield import CopyrightShield
-    # 1. Kiểm tra cut filter với speed và zoom
-    cut_f = CopyrightShield.get_cut_filter(720, 1280, frosted_glass_y=1100, frosted_glass_h=96, frosted_glass_w=720, zoom_ratio=1.18, speed_factor=1.22)
-    assert "hflip" in cut_f
-    assert "setpts=PTS/1.22" in cut_f
-    assert "scale=850:1510" in cut_f or "scale=850:1510" in cut_f.replace(" ", "")
+    # 1. Kiểm tra cut filter full-bleed + per_char_inpaint: có hflip, speed, zoom, crop lệch tâm ±2%, KHÔNG boxblur
+    cut_fb = CopyrightShield.get_cut_filter(
+        720, 1280, zoom_ratio=1.10, speed_factor=1.06,
+        crop_offset_x=0.02, crop_offset_y=-0.02,
+        full_bleed=True, mask_mode="per_char_inpaint",
+    )
+    assert "hflip" in cut_fb
+    assert "setpts=PTS/1.06" in cut_fb
+    assert "scale=792:1408" in cut_fb
+    assert "crop=720:1280:" in cut_fb
+    assert "boxblur" not in cut_fb
 
-    # 2. Kiểm tra body filter với khung lồng 80% (576x1024 trên 720x1280) và viền kép tương phản cao
-    body_f = CopyrightShield.get_body_render_filter(720, 1280, safe_ass_path="sub.ass", safe_fonts_dir="fonts", inset_ratio=0.80)
+    # 2. Kiểm tra body filter full-bleed: tràn viền 100%, giữ eq/hue/noise, logo (24,28), bỏ 80% inset & viền kép
+    body_fb = CopyrightShield.get_body_render_filter(
+        720, 1280, safe_ass_path="sub.ass", safe_fonts_dir="fonts",
+        full_bleed=True, mask_mode="per_char_inpaint",
+    )
+    assert "scale=720:1280" in body_fb
+    assert "eq=contrast=" in body_fb and "hue=" in body_fb and "noise=" in body_fb
+    assert "overlay=24:28" in body_fb
+    assert "scale=576:1024" not in body_fb
+    assert "color=black@0.70:t=4" not in body_fb
+
+    # 3. Kiểm tra fallback legacy 80% inset (576x1024 trên 720x1280) + viền kép + boxblur=32:4
+    body_f = CopyrightShield.get_body_render_filter(
+        720, 1280, safe_ass_path="sub.ass", safe_fonts_dir="fonts",
+        inset_ratio=0.80, full_bleed=False, mask_mode="band_blur",
+    )
     assert "scale=576:1024" in body_f
     assert "overlay=72:128" in body_f
     assert "color=black@0.70:t=4" in body_f

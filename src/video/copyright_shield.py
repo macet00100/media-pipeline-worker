@@ -8,20 +8,38 @@ class CopyrightShield:
     Lá chắn bản quyền chuyên trị Visual Content ID & Meta Rights Manager:
     1. Temporal Disruption:
        - Rút ngắn lát cắt 2.0s - 2.8s (tuyệt đối không quá 3.0s).
-       - Nhảy cóc thời gian thật (Non-contiguous Jump-Cut): Lát cắt kế tiếp nhảy cóc tối thiểu
-         +4.0s đến +8.0s trên dòng thời gian gốc để triệt tiêu hoàn toàn chuỗi khớp 13-30s.
-       - Luân phiên tốc độ (1.16x lẻ / 1.22x chẵn) và zoom (1.08x lẻ / 1.18x chẵn).
+       - Nhảy cóc thời gian thật (Non-contiguous Jump-Cut): Lát cắt kế tiếp nhảy cóc
+         3.5s - 6.0s (full-bleed) hoặc 4.5s - 8.0s (legacy) để triệt tiêu chuỗi khớp 13-30s.
+       - Luân phiên tốc độ (1.04x - 1.08x full-bleed / 1.16x - 1.22x legacy) và zoom (1.08x - 1.12x).
     2. Spatial Disruption:
-       - Lớp 1: hflip (lật gương ngang) + đổi tốc độ theo lát (setpts=PTS/speed).
-       - Lớp 2: Kính mờ che sub Trung TRƯỚC KHI zoom (boxblur=22:3 + tint tối) trên tọa độ gốc.
-       - Lớp 3: Khung lồng thật (True Inset Frame 80% ~ 78-82%), đặt chính giữa trên nền
-                kính mờ chuyển động sâu (boxblur=32:4 + tối 50%), viền kép tương phản cao
-                (viền ngoài tối đen black@0.70 độ dày 4px + viền trong sáng trắng white@0.45 độ dày 2px).
-                Chỉnh màu điện ảnh (contrast 1.10, saturation 1.16, gamma 1.04) + nhiễu hạt phim (noise=5).
-       - Lớp 4: Phụ đề ASS Tiếng Việt + Logo Mèo Thần Tài (đứng yên, xuôi chiều 100%).
+       - Chế độ Full-Bleed (`FULL_BLEED_MODE=True`): Hiển thị tràn viền 100% (`720x1280`),
+         bỏ nền mờ & khung lồng 80%; scale 108%-112% rồi crop lệch tâm nhẹ ±2% theo từng lát cắt;
+         xóa phụ đề bám từng nét chữ (`per_char_inpaint`) thay cho mảng mờ ngang; giữ `eq`/`hue`/`noise`
+         mịn + Logo góc trên trái an toàn + phụ đề ASS viền dày sắc nét.
+       - Chế độ Legacy (`FULL_BLEED_MODE=False`): Giữ nguyên khung lồng 80% trên nền mờ `boxblur=32:4`,
+         viền kép tương phản cao và dải kính mờ che sub.
     3. Audio Disruption:
        - Tắt 100% âm thanh phim gốc (volume=0.0). Chỉ dùng 100% giọng đọc TTS + BGM.
     """
+
+    @classmethod
+    def _build_crop_step(
+        cls,
+        width: int,
+        height: int,
+        zoom_w: int,
+        zoom_h: int,
+        crop_offset_x: float = 0.0,
+        crop_offset_y: float = 0.0,
+    ) -> str:
+        """Tạo bước crop chẵn về đúng `width:height`, hỗ trợ lệch tâm nhẹ ±2% chống match hình."""
+        if abs(crop_offset_x) < 1e-6 and abs(crop_offset_y) < 1e-6:
+            return f"crop={width}:{height}"
+        max_dx = max(0, zoom_w - width)
+        max_dy = max(0, zoom_h - height)
+        cx = max(0, min(max_dx, (int(round(max_dx * 0.5 + width * crop_offset_x)) // 2) * 2))
+        cy = max(0, min(max_dy, (int(round(max_dy * 0.5 + height * crop_offset_y)) // 2) * 2))
+        return f"crop={width}:{height}:{cx}:{cy}"
 
     @classmethod
     def get_cut_filter(
@@ -36,26 +54,42 @@ class CopyrightShield:
         apply_dark_tint: bool = True,
         sub_y_min_norm: Optional[float] = None,
         sub_y_max_norm: Optional[float] = None,
-        has_sub: bool = True
+        has_sub: bool = True,
+        crop_offset_x: float = 0.0,
+        crop_offset_y: float = 0.0,
+        full_bleed: Optional[bool] = None,
+        mask_mode: Optional[str] = None,
     ) -> str:
         """
         Bộ lọc xử lý từng lát cắt hình ảnh:
-        - Lật gương (hflip) + tăng tốc xen kẽ 1.15x - 1.25x (setpts=PTS/{speed_factor})
-        - Khi has_sub=True: Che sub Trung tại chính xác dải [sub_y_min_norm, sub_y_max_norm]
-          TRƯỚC KHI zoom & lồng khung 80% để chữ Hán không thể trượt lệch ra ngoài.
-        - Khi has_sub=False: Không làm mờ video gốc bừa bãi, chỉ hflip + speed + zoom.
-        - Phóng zoom_ratio (1.08x hoặc 1.18x) và crop tâm về đúng kích thước chẵn YUV420P.
+        - Lật gương (hflip) + đổi tốc độ (1.04x-1.08x full-bleed hoặc 1.15x-1.25x legacy)
+        - Khi `mask_mode == "per_char_inpaint"` hoặc `has_sub=False`:
+          KHÔNG tạo `boxblur` hay `drawbox` che ngang màn hình (sub đã được SubtitleEraser xóa từng nét).
+        - Khi `mask_mode == "band_blur"` và `has_sub=True`:
+          Che dải mờ tại `[sub_y_min_norm, sub_y_max_norm]` trước khi zoom & crop.
+        - Phóng `zoom_ratio` và crop tâm (hoặc lệch tâm ±2%) về đúng kích thước chẵn YUV420P.
         """
+        _ = Settings.FULL_BLEED_MODE if full_bleed is None else bool(full_bleed)
+        active_mask_mode = (mask_mode or Settings.SUBTITLE_MASK_MODE).strip().lower()
+
         zoom_w = round(width * zoom_ratio / 2) * 2
         zoom_h = round(height * zoom_ratio / 2) * 2
+        crop_step = cls._build_crop_step(
+            width=width,
+            height=height,
+            zoom_w=zoom_w,
+            zoom_h=zoom_h,
+            crop_offset_x=crop_offset_x,
+            crop_offset_y=crop_offset_y,
+        )
 
-        if not has_sub:
+        if (not has_sub) or (active_mask_mode == "per_char_inpaint"):
             return (
                 f"[0:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
                 f"crop={width}:{height},setsar=1,fps={Settings.VIDEO_FPS},"
                 f"hflip,setpts=PTS/{speed_factor:.2f},"
                 f"scale={zoom_w}:{zoom_h}:flags=lanczos,"
-                f"crop={width}:{height}[v_out]"
+                f"{crop_step}[v_out]"
             )
 
         if sub_y_min_norm is not None and sub_y_max_norm is not None:
@@ -85,7 +119,7 @@ class CopyrightShield:
             f"boxblur={luma_r}:3:{chroma_r}:3{tint_filter}[v_glass];"
             f"[v_base][v_glass]overlay=0:{glass_y}[v_masked];"
             f"[v_masked]scale={zoom_w}:{zoom_h}:flags=lanczos,"
-            f"crop={width}:{height}[v_out]"
+            f"{crop_step}[v_out]"
         )
         return filters
 
@@ -96,22 +130,71 @@ class CopyrightShield:
         height: int,
         safe_ass_path: str,
         safe_fonts_dir: str,
-        logo_size: int = 120,
-        logo_x: int = 32,
-        logo_y: int = 32,
+        logo_size: Optional[int] = None,
+        logo_x: Optional[int] = None,
+        logo_y: Optional[int] = None,
         inset_ratio: float = 0.80,
         fg_glass_y: Optional[int] = None,
         fg_glass_h: Optional[int] = None,
-        has_sub: bool = True
+        has_sub: bool = True,
+        full_bleed: Optional[bool] = None,
+        mask_mode: Optional[str] = None,
     ) -> str:
         """
-        Bộ lọc ghép thân phim hoàn thiện (Lớp 3 + Lớp 4) chống Meta Rights Manager:
-        - Lớp 3: Nền mờ động sâu (boxblur=32:4 + tối 50%) + Khung lồng thật 80% ở giữa.
-                 Dải nền kính mờ mỏng gọn (độ trong thanh thoát black@0.38-0.42, vừa đủ ôm 2 dòng chữ Việt 32pt)
-                 tự căn theo tọa độ thực (fg_glass_y, fg_glass_h) của dải phụ đề từng chương.
-                 Khi has_sub=False chỉ dùng lớp phủ tối nhẹ thanh thoát cho chữ Việt, không làm mờ video gốc.
-        - Lớp 4: Logo Mèo Thần Tài (32, 32) + Phụ đề ASS tiếng Việt căn giữa đúng trọng tâm dải nền.
+        Bộ lọc ghép thân phim hoàn thiện:
+        - Chế độ `full_bleed=True` (mặc định mới):
+          Hiển thị tràn viền 100% (`width x height`), bỏ nền mờ & khung viền 80%.
+          Giữ lá chắn màu/nhiễu mịn (`eq`, `hue`, `noise`) + Logo góc an toàn + ASS viền dày nổi bật.
+          Khi `mask_mode="per_char_inpaint"`, tắt hoàn toàn `drawbox=black@0.40`/`boxblur` ngang.
+        - Chế độ `full_bleed=False` (fallback legacy):
+          Khung lồng 80% trên nền mờ `boxblur=32:4` + viền kép + dải kính mờ/tint.
         """
+        use_full_bleed = Settings.FULL_BLEED_MODE if full_bleed is None else bool(full_bleed)
+        active_mask_mode = (mask_mode or Settings.SUBTITLE_MASK_MODE).strip().lower()
+
+        def_lx, def_ly, def_lsize = Settings.get_logo_placement(
+            width, height, full_bleed=use_full_bleed
+        )
+        eff_logo_x = def_lx if logo_x is None else logo_x
+        eff_logo_y = def_ly if logo_y is None else logo_y
+        eff_logo_size = def_lsize if logo_size is None else logo_size
+
+        if use_full_bleed:
+            default_h = 112 if height > width else 92
+            glass_h = (round(fg_glass_h / 2) * 2) if fg_glass_h is not None else default_h
+            glass_h = max(2, min(height - 16, glass_h))
+            if fg_glass_y is not None:
+                glass_y = round(fg_glass_y / 2) * 2
+            else:
+                glass_y = round((height * 0.78 - glass_h / 2.0) / 2) * 2
+            glass_y = max(8, min(height - glass_h - 8, glass_y))
+
+            color_shield = "eq=contrast=1.08:saturation=1.14:gamma=1.03,hue=h=1.5,noise=alls=4:allf=t"
+            if active_mask_mode == "band_blur" and has_sub:
+                luma_r = max(4, min(18, min(width, glass_h) // 4))
+                chroma_r = max(2, min(9, min(width, glass_h) // 8))
+                body_chain = (
+                    f"[0:v]setpts=PTS-STARTPTS,scale={width}:{height}:force_original_aspect_ratio=increase,"
+                    f"crop={width}:{height},setsar=1,{color_shield},"
+                    f"split=2[v_fg_base][v_fg_sub];"
+                    f"[v_fg_sub]crop={width}:{glass_h}:0:{glass_y},"
+                    f"boxblur={luma_r}:2:{chroma_r}:2,"
+                    f"drawbox=x=0:y=0:w={width}:h={glass_h}:color=black@0.40:t=fill[v_fg_glass];"
+                    f"[v_fg_base][v_fg_glass]overlay=0:{glass_y}[v_shielded];"
+                )
+            else:
+                body_chain = (
+                    f"[0:v]setpts=PTS-STARTPTS,scale={width}:{height}:force_original_aspect_ratio=increase,"
+                    f"crop={width}:{height},setsar=1,{color_shield}[v_shielded];"
+                )
+
+            return (
+                f"{body_chain}"
+                f"[2:v]scale={eff_logo_size}:{eff_logo_size}:flags=lanczos[v_logo];"
+                f"[v_shielded][v_logo]overlay={eff_logo_x}:{eff_logo_y}:shortest=1[v_with_logo];"
+                f"[v_with_logo]ass='{safe_ass_path}':fontsdir='{safe_fonts_dir}'[v_out]"
+            )
+
         inner_w = round(width * inset_ratio / 2) * 2
         inner_h = round(height * inset_ratio / 2) * 2
         inner_x = (width - inner_w) // 2
@@ -131,7 +214,12 @@ class CopyrightShield:
         luma_r = max(4, min(18, min(inner_w, glass_h) // 4))
         chroma_r = max(2, min(9, min(inner_w, glass_h) // 8))
 
-        if has_sub:
+        if active_mask_mode == "per_char_inpaint":
+            fg_prefix = (
+                f"[v_in_fg]scale={inner_w}:{inner_h}:flags=lanczos,"
+                f"eq=contrast=1.10:saturation=1.16:gamma=1.04,noise=alls=5:allf=t,"
+            )
+        elif has_sub:
             glass_chain = (
                 f"[v_fg_sub]crop={inner_w}:{glass_h}:0:{glass_y},"
                 f"boxblur={luma_r}:2:{chroma_r}:2,"
@@ -160,8 +248,8 @@ class CopyrightShield:
             f"drawbox=x=0:y=0:w={inner_w}:h={inner_h}:color=black@0.70:t=4,"
             f"drawbox=x=4:y=4:w={inner_w-8}:h={inner_h-8}:color=white@0.45:t=2[v_fg];"
             f"[v_bg][v_fg]overlay={inner_x}:{inner_y}[v_shielded];"
-            f"[2:v]scale={logo_size}:{logo_size}:flags=lanczos[v_logo];"
-            f"[v_shielded][v_logo]overlay={logo_x}:{logo_y}:shortest=1[v_with_logo];"
+            f"[2:v]scale={eff_logo_size}:{eff_logo_size}:flags=lanczos[v_logo];"
+            f"[v_shielded][v_logo]overlay={eff_logo_x}:{eff_logo_y}:shortest=1[v_with_logo];"
             f"[v_with_logo]ass='{safe_ass_path}':fontsdir='{safe_fonts_dir}'[v_out]"
         )
         return filters

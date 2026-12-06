@@ -88,8 +88,10 @@ def split_words_naturally(words: List[str], min_w: int = 4, max_w: int = 6) -> L
 class SubtitleBuilder:
     """
     Tạo phụ đề ASS (Advanced SubStation Alpha) tiếng Việt
-    chuẩn hóa 4-6 từ/dòng, Arial 32pt, căn giữa dải kính mờ khung lồng 80% tại \\pos(360, 930).
-    Khóa đồng bộ phụ đề tuyệt đối theo từng câu dựa trên mốc timestamp ffprobe thực tế.
+    chuẩn hóa 4-6 từ/dòng, Arial 32pt.
+    - Chế độ Full-Bleed (`FULL_BLEED_MODE=True`): đặt trực tiếp trên canvas 720x1280
+      tại `\\pos(360, FULL_BLEED_SUB_CENTER_Y)` với chữ trắng đậm, viền đen dày sắc nét (không khung nền đen).
+    - Chế độ Legacy (`FULL_BLEED_MODE=False`): căn giữa dải kính mờ khung lồng 80% tại `\\pos(360, 930)`.
     """
 
     @classmethod
@@ -113,15 +115,29 @@ class SubtitleBuilder:
         cls,
         aligned_segments: List[Dict[str, Any]],
         output_ass_path: str,
-        y_center: Optional[int] = None
+        y_center: Optional[int] = None,
+        full_bleed: Optional[bool] = None,
     ) -> str:
         """
         Sinh file phụ đề ASS tiếng Việt đồng bộ tuyệt đối theo mốc timestamp từng câu
         và chia dòng chuẩn 4-6 từ/dòng.
         """
-        center_y = int(y_center) if y_center is not None else Settings.FROSTED_GLASS_CENTER_Y
+        use_full_bleed = Settings.FULL_BLEED_MODE if full_bleed is None else bool(full_bleed)
+        default_y = Settings.FULL_BLEED_SUB_CENTER_Y if use_full_bleed else Settings.FROSTED_GLASS_CENTER_Y
+        center_y = int(y_center) if y_center is not None else default_y
         font_sz = Settings.SUBTITLE_FONT_SIZE_VERTICAL
         pos_tag = f"\\pos(360,{center_y})\\an5"
+
+        if use_full_bleed:
+            style_line = (
+                f"Style: Default,Arial,{font_sz},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
+                "1,0,0,0,100,100,0.4,0,1,3.2,2.0,5,60,60,200,1\n\n"
+            )
+        else:
+            style_line = (
+                f"Style: Default,Arial,{font_sz},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
+                "1,0,0,0,100,100,0,0,1,2.0,1,5,80,80,350,1\n\n"
+            )
 
         ass_header = (
             "[Script Info]\n"
@@ -135,8 +151,7 @@ class SubtitleBuilder:
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
             "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
             "Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            f"Style: Default,Arial,{font_sz},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
-            "1,0,0,0,100,100,0,0,1,2.0,1,5,80,80,350,1\n\n"
+            f"{style_line}"
             "[Events]\n"
             "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
         )
@@ -158,6 +173,7 @@ class SubtitleBuilder:
                     ).strip()
                     if not sent_text:
                         continue
+
                     sent_rel_start = float(sent.get("start_sec", 0.0))
                     sent_rel_end = float(sent.get("end_sec", sent_rel_start))
                     sent_dur = float(sent.get("duration", max(0.01, sent_rel_end - sent_rel_start)))

@@ -179,26 +179,40 @@ class TestQualityFixesBatch10(unittest.TestCase):
         self.assertLessEqual(Settings.SUBTITLE_FONT_SIZE_VERTICAL, 33)
         self.assertGreaterEqual(Settings.SUBTITLE_FONT_SIZE_HORIZONTAL, 33)
 
-        # Kiểm tra filtergraph của CopyrightShield vẽ kính mờ mỏng trực tiếp lên khung lồng 576x1024
-        body_f = CopyrightShield.get_body_render_filter(720, 1280, "sub.ass", "fonts", inset_ratio=0.80)
-        self.assertIn("[v_in_fg]scale=576:1024", body_f)
-        self.assertIn("crop=576:", body_f)
-        self.assertIn("boxblur=", body_f)
-        self.assertIn("color=black@0.40:t=fill", body_f)
+        # Kiểm tra filtergraph của nhánh fallback 80% inset + band_blur vẽ kính mờ mỏng trực tiếp lên khung lồng 576x1024
+        body_f_legacy = CopyrightShield.get_body_render_filter(
+            720, 1280, "sub.ass", "fonts", inset_ratio=0.80, full_bleed=False, mask_mode="band_blur"
+        )
+        self.assertIn("[v_in_fg]scale=576:1024", body_f_legacy)
+        self.assertIn("crop=576:", body_f_legacy)
+        self.assertIn("boxblur=", body_f_legacy)
+        self.assertIn("color=black@0.40:t=fill", body_f_legacy)
 
-        # Kiểm tra file ASS xuất từ SubtitleBuilder sử dụng font mới & trọng tâm mới
-        ass_out = str(self.test_dir / "check.ass")
-        SubtitleBuilder.generate_ass_subtitles([{
+        # Kiểm tra chế độ mặc định mới Full-Bleed + per_char_inpaint: không 80% inset, không mảng mờ ngang
+        body_f_fb = CopyrightShield.get_body_render_filter(720, 1280, "sub.ass", "fonts")
+        self.assertNotIn("scale=576:1024", body_f_fb)
+        self.assertNotIn("color=black@0.40:t=fill", body_f_fb)
+        self.assertIn(f"overlay={Settings.FULL_BLEED_LOGO_X}:{Settings.FULL_BLEED_LOGO_Y}", body_f_fb)
+
+        # Kiểm tra file ASS ở cả hai chế độ Full-Bleed và Legacy 80% inset
+        sample_seg = [{
             "index": 0,
             "start_sec": 0.0,
             "end_sec": 4.0,
             "duration": 4.0,
             "actual_tts_duration": 4.0,
             "script": "Kênh Cool Mèo Phim xin chào quý khán giả."
-        }], ass_out)
-        content = Path(ass_out).read_text(encoding="utf-8")
-        self.assertIn(f"Arial,{Settings.SUBTITLE_FONT_SIZE_VERTICAL},", content)
-        self.assertIn(f"\\pos(360,{Settings.FROSTED_GLASS_CENTER_Y})\\an5", content)
+        }]
+        ass_fb = str(self.test_dir / "check_fb.ass")
+        SubtitleBuilder.generate_ass_subtitles(sample_seg, ass_fb, full_bleed=True)
+        content_fb = Path(ass_fb).read_text(encoding="utf-8")
+        self.assertIn(f"Arial,{Settings.SUBTITLE_FONT_SIZE_VERTICAL},", content_fb)
+        self.assertIn(f"\\pos(360,{Settings.FULL_BLEED_SUB_CENTER_Y})\\an5", content_fb)
+
+        ass_legacy = str(self.test_dir / "check_legacy.ass")
+        SubtitleBuilder.generate_ass_subtitles(sample_seg, ass_legacy, full_bleed=False)
+        content_legacy = Path(ass_legacy).read_text(encoding="utf-8")
+        self.assertIn(f"\\pos(360,{Settings.FROSTED_GLASS_CENTER_Y})\\an5", content_legacy)
 
     # ------------------------------------------------------------------
     # (d) No-Loop visual slicing, proportional jump >= 2.5s & scene variety

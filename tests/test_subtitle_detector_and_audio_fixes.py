@@ -147,14 +147,29 @@ class TestSubtitleDetectorAndAudioFixes(unittest.TestCase):
         # Khi has_sub=False, get_cut_filter KHÔNG chèn boxblur lên video gốc
         cut_f = CopyrightShield.get_cut_filter(width=720, height=1280, zoom_ratio=1.18, speed_factor=1.22, has_sub=False)
         self.assertNotIn("boxblur", cut_f)
-        # Dải nền & ASS đặt ở vị trí thẩm mỹ mặc định ~78% khung lồng (không làm mờ bừa bãi video)
+        # Kiểm tra nhánh Full-Bleed mặc định (~998 trên 720x1280, không mờ bừa bãi)
         probe_info = {"width": 720, "height": 1280, "profile": VERTICAL_PROFILE}
-        geom = VoiceDrivenEditor.compute_chapter_subtitle_geometry(probe_info, det)
+        geom_fb = VoiceDrivenEditor.compute_chapter_subtitle_geometry(probe_info, det, full_bleed=True)
+        self.assertFalse(geom_fb["has_sub"])
+        self.assertGreaterEqual(geom_fb["y_center"], 980)
+        self.assertLessEqual(geom_fb["y_center"], 1016)
+        body_fb = CopyrightShield.get_body_render_filter(
+            720, 1280, "sub.ass", "fonts",
+            fg_glass_y=geom_fb["fg_glass_y"], fg_glass_h=geom_fb["fg_glass_h"],
+            has_sub=False, full_bleed=True, mask_mode="per_char_inpaint"
+        )
+        self.assertNotIn("boxblur", body_fb)
+        self.assertNotIn("color=black@0.38:t=fill", body_fb)
+
+        # Kiểm tra nhánh fallback legacy 80% + band_blur
+        geom = VoiceDrivenEditor.compute_chapter_subtitle_geometry(probe_info, det, full_bleed=False)
         self.assertFalse(geom["has_sub"])
         self.assertGreaterEqual(geom["y_center"], 916)
         self.assertLessEqual(geom["y_center"], 936)
         body_f = CopyrightShield.get_body_render_filter(
-            720, 1280, "sub.ass", "fonts", fg_glass_y=geom["fg_glass_y"], fg_glass_h=geom["fg_glass_h"], has_sub=False
+            720, 1280, "sub.ass", "fonts",
+            fg_glass_y=geom["fg_glass_y"], fg_glass_h=geom["fg_glass_h"],
+            has_sub=False, full_bleed=False, mask_mode="band_blur"
         )
         self.assertIn("color=black@0.38:t=fill", body_f)
         self.assertNotIn("[v_fg_sub]crop=", body_f)
@@ -171,8 +186,8 @@ class TestSubtitleDetectorAndAudioFixes(unittest.TestCase):
         self.assertEqual(det["h_px"] % 2, 0)
         self.assertGreaterEqual(det["h_px"], 2)
 
-        # Kiểm tra thứ tự filter: crop+boxblur+overlay nằm TRƯỚC scale=zoom_w:zoom_h trong get_cut_filter
-        cut_f = CopyrightShield.get_cut_filter(
+        # Kiểm tra nhánh band_blur fallback: crop+boxblur+overlay nằm TRƯỚC scale=zoom_w:zoom_h
+        cut_f_blur = CopyrightShield.get_cut_filter(
             width=720,
             height=1280,
             zoom_ratio=1.18,
@@ -180,12 +195,27 @@ class TestSubtitleDetectorAndAudioFixes(unittest.TestCase):
             apply_dark_tint=False,
             sub_y_min_norm=det["y_min_norm"],
             sub_y_max_norm=det["y_max_norm"],
-            has_sub=True
+            has_sub=True,
+            mask_mode="band_blur",
         )
-        blur_idx = cut_f.find("boxblur=")
-        zoom_idx = cut_f.find("scale=850:1510")
+        blur_idx = cut_f_blur.find("boxblur=")
+        zoom_idx = cut_f_blur.find("scale=850:1510")
         self.assertGreater(blur_idx, 0)
         self.assertGreater(zoom_idx, blur_idx, "Bộ lọc xóa phụ đề bắt buộc phải chạy TRƯỚC bước zoom!")
+
+        # Kiểm tra chế độ mặc định per_char_inpaint: không tạo boxblur/drawbox che ngang
+        cut_f_inpaint = CopyrightShield.get_cut_filter(
+            width=720,
+            height=1280,
+            zoom_ratio=1.10,
+            speed_factor=1.06,
+            sub_y_min_norm=det["y_min_norm"],
+            sub_y_max_norm=det["y_max_norm"],
+            has_sub=True,
+            mask_mode="per_char_inpaint",
+        )
+        self.assertNotIn("boxblur=", cut_f_inpaint)
+        self.assertNotIn("drawbox=", cut_f_inpaint)
 
         # Kiểm tra cả profile Dọc & Ngang ra tọa độ chẵn và khớp \pos trong file .ass
         for profile, w, h, cx in [(VERTICAL_PROFILE, 720, 1280, 360), (HORIZONTAL_PROFILE, 1280, 720, 640)]:

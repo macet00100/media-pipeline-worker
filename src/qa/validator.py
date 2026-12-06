@@ -245,6 +245,7 @@ class QualityValidator:
         KIỂM TRA 4 MỚI: Kiểm tra file phụ đề .ass:
         - Mỗi dòng không quá 65 ký tự (phù hợp với các cụm từ tiếng Việt ghép có dấu).
         - Không có 2 dòng đối thoại nào bị đè timestamp lên nhau (dung sai đè <= 0.20s).
+        - Tọa độ `\\pos(x, y)` (nếu có) phải nằm gọn trong vùng an toàn trên canvas `PlayResX x PlayResY`.
         """
         if not os.path.exists(ass_path):
             return False, {"error": "Không tìm thấy file phụ đề ASS"}
@@ -256,18 +257,37 @@ class QualityValidator:
             s = float(parts[2])
             return h * 3600 + m * 60 + s
 
+        play_res_x = Settings.VIDEO_WIDTH
+        play_res_y = Settings.VIDEO_HEIGHT
         dialogues = []
         long_lines = []
         overlaps = []
+        out_of_bounds_pos = []
 
         with open(ass_path, "r", encoding="utf-8") as f:
             for line in f:
-                if line.startswith("Dialogue:"):
+                if line.startswith("PlayResX:"):
+                    try:
+                        play_res_x = max(100, int(line.split(":", 1)[1].strip()))
+                    except Exception:
+                        pass
+                elif line.startswith("PlayResY:"):
+                    try:
+                        play_res_y = max(100, int(line.split(":", 1)[1].strip()))
+                    except Exception:
+                        pass
+                elif line.startswith("Dialogue:"):
                     parts = line.split(",", 9)
                     if len(parts) >= 10:
                         s_time = parse_time(parts[1])
                         e_time = parse_time(parts[2])
                         raw_text = parts[9]
+                        pos_m = re.search(r"\\pos\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)", raw_text)
+                        if pos_m:
+                            px = float(pos_m.group(1))
+                            py = float(pos_m.group(2))
+                            if px < 0 or px > play_res_x or py < play_res_y * 0.40 or py > play_res_y * 0.92:
+                                out_of_bounds_pos.append({"x": px, "y": py})
                         clean_text = re.sub(r"\{.*?\}", "", raw_text).strip()
                         dialogues.append({"start": s_time, "end": e_time, "text": clean_text})
                         if len(clean_text) > 65:
@@ -282,21 +302,29 @@ class QualityValidator:
                     "overlap_sec": round(dialogues[i]["end"] - dialogues[i + 1]["start"], 2)
                 })
 
-        passed = len(long_lines) == 0 and len(overlaps) == 0
+        passed = len(long_lines) == 0 and len(overlaps) == 0 and len(out_of_bounds_pos) == 0
         return passed, {
             "total_dialogue_lines": len(dialogues),
             "long_lines_count": len(long_lines),
             "overlaps_count": len(overlaps),
+            "out_of_bounds_pos_count": len(out_of_bounds_pos),
             "long_lines_sample": long_lines[:3],
-            "overlaps_sample": overlaps[:3]
+            "overlaps_sample": overlaps[:3],
+            "out_of_bounds_pos_sample": out_of_bounds_pos[:3],
         }
 
     @classmethod
-    def check_logo_persistence(cls, video_path: str, logo_path: str, tmp_dir: str) -> Tuple[bool, Dict[str, Any]]:
+    def check_logo_persistence(
+        cls,
+        video_path: str,
+        logo_path: str,
+        tmp_dir: str,
+        full_bleed: Optional[bool] = None,
+    ) -> Tuple[bool, Dict[str, Any]]:
         """
         KIỂM TRA 5 MỚI: Trích xuất 3 khung hình tại 15%, 50%, 85% của video thành phẩm,
-        kiểm tra tại góc trên bên trái (32, 32) để xác nhận logo tồn tại xuyên suốt video.
-        Có tính đến Lá chắn bản quyền 4 lớp (nền mờ tối + viền sáng + độ trong suốt logo).
+        kiểm tra logo tại tọa độ chuẩn theo chế độ `FULL_BLEED_MODE` (`(24, 28)` full-bleed
+        hoặc `(32, 32)` khung 80% legacy) để xác nhận logo tồn tại xuyên suốt video.
         """
         if not os.path.exists(video_path) or not os.path.exists(logo_path):
             return False, {"error": "Thiếu video hoặc logo"}
@@ -319,10 +347,9 @@ class QualityValidator:
         except Exception:
             v_w, v_h = 720, 1280
 
-        is_vertical = v_h > v_w
-        logo_size = 120 if is_vertical else 110
-        logo_x = 32
-        logo_y = 32
+        logo_x, logo_y, logo_size = Settings.get_logo_placement(
+            v_w, v_h, full_bleed=full_bleed
+        )
 
         # Tải logo chuẩn và tạo mask
         logo_pil = Image.open(logo_path).convert("RGBA")
@@ -378,6 +405,7 @@ class QualityValidator:
             "correlation_scores": scores,
             "average_correlation": round(avg_corr, 3),
             "sample_timestamps_sec": [round(t, 1) for t in sample_ts],
+            "expected_logo_placement": {"x": logo_x, "y": logo_y, "size": logo_size},
             "threshold_required": "TB >= 0.35 hoặc >= 2 mốc >= 0.30"
         }
 

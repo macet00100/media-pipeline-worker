@@ -98,7 +98,15 @@ class Settings:
     VIDEO_FPS: int = 30
     VIDEO_PIX_FMT: str = "yuv420p"
 
-    # Inset 80% & Frosted Glass Subtitle Mask Coordinates
+    # Mode toggles (cho phép bật/tắt an toàn về layout/che sub cũ khi cần)
+    # FULL_BLEED_MODE: True = tràn viền 100% (720x1280), False = khung lồng 80% viền kép cũ
+    # SUBTITLE_MASK_MODE: "per_char_inpaint" = xóa bám sát từng chữ bằng OpenCV,
+    #                     "band_blur" = dải mờ ngang toàn màn hình cũ
+    FULL_BLEED_MODE: bool = True
+    SUBTITLE_MASK_MODE: str = "per_char_inpaint"
+    FULL_BLEED_SUB_CENTER_Y: int = 998
+
+    # Inset 80% & Frosted Glass Subtitle Mask Coordinates (Fallback khi FULL_BLEED_MODE=False)
     # Khung lồng 80% trên nền 720x1280 có kích thước 576x1024 đặt tại (72, 128).
     # Dải phụ đề tiếng Trung (70% - 86% khung gốc) tương ứng y_rel=712..892 trong 576x1024
     # => Hệ tọa độ canvas 720x1280: x=72, y=840, w=576, h=180, trọng tâm y=930.
@@ -111,10 +119,34 @@ class Settings:
     SUBTITLE_FONT_SIZE_VERTICAL: int = 32
     SUBTITLE_FONT_SIZE_HORIZONTAL: int = 34
 
-    # Watermark Logo
+    # Watermark Logo (Compact top-left an toàn trong FULL_BLEED_MODE, legacy (32,32) cho 80% inset)
     LOGO_SIZE: int = 120
     LOGO_X: int = 32
     LOGO_Y: int = 32
+    FULL_BLEED_LOGO_X: int = 24
+    FULL_BLEED_LOGO_Y: int = 28
+    FULL_BLEED_LOGO_SIZE_VERTICAL: int = 110
+    FULL_BLEED_LOGO_SIZE_HORIZONTAL: int = 104
+
+    @classmethod
+    def get_logo_placement(
+        cls,
+        width: int,
+        height: int,
+        full_bleed: bool = None,
+    ) -> tuple[int, int, int]:
+        """Trả về (logo_x, logo_y, logo_size) chuẩn theo chế độ full-bleed hoặc legacy 80%."""
+        use_full_bleed = cls.FULL_BLEED_MODE if full_bleed is None else bool(full_bleed)
+        is_vertical = height > width
+        if use_full_bleed:
+            logo_size = (
+                cls.FULL_BLEED_LOGO_SIZE_VERTICAL
+                if is_vertical
+                else cls.FULL_BLEED_LOGO_SIZE_HORIZONTAL
+            )
+            return cls.FULL_BLEED_LOGO_X, cls.FULL_BLEED_LOGO_Y, logo_size
+        logo_size = cls.LOGO_SIZE if is_vertical else 110
+        return cls.LOGO_X, cls.LOGO_Y, logo_size
 
     # Volume balance (Tắt 100% âm thanh phim gốc để chống Audio Content ID)
     VOL_ORIGINAL_FILM: float = 0.0

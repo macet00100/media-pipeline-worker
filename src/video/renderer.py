@@ -9,10 +9,10 @@ class VideoRenderer:
     r"""
     Trình kết xuất FFmpeg Filtergraph hợp nhất:
     - Scale chuẩn 720x1280 30fps SAR 1:1 yuv420p
-    - Kính mờ thấu kính (Frosted Glass Blur) che sub Trung tại y=816..912
-    - Watermark Mèo Thần Tài (120x120) tại tọa độ (32, 32)
-    - Phụ đề ASS tiếng Việt Arial 26pt căn giữa \pos(360, 864)
-    - Hòa âm: Phim gốc (0.10) + Giọng đọc (1.50) với normalize=0
+    - Hỗ trợ Full-Bleed tràn viền (`FULL_BLEED_MODE=True`) & Fallback khung lồng 80% (`FULL_BLEED_MODE=False`)
+    - Watermark Mèo Thần Tài căn theo `Settings.get_logo_placement`
+    - Phụ đề ASS tiếng Việt đồng bộ từng câu
+    - Hòa âm: Phim gốc + Giọng đọc (150%) + BGM (nếu có) với normalize=0
     - Ghép nối Outro Mèo Thần Tài giữ nguyên 100% âm lượng gốc sống động
     """
 
@@ -82,7 +82,9 @@ class VideoRenderer:
         voice_track_path: str,
         ass_subtitles_path: str,
         output_body_path: str,
-        tmp_dir: str
+        tmp_dir: str,
+        full_bleed: Optional[bool] = None,
+        mask_mode: Optional[str] = None,
     ) -> bool:
         """Kết xuất phần thân phim hoàn chỉnh với toàn bộ hiệu ứng hình ảnh và âm thanh."""
         logo_path = str(ASSETS_DIR / "logo.png")
@@ -94,16 +96,22 @@ class VideoRenderer:
         safe_ass_path = ass_subtitles_path.replace("\\", "/").replace(":", "\\:")
         safe_fonts_dir = fonts_dir.replace("\\", "/").replace(":", "\\:")
 
-        # 1. Video Filtergraph:
-        # Lá Chắn 4 Lớp: Nền mờ 28px + Khung 86% ở giữa + Viền sáng + Logo 32,32 + Subtitle ASS
+        use_full_bleed = Settings.FULL_BLEED_MODE if full_bleed is None else bool(full_bleed)
+        logo_x, logo_y, logo_size = Settings.get_logo_placement(
+            Settings.VIDEO_WIDTH, Settings.VIDEO_HEIGHT, full_bleed=use_full_bleed
+        )
+
+        # 1. Video Filtergraph
         v_filters = CopyrightShield.get_body_render_filter(
             width=Settings.VIDEO_WIDTH,
             height=Settings.VIDEO_HEIGHT,
             safe_ass_path=safe_ass_path,
             safe_fonts_dir=safe_fonts_dir,
-            logo_size=Settings.LOGO_SIZE,
-            logo_x=Settings.LOGO_X,
-            logo_y=Settings.LOGO_Y
+            logo_size=logo_size,
+            logo_x=logo_x,
+            logo_y=logo_y,
+            full_bleed=full_bleed,
+            mask_mode=mask_mode,
         )
 
         # 2. Audio Filtergraph:

@@ -129,7 +129,12 @@ class TestPatchVerification(unittest.TestCase):
         self.assertTrue(os.path.exists(ass_path))
 
         lines_found = 0
-        expected_pos = f"\\pos(360,{Settings.FROSTED_GLASS_CENTER_Y})\\an5"
+        expected_y = (
+            Settings.FULL_BLEED_SUB_CENTER_Y
+            if Settings.FULL_BLEED_MODE
+            else Settings.FROSTED_GLASS_CENTER_Y
+        )
+        expected_pos = f"\\pos(360,{expected_y})\\an5"
         with open(ass_path, "r", encoding="utf-8") as f:
             content = f.read()
         self.assertIn(f"Arial,{Settings.SUBTITLE_FONT_SIZE_VERTICAL},", content)
@@ -145,6 +150,14 @@ class TestPatchVerification(unittest.TestCase):
                     f"Dòng không thỏa mãn định mức 4-6 từ: '{dialogue_text}' ({word_cnt} từ)"
                 )
         self.assertGreaterEqual(lines_found, 4)
+
+        # Kiểm tra thêm nhánh fallback 80% inset đặt lại đúng FROSTED_GLASS_CENTER_Y
+        ass_legacy = str(self.test_tmp / "sub_legacy.ass")
+        SubtitleBuilder.generate_ass_subtitles(segments, ass_legacy, full_bleed=False)
+        self.assertIn(
+            f"\\pos(360,{Settings.FROSTED_GLASS_CENTER_Y})\\an5",
+            Path(ass_legacy).read_text(encoding="utf-8"),
+        )
 
     # ==============================================================
     # HẠNG MỤC 3: assets/bgm/ & assets/logo.png

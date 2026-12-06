@@ -397,6 +397,7 @@ class VoiceDrivenEditor:
         source_duration: Optional[float] = None,
         is_last_chapter: bool = False,
         allow_backward_expand: bool = True,
+        full_bleed: Optional[bool] = None,
     ) -> List[Dict[str, Any]]:
         """
         Thuật toán Chia Lát Cắt Động Không Lặp Cảnh (No-Loop Dynamic Visual Slicing):
@@ -405,10 +406,17 @@ class VoiceDrivenEditor:
         - Nếu quỹ cảnh của chương cuối không đủ thời lượng audio (do chạm biên cuối), tự động mở rộng lùi ngược
           biên bắt đầu (mượn các lát cảnh chưa dùng trong 2-3 phút cuối trước end-card) thay vì đứng hình tpad.
         - TUYỆT ĐỐI KHÔNG quay vòng lại mốc thời gian nguồn đã dùng trong cùng đoạn thoại khi vẫn còn cảnh chưa dùng.
-        - Luân phiên đa dạng góc cảnh, tỷ lệ zoom (1.08x / 1.18x) và tốc độ (1.16x / 1.22x).
+        - Full-Bleed (`full_bleed=True`): zoom `1.08x - 1.12x` + lệch tâm ±2%, tốc độ `1.04x - 1.08x`, nhảy cóc `3.5s - 6.0s`.
+        - Legacy (`full_bleed=False`): zoom `1.08x / 1.18x`, tốc độ `1.16x / 1.22x`, nhảy cóc `4.5s - 8.0s`.
         """
         if t_audio <= 0:
             return []
+
+        use_full_bleed = Settings.FULL_BLEED_MODE if full_bleed is None else bool(full_bleed)
+        zoom_cycle = (1.08, 1.10, 1.12) if use_full_bleed else (1.18, 1.08)
+        speed_cycle = (1.04, 1.06, 1.08) if use_full_bleed else (1.22, 1.16)
+        offset_x_cycle = (0.02, -0.02, 0.015, -0.015) if use_full_bleed else (0.0,)
+        offset_y_cycle = (0.015, -0.02, -0.015, 0.02) if use_full_bleed else (0.0,)
 
         usable_end: Optional[float] = None
         if source_duration is not None and source_duration > 0:
@@ -469,10 +477,10 @@ class VoiceDrivenEditor:
 
         k = len(slice_durations)
         needed_raw_video = sum(
-            dur * (1.16 if (idx % 2 == 1) else 1.22)
+            dur * speed_cycle[idx % len(speed_cycle)]
             for idx, dur in enumerate(slice_durations)
         )
-        default_jump_est = max(0, k - 1) * 5.2
+        default_jump_est = max(0, k - 1) * (4.5 if use_full_bleed else 5.2)
 
         # Kéo thêm dải cảnh lân cận chưa sử dụng trong cùng chương nếu thiếu quỹ thời gian hoặc thiếu đa dạng cảnh
         available_duration = sum(r["len"] for r in working_ranges)
@@ -564,15 +572,23 @@ class VoiceDrivenEditor:
         consec_count = 0
 
         for idx, dur in enumerate(slice_durations):
-            cut_zoom = 1.08 if (idx % 2 == 1) else 1.18
-            cut_speed = 1.16 if (idx % 2 == 1) else 1.22
+            cut_zoom = zoom_cycle[idx % len(zoom_cycle)]
+            cut_speed = speed_cycle[idx % len(speed_cycle)]
+            c_off_x = offset_x_cycle[idx % len(offset_x_cycle)]
+            c_off_y = offset_y_cycle[idx % len(offset_y_cycle)]
             req_raw_dur = round(dur * cut_speed, 2)
 
-            nominal_jump = 4.5 + round(((idx + 1) * 1.7) % 3.5, 2)
+            if use_full_bleed:
+                nominal_jump = 3.5 + round(((idx + 1) * 1.1) % 2.5, 2)
+                min_nom = 3.5
+            else:
+                nominal_jump = 4.5 + round(((idx + 1) * 1.7) % 3.5, 2)
+                min_nom = 4.5
+
             if affordable_jump >= nominal_jump:
                 step_jump = nominal_jump
-            elif affordable_jump >= 4.5:
-                step_jump = round(max(4.5, affordable_jump * 0.92), 2)
+            elif affordable_jump >= min_nom:
+                step_jump = round(max(min_nom, affordable_jump * 0.92), 2)
             elif affordable_jump >= 2.5:
                 step_jump = round(max(2.5, affordable_jump * 0.90), 2)
             else:
@@ -597,7 +613,9 @@ class VoiceDrivenEditor:
                     "raw_end": round(min(rc["end"], cut_start + actual_dur * cut_speed), 2),
                     "duration": actual_dur,
                     "zoom": cut_zoom,
-                    "speed": cut_speed
+                    "speed": cut_speed,
+                    "crop_offset_x": c_off_x,
+                    "crop_offset_y": c_off_y,
                 })
                 rc["cursor"] = rc["end"]
                 rem_dur = round(dur - actual_dur, 2)
@@ -612,7 +630,9 @@ class VoiceDrivenEditor:
                         "raw_end": round(min(nrc["end"], n_start + sub_dur * cut_speed), 2),
                         "duration": sub_dur,
                         "zoom": cut_zoom,
-                        "speed": cut_speed
+                        "speed": cut_speed,
+                        "crop_offset_x": c_off_x,
+                        "crop_offset_y": c_off_y,
                     })
                     nrc["cursor"] = max(nrc["cursor"], n_start + sub_dur * cut_speed + step_jump)
                     cur_pref_idx = next_i
@@ -631,7 +651,9 @@ class VoiceDrivenEditor:
                 "raw_end": raw_end,
                 "duration": actual_dur,
                 "zoom": cut_zoom,
-                "speed": cut_speed
+                "speed": cut_speed,
+                "crop_offset_x": c_off_x,
+                "crop_offset_y": c_off_y,
             })
 
             next_needed_here = slice_durations[idx + 1] if idx + 1 < k else dur
@@ -688,8 +710,10 @@ class VoiceDrivenEditor:
                     "end": c_end,
                     "raw_end": c_end,
                     "duration": actual_p,
-                    "zoom": 1.18 if (guard_i % 2 == 0) else 1.08,
+                    "zoom": zoom_cycle[guard_i % len(zoom_cycle)],
                     "speed": 1.0,
+                    "crop_offset_x": offset_x_cycle[guard_i % len(offset_x_cycle)],
+                    "crop_offset_y": offset_y_cycle[guard_i % len(offset_y_cycle)],
                 })
                 deficit = round(deficit - actual_p, 2)
                 step_pos = round(step_pos + actual_p + 3.2, 2)
@@ -704,32 +728,76 @@ class VoiceDrivenEditor:
         probe_info: Dict[str, Any],
         sub_detection: Optional[Dict[str, Any]] = None,
         inset_ratio: float = 0.80,
-        avg_zoom: float = 1.13
+        avg_zoom: Optional[float] = None,
+        full_bleed: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """
         Quy đổi tọa độ dải phụ đề gốc [y_min_norm, y_max_norm] qua phép zoom trung bình
-        và khung lồng 80% về tọa độ cố định trên khung thành phẩm:
-        - fg_glass_y, fg_glass_h (tọa độ chẵn bên trong khung lồng 80% để che nền mỏng gọn black@0.38-0.42).
-        - y_center, sub_pos (tọa độ tâm \\pos của phụ đề .ass tiếng Việt trên canvas tổng).
-        - Khi has_sub=False -> dùng vị trí thẩm mỹ mặc định ~78% khung lồng.
+        về tọa độ cố định trên khung thành phẩm:
+        - Khi `full_bleed=True`: tính trực tiếp trên canvas đầy đủ `w x h` (không trừ 128px viền 80%).
+        - Khi `full_bleed=False`: tính trên khung lồng 80% + offset `inner_y` như legacy.
         """
+        use_full_bleed = Settings.FULL_BLEED_MODE if full_bleed is None else bool(full_bleed)
+        eff_zoom = (1.10 if use_full_bleed else 1.13) if avg_zoom is None else float(avg_zoom)
+
         profile: OrientationProfile = probe_info["profile"]
         w, h = profile.width, profile.height
         cx = w // 2
+        det = sub_detection or {}
+        has_sub = bool(det.get("has_sub", False))
+        slim_glass_h = 112 if h > w else 92
+
+        if use_full_bleed:
+            inner_w = (w // 2) * 2
+            inner_h = (h // 2) * 2
+            inner_x = 0
+            inner_y = 0
+
+            if has_sub and det.get("y_min_norm") is not None and det.get("y_max_norm") is not None:
+                raw_y_min = float(det["y_min_norm"])
+                raw_y_max = float(det["y_max_norm"])
+                raw_center_norm = 0.5 * (raw_y_min + raw_y_max)
+                zoomed_center_norm = max(0.56, min(0.82, 0.5 + eff_zoom * (raw_center_norm - 0.5)))
+                fg_center_target = zoomed_center_norm * inner_h
+            else:
+                raw_y_min = None
+                raw_y_max = None
+                fg_center_target = (
+                    float(Settings.FULL_BLEED_SUB_CENTER_Y)
+                    if (w == 720 and h == 1280)
+                    else 0.78 * inner_h
+                )
+
+            fg_glass_y = max(
+                8,
+                min(inner_h - slim_glass_h - 8, (int(round(fg_center_target - slim_glass_h / 2.0)) // 2) * 2),
+            )
+            y_center = (int(round(fg_center_target)) // 2) * 2
+            return {
+                "has_sub": has_sub,
+                "full_bleed": True,
+                "raw_y_min_norm": raw_y_min,
+                "raw_y_max_norm": raw_y_max,
+                "inner_w": inner_w,
+                "inner_h": inner_h,
+                "inner_x": inner_x,
+                "inner_y": inner_y,
+                "fg_glass_y": fg_glass_y,
+                "fg_glass_h": slim_glass_h,
+                "y_center": y_center,
+                "sub_pos": rf"\pos({cx},{y_center})",
+            }
+
         inner_w = (round(w * inset_ratio) // 2) * 2
         inner_h = (round(h * inset_ratio) // 2) * 2
         inner_x = (w - inner_w) // 2
         inner_y = (h - inner_h) // 2
 
-        slim_glass_h = 112 if h > w else 92
-        det = sub_detection or {}
-        has_sub = bool(det.get("has_sub", False))
-
         if has_sub and det.get("y_min_norm") is not None and det.get("y_max_norm") is not None:
             raw_y_min = float(det["y_min_norm"])
             raw_y_max = float(det["y_max_norm"])
             raw_center_norm = 0.5 * (raw_y_min + raw_y_max)
-            zoomed_center_norm = max(0.54, min(0.91, 0.5 + avg_zoom * (raw_center_norm - 0.5)))
+            zoomed_center_norm = max(0.54, min(0.91, 0.5 + eff_zoom * (raw_center_norm - 0.5)))
             fg_center_target = zoomed_center_norm * inner_h
         else:
             raw_y_min = None
@@ -745,6 +813,7 @@ class VoiceDrivenEditor:
 
         return {
             "has_sub": has_sub,
+            "full_bleed": False,
             "raw_y_min_norm": raw_y_min,
             "raw_y_max_norm": raw_y_max,
             "inner_w": inner_w,
@@ -763,7 +832,8 @@ class VoiceDrivenEditor:
         subtitles_data: List[Dict[str, Any]],
         output_ass_path: str,
         profile: OrientationProfile,
-        custom_sub_pos: Optional[str] = None
+        custom_sub_pos: Optional[str] = None,
+        full_bleed: Optional[bool] = None,
     ):
         r"""
         Sinh file phụ đề ASS chuẩn hóa theo Profile:
@@ -837,9 +907,29 @@ class VoiceDrivenEditor:
                 clean_events.append(ev)
 
         # 3. Tạo header và events
+        use_full_bleed = Settings.FULL_BLEED_MODE if full_bleed is None else bool(full_bleed)
         font_name = profile.sub_font
         fontsize = profile.sub_fontsize
-        pos_tag = custom_sub_pos or profile.sub_pos
+        default_fb_y = (
+            Settings.FULL_BLEED_SUB_CENTER_Y
+            if profile.is_vertical
+            else int(round(profile.height * 0.78))
+        )
+        pos_tag = custom_sub_pos or (
+            rf"\pos({profile.width // 2},{default_fb_y})"
+            if use_full_bleed
+            else profile.sub_pos
+        )
+        if use_full_bleed:
+            style_line = (
+                f"Style: CoolStyle,{font_name},{fontsize},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
+                "-1,0,0,0,100,100,0.4,0,1,3.2,2.0,5,60,60,200,1"
+            )
+        else:
+            style_line = (
+                f"Style: CoolStyle,{font_name},{fontsize},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,"
+                "-1,0,0,0,100,100,0.5,0,1,2.0,1.0,5,80,80,20,1"
+            )
 
         header = f"""[Script Info]
 Title: Cool Mèo Phim Subtitles ({profile.name})
@@ -851,7 +941,7 @@ PlayResY: {profile.height}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: CoolStyle,{font_name},{fontsize},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0.5,0,1,2.0,1.0,5,80,80,20,1
+{style_line}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -950,13 +1040,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         from src.video.subtitle_detector import SubtitleBandDetector
         probe_info = cls.probe_video(source_video)
         profile: OrientationProfile = probe_info["profile"]
+        use_full_bleed = bool(Settings.FULL_BLEED_MODE)
+        active_mask_mode = Settings.SUBTITLE_MASK_MODE.strip().lower()
+        eff_logo_x, eff_logo_y, eff_logo_size = Settings.get_logo_placement(
+            profile.width, profile.height, full_bleed=use_full_bleed
+        )
         if sub_detection is None:
             sub_detection = SubtitleBandDetector.detect_movie_subtitle_band(source_video)
-        sub_geom = cls.compute_chapter_subtitle_geometry(probe_info, sub_detection, inset_ratio=0.80, avg_zoom=1.13)
+        sub_geom = cls.compute_chapter_subtitle_geometry(
+            probe_info,
+            sub_detection,
+            inset_ratio=(1.0 if use_full_bleed else 0.80),
+            full_bleed=use_full_bleed,
+        )
+        mode_desc = f"FullBleed={'ON' if use_full_bleed else 'OFF'}|Mask={active_mask_mode}"
         print(
-            f"[VoiceDrivenEditor] Kích hoạt hồ sơ: {profile.name} ({probe_info['width']}x{probe_info['height']}) | "
+            f"[VoiceDrivenEditor] Kích hoạt hồ sơ: {profile.name} ({probe_info['width']}x{probe_info['height']}) [{mode_desc}] | "
             f"Sub gốc={'y=[' + str(sub_geom['raw_y_min_norm']) + ', ' + str(sub_geom['raw_y_max_norm']) + ']' if sub_geom['has_sub'] else 'KHÔNG CÓ'} -> "
-            f"Khung 80% glass=({sub_geom['fg_glass_y']}..{sub_geom['fg_glass_y'] + sub_geom['fg_glass_h']}), ASS={sub_geom['sub_pos']}"
+            f"ASS={sub_geom['sub_pos']}, Logo=({eff_logo_x},{eff_logo_y},{eff_logo_size})"
         )
 
         # 2. Xử lý kịch bản, TTS và Lát cắt hình ảnh
@@ -1150,16 +1251,25 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         # 4. Cắt và nối các lát cắt hình ảnh từ phim gốc với Lá Chắn Bản Quyền Lớp 1 & Lớp 2
         from src.video.copyright_shield import CopyrightShield
+        from src.video.subtitle_eraser import SubtitleEraser
 
         max_valid_end = usable_end if usable_end > 0 else source_dur
+        should_inpaint_sub = (
+            active_mask_mode == "per_char_inpaint"
+            and bool(sub_geom["has_sub"])
+            and sub_geom["raw_y_min_norm"] is not None
+            and sub_geom["raw_y_max_norm"] is not None
+        )
 
         def _render_single_cut(cut_info: Dict[str, Any], out_p: str, cut_tag_idx: int) -> bool:
             c_start = max(0.0, float(cut_info["start"]))
             if max_valid_end > 1.0 and c_start >= max_valid_end - 0.5:
                 c_start = max(0.0, max_valid_end - min(3.0, max_valid_end * 0.5))
             c_dur = float(cut_info["duration"])
-            c_zoom = cut_info.get("zoom", 1.08 if (cut_tag_idx % 2 == 1) else 1.18)
-            c_speed = cut_info.get("speed", 1.16 if (cut_tag_idx % 2 == 1) else 1.22)
+            c_zoom = cut_info.get("zoom", 1.10 if use_full_bleed else (1.08 if (cut_tag_idx % 2 == 1) else 1.18))
+            c_speed = cut_info.get("speed", 1.06 if use_full_bleed else (1.16 if (cut_tag_idx % 2 == 1) else 1.22))
+            c_off_x = float(cut_info.get("crop_offset_x", 0.0))
+            c_off_y = float(cut_info.get("crop_offset_y", 0.0))
             avail_src = max(0.5, max_valid_end - c_start) if max_valid_end > 0 else (c_dur * c_speed + 0.15)
             raw_read_dur = round(min(avail_src, c_dur * c_speed + 0.15), 3)
             eff_out_dur = round(min(c_dur, raw_read_dur / max(1.0, c_speed) + 0.05), 3)
@@ -1172,8 +1282,33 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 apply_dark_tint=False,
                 sub_y_min_norm=sub_geom["raw_y_min_norm"],
                 sub_y_max_norm=sub_geom["raw_y_max_norm"],
-                has_sub=sub_geom["has_sub"]
+                has_sub=sub_geom["has_sub"],
+                crop_offset_x=c_off_x,
+                crop_offset_y=c_off_y,
+                full_bleed=use_full_bleed,
+                mask_mode=active_mask_mode,
             )
+
+            if should_inpaint_sub:
+                try:
+                    stats = SubtitleEraser.erase_video_clip(
+                        input_path=source_video,
+                        output_path=out_p,
+                        y_min_norm=sub_geom["raw_y_min_norm"],
+                        y_max_norm=sub_geom["raw_y_max_norm"],
+                        ffmpeg_vf=cut_filter,
+                        crf=22,
+                        preset="ultrafast",
+                        start_sec=c_start,
+                        duration_sec=raw_read_dur,
+                        out_duration_sec=max(0.3, eff_out_dur),
+                        use_ffmpeg_decoder=True,
+                    )
+                    if stats.get("frames_processed", 0) > 0 and os.path.exists(out_p) and os.path.getsize(out_p) > 5000:
+                        return True
+                except Exception as e:
+                    print(f"[VoiceDrivenEditor] SubtitleEraser fallback FFmpeg cho lát {cut_tag_idx}: {e}")
+
             cmd_cut = [
                 "ffmpeg", "-nostdin", "-y",
                 "-ss", f"{c_start:.3f}",
@@ -1292,13 +1427,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if res_pad.returncode == 0 and os.path.exists(padded_visual) and os.path.getsize(padded_visual) > 5000:
                     raw_stitched_video = padded_visual
 
-        # 5. Tạo file phụ đề ASS chuẩn theo Profile & căn đúng trọng tâm dải nền từng chương
+        # 5. Tạo file phụ đề ASS chuẩn theo Profile & căn đúng tọa độ Full-Bleed / Khung 80%
         ass_sub_path = str(tmp_path / "subtitles_profile.ass")
         cls.generate_profile_subtitles_ass(
             all_subtitles,
             ass_sub_path,
             profile,
-            custom_sub_pos=sub_geom["sub_pos"]
+            custom_sub_pos=sub_geom["sub_pos"],
+            full_bleed=use_full_bleed,
         )
 
         # 6. Render thân phim hoàn chỉnh với Lá Chắn Bản Quyền Lớp 3 & Lớp 4
@@ -1311,19 +1447,21 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         safe_ass = Path(ass_sub_path).resolve().as_posix().replace(":", "\\:")
         safe_fonts = Path(fonts_dir).resolve().as_posix().replace(":", "\\:")
 
-        # FILTERGRAPH 4 LỚP: Nền mờ sâu + Khung lồng thật 80% + Dải nền kính mờ mỏng tự căn + Logo + Subtitle ASS
+        # FILTERGRAPH THÂN PHIM: hỗ trợ cả Full-Bleed 100% lẫn fallback 80% inset
         v_filters = CopyrightShield.get_body_render_filter(
             width=profile.width,
             height=profile.height,
             safe_ass_path=safe_ass,
             safe_fonts_dir=safe_fonts,
-            logo_size=profile.logo_size,
-            logo_x=profile.logo_x,
-            logo_y=profile.logo_y,
-            inset_ratio=0.80,
+            logo_size=eff_logo_size,
+            logo_x=eff_logo_x,
+            logo_y=eff_logo_y,
+            inset_ratio=(1.0 if use_full_bleed else 0.80),
             fg_glass_y=sub_geom["fg_glass_y"],
             fg_glass_h=sub_geom["fg_glass_h"],
-            has_sub=sub_geom["has_sub"]
+            has_sub=sub_geom["has_sub"],
+            full_bleed=use_full_bleed,
+            mask_mode=active_mask_mode,
         )
 
         # Hòa âm: Giọng đọc 150% + BGM 6% (nếu có)
