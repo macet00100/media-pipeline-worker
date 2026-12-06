@@ -337,6 +337,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-07 11:30": {
+      "slot_key": "2026-12-07 11:30",
+      "slot_vn": "2026-12-07T11:30:00+07:00",
+      "publish_at_utc": "2026-12-07T04:30:00Z",
+      "scheduled_publish_timestamp": 1796617800,
+      "golden_hour": "11:30",
+      "date": "2026-12-07",
+      "video_id": "lz_169633",
+      "title": "Review Trọn Bộ Hôn Mê Ba Năm, Tôi Cuối Cùng Đã Thấy Rõ Sự Thật | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/昏迷三年我终于看清真相_20261206_070246",
+      "allocated_at": "2026-12-06T15:13:44.905052+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -669,7 +684,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-07 11:30",
+      "slot_vn": "2026-12-07T11:30:00+07:00",
+      "publish_at_utc": "2026-12-07T04:30:00Z",
+      "scheduled_publish_timestamp": 1796617800,
+      "golden_hour": "11:30",
+      "date": "2026-12-07",
+      "video_id": "lz_169633",
+      "title": "Review Trọn Bộ Hôn Mê Ba Năm, Tôi Cuối Cùng Đã Thấy Rõ Sự Thật | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/昏迷三年我终于看清真相_20261206_070246",
+      "allocated_at": "2026-12-06T15:13:44.905052+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-06T12:20:12.901378+07:00"
+  "last_updated": "2026-12-06T15:13:44.905467+07:00"
 }
