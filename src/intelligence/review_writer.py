@@ -313,7 +313,8 @@ class ReviewWriter:
             previous_summary=prompt_summary,
             target_duration_sec=target_duration_sec,
             is_first=is_first,
-            is_last=is_last
+            is_last=is_last,
+            story_bible=story_bible,
         )
 
         if not result or "narration_blocks" not in result or not result["narration_blocks"]:
@@ -333,12 +334,15 @@ class ReviewWriter:
         if story_bible and getattr(story_bible, "character_registry", None):
             known_names = list(story_bible.character_registry.keys())
 
+        from src.intelligence.story_bible import normalize_character_names
         prev_block_script = ""
         for block in result["narration_blocks"]:
             raw_script = block.get("script", "")
-            # Áp dụng chuẩn hóa tên nhân vật từ Story Bible nếu có
+            # Áp dụng chuẩn hóa tên nhân vật từ Story Bible (glossary + chống trôi âm Hán-Việt)
             if story_bible and hasattr(story_bible, "apply_glossary_to_text"):
                 raw_script = story_bible.apply_glossary_to_text(raw_script)
+            if story_bible:
+                raw_script = normalize_character_names(raw_script, story_bible)
 
             cleaned = cls.clean_text_for_vietnamese(raw_script)
             rep_hits = cls.detect_self_paired_name_errors(cleaned, known_names=known_names)

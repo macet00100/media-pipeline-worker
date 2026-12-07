@@ -302,6 +302,8 @@ def process_drama_voice_driven(
     print("=" * 70)
 
     story_bible = StoryBible.load_or_create(series_id=movie_id, series_title=movie_title)
+    if progress_data.get("story_bible_snapshot"):
+        story_bible.restore_continuity_snapshot(progress_data["story_bible_snapshot"])
     rendered_ep_files = []
     rendered_ep_ass_files = []
     combined_blocks = []
@@ -455,7 +457,7 @@ def process_drama_voice_driven(
                     if is_global_first:
                         multimodal_primary = multimodal_data
 
-                    # Cập nhật Story Bible với tên nhân vật & hồ sơ giới tính đã khóa cứng
+                    # Cập nhật Story Bible với tên nhân vật, phe, trạng thái & kết thúc chương vừa xong
                     if multimodal_data.get("character_glossary"):
                         for orig, hv in multimodal_data["character_glossary"].items():
                             story_bible.add_character_mapping(orig, hv)
@@ -463,9 +465,16 @@ def process_drama_voice_driven(
                         story_bible.batch_lock_character_registry(multimodal_data["character_registry"])
                     if multimodal_data.get("rolling_summary"):
                         story_bible.update_rolling_summary(multimodal_data["rolling_summary"], episode_index=ch_idx)
+                    ch_ending = (multimodal_data.get("last_chapter_ending") or "").strip()
+                    if not ch_ending and multimodal_data.get("narration_blocks"):
+                        ch_ending = str(multimodal_data["narration_blocks"][-1].get("script", "")).strip()
+                    if ch_ending:
+                        story_bible.update_last_chapter_ending(ch_ending)
                     story_bible.save()
+                    progress_data["story_bible_snapshot"] = story_bible.to_continuity_snapshot()
 
-                    # Sanitize blocks & skip_ranges
+                    # Sanitize blocks & skip_ranges + chuẩn hóa tên nhân vật trước khi TTS & tạo .ass
+                    from src.intelligence.story_bible import normalize_character_names
                     clean_blocks = sanitize_narration_blocks(
                         blocks=multimodal_data.get("narration_blocks", []),
                         skip_ranges=multimodal_data.get("skip_ranges", []),
@@ -473,6 +482,9 @@ def process_drama_voice_driven(
                         is_first_ep=is_global_first,
                         is_last_ep=is_global_last
                     )
+                    for cb in clean_blocks:
+                        if cb.get("script"):
+                            cb["script"] = normalize_character_names(cb["script"], story_bible)
                     combined_blocks.extend(clean_blocks)
 
                     # Render chương làm Checkpoint (KHÔNG ghép Outro giữa chừng)
@@ -547,8 +559,15 @@ def process_drama_voice_driven(
                     story_bible.batch_lock_character_registry(multimodal_data["character_registry"])
                 if multimodal_data.get("rolling_summary"):
                     story_bible.update_rolling_summary(multimodal_data["rolling_summary"], episode_index=ep_idx)
+                ep_ending = (multimodal_data.get("last_chapter_ending") or "").strip()
+                if not ep_ending and multimodal_data.get("narration_blocks"):
+                    ep_ending = str(multimodal_data["narration_blocks"][-1].get("script", "")).strip()
+                if ep_ending:
+                    story_bible.update_last_chapter_ending(ep_ending)
                 story_bible.save()
+                progress_data["story_bible_snapshot"] = story_bible.to_continuity_snapshot()
 
+                from src.intelligence.story_bible import normalize_character_names
                 clean_blocks = sanitize_narration_blocks(
                     blocks=multimodal_data.get("narration_blocks", []),
                     skip_ranges=multimodal_data.get("skip_ranges", []),
@@ -556,6 +575,9 @@ def process_drama_voice_driven(
                     is_first_ep=is_first,
                     is_last_ep=is_last
                 )
+                for cb in clean_blocks:
+                    if cb.get("script"):
+                        cb["script"] = normalize_character_names(cb["script"], story_bible)
                 combined_blocks.extend(clean_blocks)
 
                 print(f"[PIPELINE] Render checkpoint tập {ep_idx}/{total_episodes} (Tiếng Dẫn Hình)...")

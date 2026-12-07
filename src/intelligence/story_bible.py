@@ -1,10 +1,227 @@
 import os
 import re
 import json
+import unicodedata
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List, Optional, Tuple, Union
 from config.settings import STATE_DIR, Settings
+
+# Các cặp âm Hán-Việt hay bị phiên âm/trôi lệch giữa các chương
+_HAN_VIET_CONFUSION_PAIRS = {
+    frozenset(("chu", "chau")),
+    frozenset(("trieu", "trieu")),
+    frozenset(("quat", "khoat")),
+    frozenset(("quat", "khac")),
+    frozenset(("khoat", "khac")),
+    frozenset(("tham", "tham")),
+    frozenset(("ngon", "nguyen")),
+    frozenset(("van", "van")),
+    frozenset(("to", "to")),
+    frozenset(("lam", "lam")),
+    frozenset(("tran", "tram")),
+    frozenset(("ly", "li")),
+    frozenset(("duong", "duong")),
+    frozenset(("luc", "loc")),
+    frozenset(("tieu", "tieu")),
+    frozenset(("mo", "mac")),
+    frozenset(("ninh", "linh")),
+}
+
+_NON_NAME_PREFIXES = {
+    "khi", "sau", "trong", "nhưng", "tuy", "nếu", "vì", "lúc", "ngay", "cuối",
+    "đầu", "còn", "cả", "một", "hai", "không", "chính", "người", "anh", "cô",
+    "ông", "bà", "hắn", "nàng", "thư", "ký", "tổng", "tài", "bác", "sĩ",
+    "cảnh", "sát", "giám", "đốc", "tiểu", "phu", "nhân", "chào", "mừng",
+    "tại", "vừa", "đang", "rồi", "bỗng", "chỉ", "đến", "trước", "giữa",
+}
+
+
+def _strip_vi_accents(text: str) -> str:
+    """Bỏ dấu tiếng Việt về ASCII thường để so sánh âm tiết Hán-Việt."""
+    s = (text or "").lower().replace("đ", "d")
+    s = unicodedata.normalize("NFD", s)
+    return "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+
+
+def _edit_distance_le1(a: str, b: str) -> bool:
+    """Kiểm tra khoảng cách Levenshtein <= 1 giữa 2 chuỗi ASCII."""
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    if la == lb:
+        return sum(1 for x, y in zip(a, b) if x != y) <= 1
+    short_s, long_s = (a, b) if la < lb else (b, a)
+    i = j = diffs = 0
+    while i < len(short_s) and j < len(long_s):
+        if short_s[i] == long_s[j]:
+            i += 1
+            j += 1
+        else:
+            diffs += 1
+            if diffs > 1:
+                return False
+            j += 1
+    return True
+
+
+def _syllable_drift_distance(w1: str, w2: str) -> float:
+    """Đo độ lệch giữa 2 âm tiết tên riêng Hán-Việt (0.0 = trùng khớp, <= 0.8 = biến thể gần)."""
+    if w1.lower() == w2.lower():
+        return 0.0
+    b1 = _strip_vi_accents(w1)
+    b2 = _strip_vi_accents(w2)
+    if b1 == b2:
+        return 0.5
+    if frozenset((b1, b2)) in _HAN_VIET_CONFUSION_PAIRS:
+        return 0.6
+    if len(b1) >= 3 and len(b2) >= 3 and b1[0] == b2[0] and _edit_distance_le1(b1, b2):
+        return 0.8
+    return 2.0
+
+
+def normalize_character_names(
+    text: str,
+    story_bible_or_names: Any,
+) -> str:
+    """
+    Hậu xử lý chuẩn hóa tên nhân vật Hán-Việt trong kịch bản trước khi đưa sang TTS & .ass:
+    - Đối chiếu các cụm tên riêng (2-4 từ viết hoa) với danh sách tên chuẩn đã khóa.
+    - Sửa tự động biến thể lệch nhẹ 1 âm/dấu hoặc nhầm cặp Hán-Việt phổ biến
+      (VD: 'Châu Lan' -> 'Chu Lan', 'Triệu Khoát'/'Triệu Khắc' -> 'Triệu Quát',
+      'Cố Ngôn Thầm'/'Cố Ngôn Thăm' -> 'Cố Ngôn Thâm').
+    - An toàn tuyệt đối: không sửa từ thường hoặc tên nhân vật hoàn toàn khác.
+    """
+    if not text or not story_bible_or_names:
+        return text
+
+    canonical_names: List[str] = []
+    if isinstance(story_bible_or_names, list):
+        for item in story_bible_or_names:
+            if isinstance(item, dict) and item.get("name"):
+                canonical_names.append(str(item["name"]).strip())
+            elif isinstance(item, str) and item.strip():
+                canonical_names.append(item.strip())
+    elif isinstance(story_bible_or_names, dict):
+        chars = story_bible_or_names.get("characters")
+        if isinstance(chars, list):
+            for c in chars:
+                if isinstance(c, dict) and c.get("name"):
+                    canonical_names.append(str(c["name"]).strip())
+        reg = story_bible_or_names.get("character_registry")
+        if isinstance(reg, dict):
+            for k in reg.keys():
+                if str(k).strip():
+                    canonical_names.append(str(k).strip())
+    else:
+        reg = getattr(story_bible_or_names, "character_registry", None)
+        if isinstance(reg, dict):
+            for k in reg.keys():
+                if str(k).strip():
+                    canonical_names.append(str(k).strip())
+        chars = getattr(story_bible_or_names, "characters", None)
+        if isinstance(chars, list):
+            for c in chars:
+                if isinstance(c, dict) and c.get("name"):
+                    canonical_names.append(str(c["name"]).strip())
+
+    # Lọc tên chuẩn hợp lệ (2-4 từ, không chứa chữ Hán), bỏ trùng
+    seen_c = set()
+    valid_canonicals: List[Tuple[str, List[str]]] = []
+    for nm in canonical_names:
+        if not nm or nm in seen_c or re.search(r"[\u4e00-\u9fff]", nm):
+            continue
+        parts = nm.split()
+        if 2 <= len(parts) <= 4:
+            seen_c.add(nm)
+            valid_canonicals.append((nm, parts))
+
+    if not valid_canonicals:
+        return text
+
+    canonical_exact_set = {nm for nm, _ in valid_canonicals}
+    by_len: Dict[int, List[Tuple[str, List[str]]]] = {}
+    for nm, parts in valid_canonicals:
+        by_len.setdefault(len(parts), []).append((nm, parts))
+
+    # Tìm mọi chuỗi từ viết hoa liền nhau trong văn bản
+    cap_word = r"[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴÝỶỸ][a-zàáâãèéêìíòóôõùúăđĩũơưạảấầẨẪẬắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵýỷỹ]+"
+    span_pattern = re.compile(rf"(?<!\w)({cap_word}(?:\s+{cap_word}){{1,4}})(?!\w)")
+
+    def _match_best_canonical(words: List[str]) -> Optional[str]:
+        n = len(words)
+        phrase = " ".join(words)
+        if phrase in canonical_exact_set:
+            return None
+        candidates = by_len.get(n, [])
+        if not candidates:
+            return None
+
+        best_name: Optional[str] = None
+        best_score = 999.0
+        tie = False
+
+        for cname, cparts in candidates:
+            dists = [_syllable_drift_distance(w, cw) for w, cw in zip(words, cparts)]
+            if any(d >= 2.0 for d in dists):
+                continue
+            exact_cnt = sum(1 for d in dists if d == 0.0)
+            total_d = sum(dists)
+            if n == 2:
+                # Tên 2 từ: bắt buộc trùng khớp ít nhất 1 âm tiết và âm còn lại lệch <= 0.8
+                if exact_cnt < 1 or max(dists) > 0.8:
+                    continue
+            else:
+                # Tên 3-4 từ: họ (từ đầu) khớp gần <= 0.6, ít nhất n-1 âm khớp gần, tổng lệch <= 1.0
+                if dists[0] > 0.6 or exact_cnt < n - 1 or total_d > 1.0:
+                    continue
+
+            if total_d < best_score - 1e-6:
+                best_score = total_d
+                best_name = cname
+                tie = False
+            elif abs(total_d - best_score) <= 1e-6:
+                tie = True
+
+        return None if tie else best_name
+
+    def _replace_span(match: re.Match) -> str:
+        raw_span = match.group(1)
+        words = raw_span.split()
+        # Thử khớp từ cửa sổ dài nhất (4 -> 2) để không bị tiền tố đầu câu/chức danh che mất tên
+        i = 0
+        out_words: List[str] = []
+        while i < len(words):
+            matched = False
+            for win in (4, 3, 2):
+                if i + win > len(words):
+                    continue
+                sub = words[i:i + win]
+                # Nếu toàn bộ cụm bắt đầu bằng từ chức năng/chức danh mà không phải tên đã khóa -> bỏ qua cửa sổ này
+                if sub[0].lower() in _NON_NAME_PREFIXES and " ".join(sub) not in canonical_exact_set:
+                    # Vẫn cho phép nếu từ đầu nằm trong danh sách họ của canonical
+                    first_low = sub[0].lower()
+                    if not any(cp[0].lower() == first_low for _, cp in by_len.get(win, [])):
+                        continue
+                rep = _match_best_canonical(sub)
+                if rep:
+                    out_words.append(rep)
+                    i += win
+                    matched = True
+                    break
+                if " ".join(sub) in canonical_exact_set:
+                    out_words.extend(sub)
+                    i += win
+                    matched = True
+                    break
+            if not matched:
+                out_words.append(words[i])
+                i += 1
+        return " ".join(out_words)
+
+    return span_pattern.sub(_replace_span, text)
 
 def slugify(text: str) -> str:
     """Tạo slug an toàn cho đường dẫn thư mục."""
@@ -44,13 +261,63 @@ class StoryBible:
                 if hv and k not in self.chinese_name_registry:
                     self.chinese_name_registry[k] = hv
         self.rolling_summary: str = rolling_summary or ""
+        self.last_chapter_ending: str = (
+            metadata.get("last_chapter_ending", "") if metadata else ""
+        ) or ""
         self.episode_history: List[Dict[str, Any]] = episode_history or []
         self.key_relationships: Dict[str, str] = key_relationships or {}
         self.metadata: Dict[str, Any] = metadata or {}
         self.metadata["chinese_name_registry"] = self.chinese_name_registry
         self.metadata["character_registry"] = self.character_registry
+        self.metadata["last_chapter_ending"] = self.last_chapter_ending
         self.created_at = datetime.now().isoformat()
         self.last_updated = self.created_at
+
+    @property
+    def characters(self) -> List[Dict[str, str]]:
+        """Danh sách nhân vật chuẩn hóa {name, gender_pronoun, role, alignment, status}."""
+        out: List[Dict[str, str]] = []
+        for name, reg in self.character_registry.items():
+            out.append({
+                "name": reg.get("name") or name,
+                "gender_pronoun": reg.get("gender_pronoun") or reg.get("pronoun") or "",
+                "role": reg.get("role") or "",
+                "alignment": reg.get("alignment") or "trung lập",
+                "status": reg.get("status") or "còn sống",
+            })
+        return out
+
+    @staticmethod
+    def _normalize_alignment(alignment: str = "", role: str = "") -> str:
+        """Chuẩn hóa phe nhân vật về 1 trong 3 giá trị: chính diện | phản diện | trung lập."""
+        a_raw = (alignment or "").strip().lower()
+        r_raw = (role or "").strip().lower()
+        if any(k in a_raw for k in ("phản diện", "phan dien", "ác", "chủ mưu", "villain", "antagonist")):
+            return "phản diện"
+        if any(k in a_raw for k in ("chính diện", "chinh dien", "nạn nhân", "thiện", "protagonist", "hero")):
+            return "chính diện"
+        if any(k in a_raw for k in ("trung lập", "trung lap", "neutral")):
+            return "trung lập"
+        if any(k in r_raw for k in ("phản diện", "ác nữ", "kẻ thù", "chủ mưu", "tiểu tam", "trà xanh", "kẻ hại")):
+            return "phản diện"
+        if any(k in r_raw for k in ("nữ chính", "nam chính", "vợ hiền", "nạn nhân", "chính diện")):
+            return "chính diện"
+        return ""
+
+    @staticmethod
+    def _normalize_status(status: str = "") -> str:
+        s_raw = (status or "").strip().lower()
+        if not s_raw:
+            return ""
+        if any(k in s_raw for k in ("đã chết", "da chet", "qua đời", "tử vong", "chết", "dead")):
+            return "đã chết"
+        if any(k in s_raw for k in ("mất tích", "mat tich", "missing")):
+            return "mất tích"
+        if any(k in s_raw for k in ("bị bắt", "bi bat", "vào tù", "arrested")):
+            return "bị bắt"
+        if any(k in s_raw for k in ("còn sống", "con song", "sống", "alive")):
+            return "còn sống"
+        return status.strip()
 
     @property
     def series_dir(self) -> Path:
@@ -99,12 +366,15 @@ class StoryBible:
         """Ghi dữ liệu nguyên tử (atomic write) vào story_bible.json."""
         self.last_updated = datetime.now().isoformat()
         self.metadata["character_registry"] = self.character_registry
+        self.metadata["last_chapter_ending"] = self.last_chapter_ending
         data = {
             "series_id": self.series_id,
             "series_title": self.series_title,
             "character_glossary": self.character_glossary,
             "character_registry": self.character_registry,
+            "characters": self.characters,
             "rolling_summary": self.rolling_summary,
+            "last_chapter_ending": self.last_chapter_ending,
             "episode_history": self.episode_history,
             "key_relationships": self.key_relationships,
             "metadata": self.metadata,
@@ -155,11 +425,14 @@ class StoryBible:
         role: str = "",
         aliases: Optional[List[str]] = None,
         gender: str = "",
-        pronoun: str = ""
+        pronoun: str = "",
+        alignment: str = "",
+        status: str = "",
     ) -> Dict[str, Any]:
         """
-        Khóa cứng tên Hán-Việt, giới tính (nam/nữ), đại từ bắt buộc (anh/cô) và vai trò vào hồ sơ:
-        - Khi nhân vật đã được chốt tên/giới tính ở chương trước, KHÓA CỨNG không cho phép đổi ở chương sau.
+        Khóa cứng tên Hán-Việt, giới tính (nam/nữ), đại từ bắt buộc (anh/cô), vai trò và phe (alignment):
+        - Khi nhân vật đã được chốt ở chương trước, KHÓA CỨNG tên chuẩn, giới tính, đại từ, role và alignment.
+        - Từ chương 2+, chỉ cho phép cập nhật `status` (VD: 'còn sống' -> 'đã chết', không hồi sinh người đã chết).
         """
         char_key_clean = (char_key or "").strip()
         han_viet_clean = (han_viet or "").strip()
@@ -171,6 +444,8 @@ class StoryBible:
             char_key_clean = han_viet_clean
 
         g_norm, p_norm = self._normalize_gender_and_pronoun(gender=gender, pronoun=pronoun, role=role)
+        a_norm = self._normalize_alignment(alignment=alignment, role=role)
+        s_norm = self._normalize_status(status=status)
         is_chinese = bool(re.search(r"[\u4e00-\u9fff]", char_key_clean))
 
         if is_chinese and char_key_clean in self.chinese_name_registry:
@@ -191,16 +466,47 @@ class StoryBible:
                 entry["gender"] = g_norm
             if not entry.get("pronoun") and p_norm:
                 entry["pronoun"] = p_norm
+            if not entry.get("alignment") and a_norm:
+                entry["alignment"] = a_norm
             self.character_glossary[canonical_name] = entry
-            self._sync_registry_entry(canonical_name, entry.get("gender", g_norm), entry.get("pronoun", p_norm), entry.get("role", role.strip()))
+            self._sync_registry_entry(
+                canonical_name,
+                entry.get("gender", g_norm),
+                entry.get("pronoun", p_norm),
+                entry.get("role", role.strip()),
+                alignment=a_norm,
+                status=s_norm,
+            )
             self.save()
             return entry
 
-        # Nếu tên tiếng Việt đã tồn tại trong character_registry -> giữ nguyên giới tính/đại từ đã khóa trước đó
+        # Nếu tên biến thể gần khớp với 1 nhân vật đã khóa -> ánh xạ về tên chuẩn đã khóa, không tạo tên trôi mới
+        if not is_chinese and self.character_registry and han_viet_clean not in self.character_registry:
+            norm_match = normalize_character_names(han_viet_clean, self)
+            if norm_match in self.character_registry:
+                canonical_name = norm_match
+                entry = self.character_glossary.get(canonical_name, {"han_viet": canonical_name, "aliases": []})
+                entry.setdefault("aliases", [])
+                if han_viet_clean not in entry["aliases"]:
+                    entry["aliases"].append(han_viet_clean)
+                self.character_glossary[han_viet_clean] = entry
+                self._sync_registry_entry(
+                    canonical_name,
+                    gender=g_norm,
+                    pronoun=p_norm,
+                    role=role.strip(),
+                    alignment=a_norm,
+                    status=s_norm,
+                )
+                self.save()
+                return entry
+
+        # Nếu tên tiếng Việt đã tồn tại trong character_registry -> giữ nguyên giới tính/đại từ/role/alignment đã khóa
         existing_reg = self.character_registry.get(han_viet_clean, {})
         locked_gender = existing_reg.get("gender") or g_norm
         locked_pronoun = existing_reg.get("pronoun") or p_norm
         locked_role = existing_reg.get("role") or role.strip()
+        locked_alignment = existing_reg.get("alignment") or a_norm or "trung lập"
 
         if is_chinese:
             self.chinese_name_registry[char_key_clean] = han_viet_clean
@@ -213,18 +519,38 @@ class StoryBible:
             "role": locked_role,
             "gender": locked_gender,
             "pronoun": locked_pronoun,
+            "alignment": locked_alignment,
             "aliases": sorted(list(all_aliases))
         }
         self.character_glossary[han_viet_clean] = entry
         if char_key_clean != han_viet_clean:
             self.character_glossary[char_key_clean] = entry
 
-        self._sync_registry_entry(han_viet_clean, locked_gender, locked_pronoun, locked_role)
+        self._sync_registry_entry(
+            han_viet_clean,
+            locked_gender,
+            locked_pronoun,
+            locked_role,
+            alignment=locked_alignment,
+            status=s_norm,
+        )
         self.save()
-        print(f"[StoryBible] Đã khóa cứng nhân vật: {char_key_clean} -> {han_viet_clean} (giới tính={locked_gender or '?'}, đại từ={locked_pronoun or '?'}, vai trò={locked_role})")
+        print(
+            f"[StoryBible] Đã khóa cứng nhân vật: {char_key_clean} -> {han_viet_clean} "
+            f"(giới tính={locked_gender or '?'}, đại từ={locked_pronoun or '?'}, "
+            f"phe={locked_alignment}, trạng thái={self.character_registry.get(han_viet_clean, {}).get('status', 'còn sống')}, vai trò={locked_role})"
+        )
         return entry
 
-    def _sync_registry_entry(self, name: str, gender: str = "", pronoun: str = "", role: str = "") -> None:
+    def _sync_registry_entry(
+        self,
+        name: str,
+        gender: str = "",
+        pronoun: str = "",
+        role: str = "",
+        alignment: str = "",
+        status: str = "",
+    ) -> None:
         clean_name = (name or "").strip()
         if not clean_name or re.search(r"[\u4e00-\u9fff]", clean_name):
             return
@@ -232,6 +558,20 @@ class StoryBible:
         g_new = cur.get("gender") or gender
         p_new = cur.get("pronoun") or pronoun
         r_new = cur.get("role") or role
+        # Alignment đã khóa (chính diện / phản diện) tuyệt đối không bị ghi đè đảo ngược
+        cur_align = cur.get("alignment", "")
+        if cur_align in ("chính diện", "phản diện"):
+            a_new = cur_align
+        else:
+            a_new = alignment or cur_align or "trung lập"
+
+        # Status được phép cập nhật tiến triển (VD: còn sống -> đã chết), nhưng cấm hồi sinh người đã chết
+        cur_status = cur.get("status", "")
+        if cur_status == "đã chết":
+            s_new = "đã chết"
+        else:
+            s_new = status or cur_status or "còn sống"
+
         if not g_new or not p_new:
             g_inf, p_inf = self._normalize_gender_and_pronoun(gender=g_new, pronoun=p_new, role=r_new)
             g_new = g_new or g_inf
@@ -240,8 +580,42 @@ class StoryBible:
             "name": clean_name,
             "gender": g_new,
             "pronoun": p_new,
+            "gender_pronoun": p_new,
             "role": r_new,
+            "alignment": a_new,
+            "status": s_new,
         }
+
+    def update_last_chapter_ending(self, ending_summary: str) -> None:
+        """Cập nhật tóm tắt 1-2 câu trạng thái kết thúc chính xác của chương vừa xong."""
+        clean_end = (ending_summary or "").strip()
+        if clean_end:
+            self.last_chapter_ending = clean_end
+            self.metadata["last_chapter_ending"] = clean_end
+            self.save()
+
+    def to_continuity_snapshot(self) -> Dict[str, Any]:
+        """Xuất snapshot gọn nhẹ để lưu vào progress_data (resume không mất Story Bible)."""
+        return {
+            "characters": self.characters,
+            "character_registry": self.character_registry,
+            "last_chapter_ending": self.last_chapter_ending,
+            "rolling_summary": self.rolling_summary,
+        }
+
+    def restore_continuity_snapshot(self, snapshot: Optional[Dict[str, Any]]) -> None:
+        """Khôi phục trạng thái Story Bible từ progress_data khi resume giữa chừng."""
+        if not isinstance(snapshot, dict):
+            return
+        if snapshot.get("character_registry"):
+            self.batch_lock_character_registry(snapshot["character_registry"])
+        elif snapshot.get("characters"):
+            self.batch_lock_character_registry(snapshot["characters"])
+        if snapshot.get("last_chapter_ending") and not self.last_chapter_ending:
+            self.last_chapter_ending = str(snapshot["last_chapter_ending"]).strip()
+            self.metadata["last_chapter_ending"] = self.last_chapter_ending
+        if snapshot.get("rolling_summary") and not self.rolling_summary:
+            self.rolling_summary = str(snapshot["rolling_summary"]).strip()
 
     def add_character_mapping(self, orig: str, han_viet: Any, role: str = "", gender: str = "", pronoun: str = ""):
         """Alias cho lock_character (hỗ trợ cả value dạng string hoặc dict có gender/pronoun/role)."""
@@ -258,7 +632,7 @@ class StoryBible:
         return self.lock_character(char_key=orig, han_viet=str(han_viet), role=role, gender=gender, pronoun=pronoun)
 
     def batch_lock_character_registry(self, registry_data: Any) -> Dict[str, Dict[str, str]]:
-        """Khóa cứng bảng hồ sơ character_registry dạng {tên: {gender, pronoun, role}} từ kết quả Gemini."""
+        """Khóa cứng bảng hồ sơ character_registry dạng {tên: {gender, pronoun, role, alignment, status}}."""
         if isinstance(registry_data, dict):
             for name_key, info in registry_data.items():
                 if isinstance(info, dict):
@@ -268,7 +642,9 @@ class StoryBible:
                         han_viet=hv,
                         role=str(info.get("role", "")),
                         gender=str(info.get("gender", "")),
-                        pronoun=str(info.get("pronoun", "")),
+                        pronoun=str(info.get("pronoun") or info.get("gender_pronoun") or ""),
+                        alignment=str(info.get("alignment", "")),
+                        status=str(info.get("status", "")),
                     )
                 elif isinstance(info, str):
                     self.lock_character(char_key=str(name_key), han_viet=str(name_key), role=info)
@@ -283,7 +659,9 @@ class StoryBible:
                         han_viet=hv,
                         role=str(info.get("role", "")),
                         gender=str(info.get("gender", "")),
-                        pronoun=str(info.get("pronoun", "")),
+                        pronoun=str(info.get("pronoun") or info.get("gender_pronoun") or ""),
+                        alignment=str(info.get("alignment", "")),
+                        status=str(info.get("status", "")),
                     )
         return self.character_registry
 

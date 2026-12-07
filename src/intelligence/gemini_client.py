@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image, ImageFilter, ImageEnhance, ImageDraw, ImageOps
 
 from config.settings import Settings
+from src.intelligence.story_bible import normalize_character_names
 from google import genai
 from google.genai import types
 
@@ -266,41 +267,87 @@ class GeminiClient:
         return output_draft
 
     @classmethod
-    def analyze_movie_multimodal(
+    def build_continuity_prompt_block(
         cls,
-        source_video: str,
+        story_bible: Optional[Any] = None,
+        previous_summary: str = "",
+    ) -> str:
+        """
+        Tạo block `HỒ SƠ NHÂN VẬT ĐÃ KHÓA (BẮT BUỘC TUÂN THỦ)` và `KẾT THÚC CHƯƠNG TRƯỚC`
+        để tiêm vào prompt Gemini từ Chương 2 trở đi (KHÔNG bị cắt ngắn 300 ký tự).
+        """
+        characters: List[Dict[str, str]] = []
+        last_ending = ""
+        rolling_sum = ""
+
+        if story_bible is not None:
+            if isinstance(story_bible, dict):
+                raw_chars = story_bible.get("characters") or []
+                if isinstance(raw_chars, list):
+                    characters = [c for c in raw_chars if isinstance(c, dict) and c.get("name")]
+                elif isinstance(story_bible.get("character_registry"), dict):
+                    for k, v in story_bible["character_registry"].items():
+                        if isinstance(v, dict):
+                            characters.append({
+                                "name": v.get("name") or k,
+                                "gender_pronoun": v.get("gender_pronoun") or v.get("pronoun") or "",
+                                "role": v.get("role") or "",
+                                "alignment": v.get("alignment") or "trung lập",
+                                "status": v.get("status") or "còn sống",
+                            })
+                last_ending = str(story_bible.get("last_chapter_ending") or "").strip()
+                rolling_sum = str(story_bible.get("rolling_summary") or "").strip()
+            else:
+                if hasattr(story_bible, "characters"):
+                    characters = list(getattr(story_bible, "characters") or [])
+                last_ending = str(getattr(story_bible, "last_chapter_ending", "") or "").strip()
+                rolling_sum = str(getattr(story_bible, "rolling_summary", "") or "").strip()
+
+        lines: List[str] = []
+        if characters:
+            lines.append("HỒ SƠ NHÂN VẬT ĐÃ KHÓA (BẮT BUỘC TUÂN THỦ):")
+            for c in characters:
+                cname = c.get("name", "")
+                pronoun = c.get("gender_pronoun") or c.get("pronoun") or "tên riêng"
+                role = c.get("role") or "Nhân vật"
+                align = c.get("alignment") or "trung lập"
+                status = c.get("status") or "còn sống"
+                lines.append(
+                    f"- {cname} | xưng hô: '{pronoun}' | vai trò: {role} | phe: {align} | trạng thái: {status}"
+                )
+            lines.append(
+                "QUY TẮC KHÓA CỨNG NHÂN VẬT:\n"
+                "  + Bắt buộc gọi ĐÚNG NGUYÊN VĂN từng chữ tên nhân vật trong danh sách đã khóa (CẤM tự biến thể âm Hán-Việt như Chu->Châu, Quát->Khoát/Khắc, Thâm->Thầm).\n"
+                "  + Giữ nguyên phe (alignment) và vai trò (role) đã khóa; TUYỆT ĐỐI KHÔNG tự suy diễn đảo vai nạn nhân thành chủ mưu hoặc ngược lại.\n"
+                "  + TUYỆT ĐỐI KHÔNG làm sống lại nhân vật đã có trạng thái 'đã chết'."
+            )
+
+        ending_text = last_ending or (rolling_sum[-400:] if rolling_sum else "") or (previous_summary[:400] if previous_summary else "")
+        if ending_text:
+            lines.append(f"\nKẾT THÚC CHƯƠNG TRƯỚC:\n{ending_text}")
+            lines.append(
+                "QUY TẮC NỐI MẠCH CHƯƠNG:\n"
+                "  + Viết nối tiếp NGAY SAU `KẾT THÚC CHƯƠNG TRƯỚC`, KHÔNG kể lại tình tiết đã xảy ra ở cuối chương trước và không lùi thời gian mạch truyện."
+            )
+
+        return "\n".join(lines)
+
+    @classmethod
+    def build_multimodal_prompt(
+        cls,
         drama_title: str,
-        tmp_dir: str,
+        v_dur: float,
         episode_index: int = 1,
         total_episodes: int = 1,
         previous_summary: str = "",
         target_duration_sec: Optional[float] = None,
         is_first: Optional[bool] = None,
-        is_last: Optional[bool] = None
-    ) -> Dict[str, Any]:
-        """
-        Gửi bản nháp video qua Gemini File API để AI trực tiếp xem hình, nghe thoại
-        và đọc phụ đề tiếng Trung gốc của phim.
-        Hỗ trợ điều phối mạch truyện liền mạch (Seamless Story Flow) và Dynamic Budget cho Review Trọn Bộ:
-        - Phần 1: Có lời chào thương hiệu mở đầu.
-        - Phần 2..N: Vào thẳng mạch phim, không lặp lại tình tiết các phần trước, không chào lại.
-        - Phần N (cuối): Có lời kết trọn bộ, tuyệt đối không nói 'hẹn tập tiếp theo'.
-        """
-        client, model_name = cls.get_client_and_model()
-
-        draft_video = os.path.join(tmp_dir, f"gemini_multimodal_draft_ep{episode_index}.mp4")
-        cls.make_draft_video(source_video, draft_video)
-
-        # Lấy thời lượng thực tế của source_video
-        dur_cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", source_video]
-        try:
-            r_dur = subprocess.run(dur_cmd, capture_output=True, text=True, timeout=10)
-            v_dur = float(r_dur.stdout.strip() or 600.0)
-        except Exception:
-            v_dur = 600.0
+        is_last: Optional[bool] = None,
+        story_bible: Optional[Any] = None,
+    ) -> str:
+        """Tạo prompt phân tích video đa phương thức cho Gemini (tiêm đầy đủ Story Bible từ Chương 2+)."""
         ending_hint = max(30.0, v_dur - 50.0)
 
-        # Tính toán ngân sách từ ngữ và số phân đoạn theo Dynamic Duration Budget
         if target_duration_sec and target_duration_sec > 10.0:
             target_words = int(target_duration_sec * 2.7)
             min_blocks = max(4, min(25, int(target_duration_sec / 35.0)))
@@ -315,20 +362,25 @@ class GeminiClient:
                 "(narration_blocks), tổng thời lượng review đạt khoảng 3.5 đến 4.5 phút (tương đương toàn bộ kịch bản có từ 550 đến 700 từ)."
             )
 
-        # Hướng dẫn mạch truyện theo vị trí tập/chương
         is_first_part = (episode_index == 1) if is_first is None else is_first
         is_last_part = (episode_index == total_episodes) if is_last is None else is_last
 
+        continuity_section = ""
         if is_first_part:
             flow_instruction = (
                 "- LỜI MỞ ĐẦU THƯƠNG HIỆU: Vì đây là phần mở đầu của video Review Trọn Bộ, ở đầu phân đoạn 1 BẮT BUỘC có lời chào: "
                 "'Chào mừng quý khán giả đến với Cool Mèo Phim.'"
             )
         else:
+            continuity_block = cls.build_continuity_prompt_block(
+                story_bible=story_bible,
+                previous_summary=previous_summary,
+            )
+            continuity_section = f"\n{continuity_block}\n" if continuity_block else ""
             flow_instruction = (
                 f"- MẠCH TRUYỆN LIỀN MẠCH (Phần {episode_index}/{total_episodes}): "
-                f"Tóm tắt các phần trước: '{previous_summary[:300] if previous_summary else 'Tiếp nối biến cố trước'}'."
-                "\nTUYỆT ĐỐI KHÔNG chào hỏi lại, KHÔNG nhắc tên kênh hay kêu gọi like/sub. Vào thẳng ngay tình tiết mới để nối tiếp các phần trước một cách liền mạch!"
+                "TUYỆT ĐỐI KHÔNG chào hỏi lại, KHÔNG nhắc tên kênh hay kêu gọi like/sub. "
+                "Vào thẳng ngay tình tiết mới nối tiếp ngay sau KẾT THÚC CHƯƠNG TRƯỚC một cách liền mạch!"
             )
 
         if is_last_part:
@@ -343,6 +395,103 @@ class GeminiClient:
                 "'tập sau sẽ rõ', 'chuyện gì sẽ xảy ra tiếp theo hãy cùng đón xem'. "
                 "Vì toàn bộ các phần sẽ được ghép nối liền mạch thành 1 video duy nhất, câu cuối của phần này PHẢI dẫn thẳng tự nhiên sang diễn biến tiếp theo!"
             )
+
+        return f"""
+Bạn là Tổng Biên Tập Review Phim kiêm Chuyên gia Hậu kỳ Video chuyên nghiệp của kênh Cool Mèo Phim (@CoolMeoPhim).
+Bạn vừa nhận được video bản nháp của tập phim có tên gốc là: '{drama_title}' (Tập {episode_index}/{total_episodes}).
+THÔNG SỐ QUAN TRỌNG:
+- Video này có tổng thời lượng chính xác là {v_dur:.1f} giây ({v_dur/60:.1f} phút).
+- MỌI mốc thời gian trong JSON BẮT BUỘC nằm trong khoảng [0.0, {v_dur:.1f}]. CẤM TUYỆT ĐỐI bịa mốc thời gian vượt quá {v_dur:.1f}s!
+{continuity_section}
+HÃY XEM KỸ TỪNG GIÂY CỦA VIDEO, NGHE THOẠI TIẾNG TRUNG VÀ ĐỌC PHỤ ĐỀ TRUNG GỐC ĐỂ THỰC HIỆN CÁC NHIỆM VỤ SAU:
+
+1. DỊCH TIÊU ĐỀ & TIÊU ĐỀ THUMBNAIL:
+   - vietnamese_title: Dịch tên phim '{drama_title}' sang Tiếng Việt chuẩn xác, hấp dẫn, đậm chất phim ảnh (ví dụ: 'Song Thù Cung Lan Mộng'). XÓA MỌI HẬU TỐ '- Tập 1'.
+   - thumbnail_title: 3 ĐẾN 5 TỪ IN HOA GIẬT GÂN, ĐÚNG CHÍNH TẢ TIẾNG VIỆT 100% (ví dụ: 'HAI CHỊ EM XUYÊN KHÔNG', 'SỰ THẬT KINH HOÀNG'). TUYỆT ĐỐI KHÔNG VIẾT SAI CHÍNH TẢ!
+   - TUYỆT ĐỐI 100% TIẾNG VIỆT, KHÔNG CHỨA BẤT KỲ KÝ TỰ CHỮ HÁN NÀO.
+
+2. PHÁT HIỆN ĐOẠN CẦN CẮT BỎ (skip_ranges):
+   - Đánh dấu chính xác mốc thời gian [start_sec, end_sec] của:
+     a) Opening Credits (đoạn nhạc dạo mở đầu, giới thiệu diễn viên/đạo diễn, thường từ 0s đến 35–45s).
+     b) Ending Credits (nhạc kết, danh đề chạy chữ ở cuối tập, thường khoảng 45-60s cuối video từ giây {ending_hint:.1f} đến {v_dur:.1f}). Ghi chính xác mốc này để cắt bỏ hoàn toàn!
+     c) MÀN HÌNH CHUYỂN TẬP / TITLE CARDS: Các đoạn màn hình đen hoặc bảng chữ ghi số tập (như '第一集', '第二集', '第1集', 'Tập 1', 'Tập 2'...) xuất hiện ở đầu hoặc giữa phim. BẮT BUỘC đánh dấu chính xác vào skip_ranges với reason 'title_card' để cắt bỏ triệt để!
+     d) MỌI ĐOẠN QUẢNG CÁO CHÈN GIỮA PHIM (quảng cáo đồ ăn bim bim, app, web cờ bạc, mã QR hoặc cảnh diễn viên hiện đại lạc quẻ).
+
+3. SỔ NHỚ CỐT TRUYỆN & KHÓA NHÂN VẬT (character_glossary & character_registry & rolling_summary & last_chapter_ending):
+   - Nhận diện đúng các nhân vật chính xuất hiện trong tập phim, chuyển tên tiếng Trung sang Tên Hán Việt chuẩn xác.
+   - BẮT BUỘC khai báo đầy đủ vào `character_registry`: giới tính (`nam` hoặc `nữ`), đại từ nhân xưng khóa cứng (`cô`/`anh`/`bà`/`ông`), vai trò (`role`), phe (`alignment`: `"chính diện"` | `"phản diện"` | `"trung lập"`), và trạng thái (`status`: `"còn sống"` | `"đã chết"` | `"mất tích"` | `"bị bắt"`).
+   - rolling_summary: Tóm tắt diễn biến thật của tập phim theo góc nhìn NGHIÊM TÚC, kịch tính, hấp dẫn. TUYỆT ĐỐI CẤM dùng từ lóng cợt nhả cho các tình tiết tai nạn, đau thương, cái chết!
+   - last_chapter_ending: Tóm tắt 1-2 câu NGẮN GỌN, CHÍNH XÁC trạng thái kết thúc của chương này (ai vừa qua đời/bị bắt/được cứu, bí mật nào vừa lộ) để chương sau viết nối tiếp chuẩn xác.
+
+4. KỊCH BẢN REVIEW TIẾNG DẪN HÌNH CHI TIẾT:
+   {budget_instruction}
+   {flow_instruction}
+   {ending_instruction}
+   - Mỗi phân đoạn review khoảng 35 đến 50 từ tiếng Việt, kể chi tiết diễn biến, lời thoại kịch tính, hành động và cảm xúc nhân vật trong từng phân cảnh cụ thể.
+   - BẮT BUỘC KHỚP CẢNH 1-1: Mỗi phân đoạn phải có `source_clip_ranges` là khoảng thời gian [start, end] trong video gốc của chính cảnh đó. CẤM TUYỆT ĐỐI lấy hình ảnh rơi vào đoạn Ending Credits ({ending_hint:.1f}s đến {v_dur:.1f}s) hoặc đoạn Title Cards!
+   - Lời đọc 100% bằng Tiếng Việt chuẩn ngữ pháp, xưng hô ngôi thứ ba, KHÔNG chứa chữ Hán, KHÔNG lặp câu vô nghĩa. CẤM TUYỆT ĐỐI lỗi lặp tên nhân vật với chính mình trong cùng câu (như 'Lâm Long và Lâm Long...', 'Lâm Long tiết lộ với Lâm Long...').
+   - CHUẨN PHÁT THANH TRUYỀN HÌNH: Dùng câu văn giàu cảm xúc, đúng ngữ pháp. Tránh dùng các từ nhạy cảm dễ bị hệ thống giọng đọc chặn như 'kết thúc cuộc đời', 'đâm nát', 'chém giết' (thay bằng 'qua đời', 'va chạm mạnh', 'hư hỏng nặng', 'nguy cấp').
+
+Trả về duy nhất định dạng JSON chuẩn:
+{{
+  "vietnamese_title": "Tên tiếng Việt chuẩn",
+  "thumbnail_title": "3 ĐẾN 5 TỪ IN HOA GIẬT GÂN",
+  "rolling_summary": "Tóm tắt cốt truyện tập này theo văn phong nghiêm túc...",
+  "last_chapter_ending": "1-2 câu chốt chính xác trạng thái kết thúc chương này...",
+  "character_glossary": {{
+    "Tên_Gốc_Trung": "Tên_Hán_Việt"
+  }},
+  "character_registry": {{
+    "Tên_Hán_Việt": {{"gender": "nữ", "pronoun": "cô", "role": "Nữ chính", "alignment": "chính diện", "status": "còn sống"}}
+  }},
+  "skip_ranges": [
+    {{"start_sec": 0.0, "end_sec": 35.0, "reason": "opening_credits"}},
+    {{"start_sec": {ending_hint:.1f}, "end_sec": {v_dur:.1f}, "reason": "ending_credits"}}
+  ],
+  "narration_blocks": [
+    {{
+      "block_index": 1,
+      "source_clip_ranges": [{{"start": 35.0, "end": 75.0}}],
+      "script": "Lời bình review chi tiết phân đoạn 1..."
+    }}
+  ]
+}}
+"""
+
+    @classmethod
+    def analyze_movie_multimodal(
+        cls,
+        source_video: str,
+        drama_title: str,
+        tmp_dir: str,
+        episode_index: int = 1,
+        total_episodes: int = 1,
+        previous_summary: str = "",
+        target_duration_sec: Optional[float] = None,
+        is_first: Optional[bool] = None,
+        is_last: Optional[bool] = None,
+        story_bible: Optional[Any] = None,
+    ) -> Dict[str, Any]:
+        """
+        Gửi bản nháp video qua Gemini File API để AI trực tiếp xem hình, nghe thoại
+        và đọc phụ đề tiếng Trung gốc của phim.
+        Hỗ trợ điều phối mạch truyện liền mạch (Seamless Story Flow) và Dynamic Budget cho Review Trọn Bộ:
+        - Phần 1: Có lời chào thương hiệu mở đầu.
+        - Phần 2..N: Tiêm đầy đủ Story Bible (nhân vật đã khóa + kết thúc chương trước), không lặp lại tình tiết.
+        - Phần N (cuối): Có lời kết trọn bộ, tuyệt đối không nói 'hẹn tập tiếp theo'.
+        """
+        client, model_name = cls.get_client_and_model()
+
+        draft_video = os.path.join(tmp_dir, f"gemini_multimodal_draft_ep{episode_index}.mp4")
+        cls.make_draft_video(source_video, draft_video)
+
+        # Lấy thời lượng thực tế của source_video
+        dur_cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", source_video]
+        try:
+            r_dur = subprocess.run(dur_cmd, capture_output=True, text=True, timeout=10)
+            v_dur = float(r_dur.stdout.strip() or 600.0)
+        except Exception:
+            v_dur = 600.0
 
         print(f"[GeminiClient] Đang tải bản nháp video tập {episode_index}/{total_episodes} lên Gemini File API...")
         uploaded_file = None
@@ -384,65 +533,17 @@ class GeminiClient:
 
             print(f"[GeminiClient] File đã sẵn sàng. Gemini ({model_name}) đang xem phim & phân tích kịch bản...")
 
-            prompt = f"""
-Bạn là Tổng Biên Tập Review Phim kiêm Chuyên gia Hậu kỳ Video chuyên nghiệp của kênh Cool Mèo Phim (@CoolMeoPhim).
-Bạn vừa nhận được video bản nháp của tập phim có tên gốc là: '{drama_title}' (Tập {episode_index}/{total_episodes}).
-THÔNG SỐ QUAN TRỌNG:
-- Video này có tổng thời lượng chính xác là {v_dur:.1f} giây ({v_dur/60:.1f} phút).
-- MỌI mốc thời gian trong JSON BẮT BUỘC nằm trong khoảng [0.0, {v_dur:.1f}]. CẤM TUYỆT ĐỐI bịa mốc thời gian vượt quá {v_dur:.1f}s!
-
-HÃY XEM KỸ TỪNG GIÂY CỦA VIDEO, NGHE THOẠI TIẾNG TRUNG VÀ ĐỌC PHỤ ĐỀ TRUNG GỐC ĐỂ THỰC HIỆN CÁC NHIỆM VỤ SAU:
-
-1. DỊCH TIÊU ĐỀ & TIÊU ĐỀ THUMBNAIL:
-   - vietnamese_title: Dịch tên phim '{drama_title}' sang Tiếng Việt chuẩn xác, hấp dẫn, đậm chất phim ảnh (ví dụ: 'Song Thù Cung Lan Mộng'). XÓA MỌI HẬU TỐ '- Tập 1'.
-   - thumbnail_title: 3 ĐẾN 5 TỪ IN HOA GIẬT GÂN, ĐÚNG CHÍNH TẢ TIẾNG VIỆT 100% (ví dụ: 'HAI CHỊ EM XUYÊN KHÔNG', 'SỰ THẬT KINH HOÀNG'). TUYỆT ĐỐI KHÔNG VIẾT SAI CHÍNH TẢ!
-   - TUYỆT ĐỐI 100% TIẾNG VIỆT, KHÔNG CHỨA BẤT KỲ KÝ TỰ CHỮ HÁN NÀO.
-
-2. PHÁT HIỆN ĐOẠN CẦN CẮT BỎ (skip_ranges):
-   - Đánh dấu chính xác mốc thời gian [start_sec, end_sec] của:
-     a) Opening Credits (đoạn nhạc dạo mở đầu, giới thiệu diễn viên/đạo diễn, thường từ 0s đến 35–45s).
-     b) Ending Credits (nhạc kết, danh đề chạy chữ ở cuối tập, thường khoảng 45-60s cuối video từ giây {ending_hint:.1f} đến {v_dur:.1f}). Ghi chính xác mốc này để cắt bỏ hoàn toàn!
-     c) MÀN HÌNH CHUYỂN TẬP / TITLE CARDS: Các đoạn màn hình đen hoặc bảng chữ ghi số tập (như '第一集', '第二集', '第1集', 'Tập 1', 'Tập 2'...) xuất hiện ở đầu hoặc giữa phim. BẮT BUỘC đánh dấu chính xác vào skip_ranges với reason 'title_card' để cắt bỏ triệt để!
-     d) MỌI ĐOẠN QUẢNG CÁO CHÈN GIỮA PHIM (quảng cáo đồ ăn bim bim, app, web cờ bạc, mã QR hoặc cảnh diễn viên hiện đại lạc quẻ).
-
-3. SỔ NHỚ CỐT TRUYỆN & KHÓA GIỚI TÍNH (character_glossary & character_registry & rolling_summary):
-   - Nhận diện đúng các nhân vật chính xuất hiện trong tập phim, chuyển tên tiếng Trung sang Tên Hán Việt chuẩn xác.
-   - BẮT BUỘC khai báo đầy đủ vào `character_registry`: giới tính (`nam` hoặc `nữ`), đại từ nhân xưng khóa cứng (`cô` cho nữ / `anh` cho nam, hoặc `bà`/`ông`) và vai trò. TUYỆT ĐỐI KHÔNG tự ý đổi giới tính hoặc đại từ của bất kỳ nhân vật nào đã khóa ở các chương trước (VD nữ chính đã là 'cô' thì mọi chương sau BẮT BUỘC gọi là 'cô', cấm gọi nhầm thành 'anh').
-   - rolling_summary: Tóm tắt diễn biến thật của tập phim theo góc nhìn NGHIÊM TÚC, kịch tính, hấp dẫn. TUYỆT ĐỐI CẤM dùng từ lóng cợt nhả cho các tình tiết tai nạn, đau thương, cái chết!
-
-4. KỊCH BẢN REVIEW TIẾNG DẪN HÌNH CHI TIẾT:
-   {budget_instruction}
-   {flow_instruction}
-   {ending_instruction}
-   - Mỗi phân đoạn review khoảng 35 đến 50 từ tiếng Việt, kể chi tiết diễn biến, lời thoại kịch tính, hành động và cảm xúc nhân vật trong từng phân cảnh cụ thể.
-   - BẮT BUỘC KHỚP CẢNH 1-1: Mỗi phân đoạn phải có `source_clip_ranges` là khoảng thời gian [start, end] trong video gốc của chính cảnh đó. CẤM TUYỆT ĐỐI lấy hình ảnh rơi vào đoạn Ending Credits ({ending_hint:.1f}s đến {v_dur:.1f}s) hoặc đoạn Title Cards!
-   - Lời đọc 100% bằng Tiếng Việt chuẩn ngữ pháp, xưng hô ngôi thứ ba, KHÔNG chứa chữ Hán, KHÔNG lặp câu vô nghĩa. CẤM TUYỆT ĐỐI lỗi lặp tên nhân vật với chính mình trong cùng câu (như 'Lâm Long và Lâm Long...', 'Lâm Long tiết lộ với Lâm Long...').
-   - CHUẨN PHÁT THANH TRUYỀN HÌNH: Dùng câu văn giàu cảm xúc, đúng ngữ pháp. Tránh dùng các từ nhạy cảm dễ bị hệ thống giọng đọc chặn như 'kết thúc cuộc đời', 'đâm nát', 'chém giết' (thay bằng 'qua đời', 'va chạm mạnh', 'hư hỏng nặng', 'nguy cấp').
-
-Trả về duy nhất định dạng JSON chuẩn:
-{{
-  "vietnamese_title": "Tên tiếng Việt chuẩn",
-  "thumbnail_title": "3 ĐẾN 5 TỪ IN HOA GIẬT GÂN",
-  "rolling_summary": "Tóm tắt cốt truyện tập này theo văn phong nghiêm túc...",
-  "character_glossary": {{
-    "Tên_Gốc_Trung": "Tên_Hán_Việt"
-  }},
-  "character_registry": {{
-    "Tên_Hán_Việt": {{"gender": "nữ", "pronoun": "cô", "role": "Nữ chính"}}
-  }},
-  "skip_ranges": [
-    {{"start_sec": 0.0, "end_sec": 35.0, "reason": "opening_credits"}},
-    {{"start_sec": {ending_hint:.1f}, "end_sec": {v_dur:.1f}, "reason": "ending_credits"}}
-  ],
-  "narration_blocks": [
-    {{
-      "block_index": 1,
-      "source_clip_ranges": [{{"start": 35.0, "end": 75.0}}],
-      "script": "Lời bình review chi tiết phân đoạn 1..."
-    }}
-  ]
-}}
-"""
+            prompt = cls.build_multimodal_prompt(
+                drama_title=drama_title,
+                v_dur=v_dur,
+                episode_index=episode_index,
+                total_episodes=total_episodes,
+                previous_summary=previous_summary,
+                target_duration_sec=target_duration_sec,
+                is_first=is_first,
+                is_last=is_last,
+                story_bible=story_bible,
+            )
             candidate_models = [model_name, "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-3-flash-preview"]
             seen = set()
             models_to_try = [m for m in candidate_models if not (m in seen or seen.add(m))]
