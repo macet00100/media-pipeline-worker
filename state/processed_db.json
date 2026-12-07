@@ -23,7 +23,8 @@
     "lz_169649",
     "lz_169633",
     "lz_169651",
-    "lz_169648"
+    "lz_169648",
+    "lz_169646"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -275,6 +276,11 @@
       "title": "百变后妈来当家，三个倔崽立正站好",
       "reason": "Tải tập #1 thất bại từ: https://lzv34.com/20261204/16873_5f2d4689/index.m3u8",
       "failed_at": "2026-12-07T05:05:57.872464"
+    },
+    "ff_100580": {
+      "title": "黑境",
+      "reason": "Tải tập #2 thất bại từ: https://super.ffzy-online6.com/20261127/46611_6c4d541f/index.m3u8",
+      "failed_at": "2026-12-07T07:20:25.800226"
     }
   },
   "pending_review": {
@@ -466,6 +472,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-07T20:30:00+07:00",
       "created_at": "2026-12-07T06:51:51.842793"
+    },
+    "lz_169646": {
+      "title": "Lật Bài Ngửa, Ta Chính Là Thần Tiên",
+      "raw_title": "摊牌了，我真是神仙！",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/摊牌了我真是神仙_20261207_072041",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-08T11:30:00+07:00",
+      "created_at": "2026-12-07T08:47:48.603702"
     }
   },
   "completed": {
@@ -1122,9 +1137,39 @@
         "title": "Review Trọn Bộ Thiếu Niên Ngạo Kiều Trong Mắt Chỉ Có Tôi | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-07T06:51:51.838499"
+    },
+    "lz_169646": {
+      "title": "Review Trọn Bộ Lật Bài Ngửa, Ta Chính Là Thần Tiên | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/摊牌了我真是神仙_20261207_072041",
+      "schedule_slot": "2026-12-08T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "b-o0a2G3_sE",
+        "video_url": "https://www.youtube.com/watch?v=b-o0a2G3_sE",
+        "publish_at_utc": "2026-12-08T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Lật Bài Ngửa, Ta Chính Là Thần Tiên | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1034730898927825",
+        "video_url": "https://www.facebook.com/watch/?v=1034730898927825",
+        "scheduled_publish_time": 1796704200,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/摊牌了我真是神仙_20261207_072041/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Lật Bài Ngửa, Ta Chính Là Thần Tiên | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-07T08:47:48.600168"
     }
   },
-  "last_updated": "2026-12-07T06:51:51.842816",
+  "last_updated": "2026-12-07T08:47:48.603720",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

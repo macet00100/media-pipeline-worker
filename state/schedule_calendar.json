@@ -382,6 +382,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-08 11:30": {
+      "slot_key": "2026-12-08 11:30",
+      "slot_vn": "2026-12-08T11:30:00+07:00",
+      "publish_at_utc": "2026-12-08T04:30:00Z",
+      "scheduled_publish_timestamp": 1796704200,
+      "golden_hour": "11:30",
+      "date": "2026-12-08",
+      "video_id": "lz_169646",
+      "title": "Review Trọn Bộ Lật Bài Ngửa, Ta Chính Là Thần Tiên | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/摊牌了我真是神仙_20261207_072041",
+      "allocated_at": "2026-12-07T15:33:39.443847+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -759,7 +774,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-08 11:30",
+      "slot_vn": "2026-12-08T11:30:00+07:00",
+      "publish_at_utc": "2026-12-08T04:30:00Z",
+      "scheduled_publish_timestamp": 1796704200,
+      "golden_hour": "11:30",
+      "date": "2026-12-08",
+      "video_id": "lz_169646",
+      "title": "Review Trọn Bộ Lật Bài Ngửa, Ta Chính Là Thần Tiên | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/摊牌了我真是神仙_20261207_072041",
+      "allocated_at": "2026-12-07T15:33:39.443847+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-07T13:37:09.489623+07:00"
+  "last_updated": "2026-12-07T15:33:39.444282+07:00"
 }
