@@ -367,6 +367,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-07 20:30": {
+      "slot_key": "2026-12-07 20:30",
+      "slot_vn": "2026-12-07T20:30:00+07:00",
+      "publish_at_utc": "2026-12-07T13:30:00Z",
+      "scheduled_publish_timestamp": 1796650200,
+      "golden_hour": "20:30",
+      "date": "2026-12-07",
+      "video_id": "lz_169648",
+      "title": "Review Trọn Bộ Thiếu Niên Ngạo Kiều Trong Mắt Chỉ Có Tôi | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我的傲娇少年满眼都是我_20261207_050606",
+      "allocated_at": "2026-12-07T13:37:09.489076+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -729,7 +744,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-07 20:30",
+      "slot_vn": "2026-12-07T20:30:00+07:00",
+      "publish_at_utc": "2026-12-07T13:30:00Z",
+      "scheduled_publish_timestamp": 1796650200,
+      "golden_hour": "20:30",
+      "date": "2026-12-07",
+      "video_id": "lz_169648",
+      "title": "Review Trọn Bộ Thiếu Niên Ngạo Kiều Trong Mắt Chỉ Có Tôi | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我的傲娇少年满眼都是我_20261207_050606",
+      "allocated_at": "2026-12-07T13:37:09.489076+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-07T05:51:52.934549+07:00"
+  "last_updated": "2026-12-07T13:37:09.489623+07:00"
 }

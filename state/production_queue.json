@@ -1127,7 +1127,7 @@
         "https://svip.feifei-play.com/20261205/48449_babd046c/index.m3u8",
         "https://svip.feifei-play.com/20261205/48450_6cb55c0b/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-05T07:16:25.702899"
     },
     {
@@ -1222,10 +1222,110 @@
         "https://v.lfthirtytwo.com/20261206/13077_8e6bec08/index.m3u8",
         "https://v.lfthirtytwo.com/20261206/13078_66704216/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-06T04:16:08.791041"
+    },
+    {
+      "id": "lz_169650",
+      "vod_id": "169650",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "百变后妈来当家，三个倔崽立正站好",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261205-1/4503536ec1401a2b7520736f507427e1.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261204/16873_5f2d4689/index.m3u8"
+      ],
+      "status": "failed",
+      "queued_at": "2026-12-07T04:13:49.901263"
+    },
+    {
+      "id": "lz_169648",
+      "vod_id": "169648",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "我的傲娇少年满眼都是我",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261205-1/2e9e5f1f2a32dbf43a0d3e4a8f91559d.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261204/16871_fc20fd6e/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-07T04:13:49.901263"
+    },
+    {
+      "id": "ff_100580",
+      "vod_id": "100580",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "黑境",
+      "category": "long_series",
+      "episodes_count": 20,
+      "total_episodes": 20,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 83,
+      "curation_details": {
+        "hook_score": 28,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 83,
+        "reasoning": "Phim có đề tài viral [复仇], yếu tố hook kịch tính [复仇, 决裂], độ trọn vẹn 20 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://pic.feifeixiang.com/upload/vod/20261127-1/c432cb3d4eb397bbd73ff532510143ea.jpg",
+      "m3u8_groups": [
+        "https://super.ffzy-online6.com/20261127/46610_4c45e402/index.m3u8",
+        "https://super.ffzy-online6.com/20261127/46611_6c4d541f/index.m3u8",
+        "https://super.ffzy-online6.com/20261127/46612_3466b68a/index.m3u8",
+        "https://super.ffzy-online6.com/20261127/46613_a2a8f72a/index.m3u8",
+        "https://super.ffzy-online6.com/20261127/46614_a13a0697/index.m3u8",
+        "https://super.ffzy-online6.com/20261127/46615_a1a03f21/index.m3u8",
+        "https://super.ffzy-online6.com/20261127/46616_37d3a907/index.m3u8",
+        "https://super.ffzy-online6.com/20261127/46617_c36d210f/index.m3u8",
+        "https://super.ffzy-online6.com/20261128/46735_59453fa0/index.m3u8",
+        "https://super.ffzy-online6.com/20261128/46736_aa6a3c8a/index.m3u8",
+        "https://super.ffzy-online6.com/20261129/46788_e8d6d8ef/index.m3u8",
+        "https://super.ffzy-online6.com/20261129/46789_b56669fb/index.m3u8",
+        "https://super.ffzy-online6.com/20261130/46882_cc4ec90b/index.m3u8",
+        "https://super.ffzy-online6.com/20261201/46967_dad9375c/index.m3u8",
+        "https://super.ffzy-online6.com/20261202/47065_b6875012/index.m3u8",
+        "https://super.ffzy-online6.com/20261203/47149_3db25f5b/index.m3u8",
+        "https://super.ffzy-online6.com/20261204/47230_4b4aa1c0/index.m3u8",
+        "https://super.ffzy-online6.com/20261205/47335_69c1b055/index.m3u8",
+        "https://super.ffzy-online6.com/20261206/47393_049a88cd/index.m3u8",
+        "https://super.ffzy-online6.com/20261206/47429_1bc95b50/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-07T04:13:49.901263"
     }
   ],
-  "total_items": 39,
-  "last_updated": "2026-12-06T23:04:01.074130"
+  "total_items": 42,
+  "last_updated": "2026-12-07T06:51:51.844953"
 }

@@ -22,7 +22,8 @@
     "lz_169647",
     "lz_169649",
     "lz_169633",
-    "lz_169651"
+    "lz_169651",
+    "lz_169648"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -259,6 +260,21 @@
       "title": "雅姝的小镇生活",
       "reason": "Tải tập #8 thất bại từ: https://v.lzcdn27.com/20261202/23092_d995aa4b/index.m3u8",
       "failed_at": "2026-12-05T10:11:08.645308"
+    },
+    "ff_100719": {
+      "title": "折金枝AI版",
+      "reason": "Tải tập #5 thất bại từ: https://svip.feifei-play.com/20261205/48440_1f255e4d/index.m3u8",
+      "failed_at": "2026-12-07T04:34:36.676779"
+    },
+    "lz_169785": {
+      "title": "折金枝(AI漫剧)",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-07T04:35:21.374576"
+    },
+    "lz_169650": {
+      "title": "百变后妈来当家，三个倔崽立正站好",
+      "reason": "Tải tập #1 thất bại từ: https://lzv34.com/20261204/16873_5f2d4689/index.m3u8",
+      "failed_at": "2026-12-07T05:05:57.872464"
     }
   },
   "pending_review": {
@@ -441,6 +457,15 @@
       "coverage_percent": 88.7,
       "schedule_slot": "2026-12-07T17:30:00+07:00",
       "created_at": "2026-12-06T23:04:01.072205"
+    },
+    "lz_169648": {
+      "title": "Thiếu Niên Ngạo Kiều Trong Mắt Chỉ Có Tôi",
+      "raw_title": "我的傲娇少年满眼都是我",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我的傲娇少年满眼都是我_20261207_050606",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-07T20:30:00+07:00",
+      "created_at": "2026-12-07T06:51:51.842793"
     }
   },
   "completed": {
@@ -1067,9 +1092,39 @@
         "title": "Review Trọn Bộ Âm Mưu Tráo Đổi Váy Cưới | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-06T23:04:01.067751"
+    },
+    "lz_169648": {
+      "title": "Review Trọn Bộ Thiếu Niên Ngạo Kiều Trong Mắt Chỉ Có Tôi | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我的傲娇少年满眼都是我_20261207_050606",
+      "schedule_slot": "2026-12-07T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "6paux-NoI5I",
+        "video_url": "https://www.youtube.com/watch?v=6paux-NoI5I",
+        "publish_at_utc": "2026-12-07T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Thiếu Niên Ngạo Kiều Trong Mắt Chỉ Có Tôi | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1145485391730792",
+        "video_url": "https://www.facebook.com/watch/?v=1145485391730792",
+        "scheduled_publish_time": 1796650200,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我的傲娇少年满眼都是我_20261207_050606/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Thiếu Niên Ngạo Kiều Trong Mắt Chỉ Có Tôi | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-07T06:51:51.838499"
     }
   },
-  "last_updated": "2026-12-06T23:04:01.072228",
+  "last_updated": "2026-12-07T06:51:51.842816",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
