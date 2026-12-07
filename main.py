@@ -224,6 +224,18 @@ def sanitize_narration_blocks(
 
     return clean_blocks
 
+def handle_optional_gdrive_delivery(video_path: str, slug: str) -> Dict[str, Any]:
+    """
+    Chỉ đẩy video lên Google Drive khi công tắc UPLOAD_TO_GDRIVE / SAVE_VIDEO_TO_DRIVE được bật True.
+    Khi tắt (mặc định False), bỏ qua hoàn toàn bước upload Drive để tiết kiệm dung lượng.
+    """
+    if not Settings.is_gdrive_upload_enabled():
+        print("[GDRIVE] Đã tắt tự động tải video lên Google Drive (tiết kiệm dung lượng)")
+        return {"skipped": True, "is_cloud": False, "reason": "gdrive_upload_disabled"}
+    from src.delivery.cloud_storage import CloudStorageManager
+    return CloudStorageManager.handle_video_delivery(video_path, drama_slug=slug)
+
+
 def process_drama_voice_driven(
     drama: Dict[str, Any],
     max_episodes: Optional[int] = None
@@ -718,8 +730,9 @@ def process_drama_voice_driven(
             raw_total_duration=raw_total_movie_duration
         )
 
-        # BƯỚC 7: Đóng gói Gói Xét Duyệt & Khóa An Toàn PublisherStub
+        # BƯỚC 7: Đóng gói Gói Xét Duyệt, bỏ qua upload Google Drive khi công tắc tắt, và đăng/lên lịch YT & FB
         PackageExporter.export_summary(str(package_dir), drama, qa_report)
+        handle_optional_gdrive_delivery(final_video_path, package_dir.name)
         PackageExporter.send_telegram_notification(str(package_dir), seo_data, qa_report)
 
         publish_res = PublisherStub.publish_video(
@@ -809,6 +822,10 @@ def main():
     print("=" * 70)
     print(f"🚀 COOL MÈO PHIM AUTOMATION (3 VIDEO/NGÀY VÀO GIỜ VÀNG)")
     print(f"🔒 Khóa an toàn Auto-Publish: {'BẬT' if Settings.is_auto_publish_enabled() else 'KHÓA CỨNG (Chỉ xuất Gói Xét Duyệt)'} (YT: {Settings.AUTO_PUBLISH_YOUTUBE}, FB: {Settings.AUTO_PUBLISH_FACEBOOK})")
+    if Settings.is_gdrive_upload_enabled():
+        print("☁️ Google Drive Upload: BẬT")
+    else:
+        print("[GDRIVE] Đã tắt tự động tải video lên Google Drive (tiết kiệm dung lượng)")
     print("=" * 70)
 
     verify_assets_ready()

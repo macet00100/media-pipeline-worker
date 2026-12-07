@@ -144,7 +144,9 @@ jobs:
           AUTO_PUBLISH_YOUTUBE: ${{ vars.AUTO_PUBLISH_YOUTUBE || vars.AUTO_PUBLISH || 'false' }}
           AUTO_PUBLISH_FACEBOOK: ${{ vars.AUTO_PUBLISH_FACEBOOK || vars.AUTO_PUBLISH || 'false' }}
           FB_SOAK_SECONDS: ${{ vars.FB_SOAK_SECONDS || '30' }}
-          BACKUP_TO_GDRIVE: ${{ vars.BACKUP_TO_GDRIVE || 'true' }}
+          BACKUP_TO_GDRIVE: ${{ vars.BACKUP_TO_GDRIVE || 'false' }}
+          UPLOAD_TO_GDRIVE: ${{ vars.UPLOAD_TO_GDRIVE || vars.BACKUP_TO_GDRIVE || 'false' }}
+          SAVE_VIDEO_TO_DRIVE: ${{ vars.SAVE_VIDEO_TO_DRIVE || 'false' }}
           MAX_VIDEOS_PER_RUN: ${{ inputs.max_videos || '1' }}
           PREFERRED_SOURCE: ${{ inputs.force_source || 'lz' }}
           http_proxy: "http://127.0.0.1:9080"
@@ -194,13 +196,20 @@ jobs:
           echo "🚀 Thực thi lệnh: $CMD"
           eval "$CMD"
 
-      - name: ☁️ Xuất Gói Xét Duyệt sang Cloud Storage riêng tư (Rclone)
-        if: always() && (vars.BACKUP_TO_GDRIVE != 'false')
+      - name: ☁️ Xuất Gói Xét Duyệt sang Cloud Storage riêng tư (Mặc định tắt Google Drive)
+        if: always()
         env:
+          BACKUP_TO_GDRIVE: ${{ vars.BACKUP_TO_GDRIVE || 'false' }}
+          UPLOAD_TO_GDRIVE: ${{ vars.UPLOAD_TO_GDRIVE || vars.BACKUP_TO_GDRIVE || 'false' }}
+          SAVE_VIDEO_TO_DRIVE: ${{ vars.SAVE_VIDEO_TO_DRIVE || 'false' }}
           RCLONE_CONFIG_BASE64: ${{ secrets.RCLONE_CONFIG_BASE64 }}
           RCLONE_REMOTE: ${{ secrets.RCLONE_REMOTE || 'gdrive:CoolMeoPhim/packages' }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
+          if [ "$UPLOAD_TO_GDRIVE" != "true" ] && [ "$SAVE_VIDEO_TO_DRIVE" != "true" ] && [ "$BACKUP_TO_GDRIVE" != "true" ]; then
+            echo "[GDRIVE] Đã tắt tự động tải video lên Google Drive (tiết kiệm dung lượng)"
+            exit 0
+          fi
           if [ -z "$RCLONE_CONFIG_BASE64" ]; then
             echo "⚠️ Chưa cấu hình secret RCLONE_CONFIG_BASE64, bỏ qua bước sync."
             exit 0
@@ -216,6 +225,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RUN_NUMBER: ${{ github.run_number }}
+          UPLOAD_TO_GDRIVE: ${{ vars.UPLOAD_TO_GDRIVE || vars.BACKUP_TO_GDRIVE || 'false' }}
         run: |
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
             echo "ℹ️ Chưa cấu hình Telegram bot token hoặc chat ID, bỏ qua thông báo."
@@ -226,6 +236,8 @@ jobs:
           token = os.environ.get('TELEGRAM_BOT_TOKEN')
           chat_id = os.environ.get('TELEGRAM_CHAT_ID')
           run_num = os.environ.get('RUN_NUMBER', '0')
+          gdrive_on = os.environ.get('UPLOAD_TO_GDRIVE', 'false').lower() == 'true'
+          storage_note = 'đã đồng bộ Google Drive' if gdrive_on else 'đã tắt upload Google Drive (tiết kiệm dung lượng)'
 
           publish_results = glob.glob('output/**/publish_result.json', recursive=True)
           summaries = glob.glob('output/**/REVIEW_SUMMARY.md', recursive=True)
@@ -253,7 +265,7 @@ jobs:
                       f'⏰ *Giờ Vàng VN:* \`{slot_vn}\`\n\n'
                       f'🔴 *YouTube (Private Scheduled):*\n{yt_line}\n\n'
                       f'🔵 *Facebook Fanpage (Scheduled):*\n{fb_line}\n\n'
-                      f'🔒 *Bảo mật: Đã vượt qua 100% Cổng QA Gate và đồng bộ cloud storage.*'
+                      f'🔒 *Bảo mật: Đã vượt qua 100% Cổng QA Gate ({storage_note}).*'
                   )
               except Exception as pe:
                   msg = f'🚀 *[Cool Mèo Phim]* Job #{run_num} đã xuất bản: {pe}'
@@ -261,7 +273,7 @@ jobs:
               try:
                   with open(summaries[0], 'r', encoding='utf-8') as f:
                       content = f.read()[:3200]
-                  msg = f'🎉 *[Cool Mèo Phim] Gói Xét Duyệt #{run_num} Sẵn Sàng!*\n\n{content}\n\n🔒 *Bảo mật: Gói xét duyệt đã được chuyển đến Cloud Storage riêng tư qua Rclone.*'
+                  msg = f'🎉 *[Cool Mèo Phim] Gói Xét Duyệt #{run_num} Sẵn Sàng!*\n\n{content}\n\n🔒 *Ghi chú lưu trữ: {storage_note}.*'
               except Exception as se:
                   msg = f'🎉 *[Cool Mèo Phim]* Gói xét duyệt #{run_num} hoàn thành: {se}'
           else:

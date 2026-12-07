@@ -57,6 +57,16 @@ class Settings:
         """Kiểm tra nếu bất kỳ nền tảng nào (hoặc công tắc chung) được bật auto publish."""
         return bool(cls.AUTO_PUBLISH or cls.AUTO_PUBLISH_YOUTUBE or cls.AUTO_PUBLISH_FACEBOOK)
 
+    # Google Drive Upload Lock (Mặc định False để ngừng đẩy video lên Drive, tránh đầy bộ nhớ; có thể bật True khi cần)
+    UPLOAD_TO_GDRIVE: bool = os.getenv("UPLOAD_TO_GDRIVE", "false").strip().lower() in ("true", "1", "yes")
+    SAVE_VIDEO_TO_DRIVE: bool = os.getenv("SAVE_VIDEO_TO_DRIVE", "false").strip().lower() in ("true", "1", "yes")
+
+    @classmethod
+    def is_gdrive_upload_enabled(cls) -> bool:
+        """Kiểm tra công tắc tải video lên Google Drive (mặc định False để tiết kiệm dung lượng)."""
+        env_backup = os.getenv("BACKUP_TO_GDRIVE", "").strip().lower() == "true"
+        return bool(cls.UPLOAD_TO_GDRIVE or cls.SAVE_VIDEO_TO_DRIVE or env_backup)
+
     # Golden Hours & Video Scheduling (GMT+7)
     GOLDEN_HOURS_VN: str = os.getenv("GOLDEN_HOURS_VN", "11:30,17:30,20:30")
     PRE_UPLOAD_BUFFER_HOURS: int = int(os.getenv("PRE_UPLOAD_BUFFER_HOURS", "6"))
