@@ -159,15 +159,68 @@ class TestFullBleedAndSubtitleEraser(unittest.TestCase):
         out_none = SubtitleEraser.erase_frame(clean_frame, y_min_norm=None, y_max_norm=None)
         self.assertTrue(np.array_equal(out_none, clean_frame))
 
+    def test_b2_subtitle_eraser_removes_white_sub_on_bright_background(self):
+        """Chữ Hán trắng có viền đen nằm trên nền trắng/kem sáng BGR=(235, 240, 245) phải bị xóa sạch."""
+        y_min_norm, y_max_norm = 0.72, 0.84
+        bright_bg = np.full((1280, 720, 3), (235, 240, 245), dtype=np.uint8)
+        dirty = bright_bg.copy()
+        char_mask = _draw_synthetic_cjk_subtitles(dirty, y_base=985, num_chars=9, yellow=False)
+
+        state = SubtitleEraser.create_state()
+        erased = SubtitleEraser.erase_frame(
+            dirty,
+            y_min_norm=y_min_norm,
+            y_max_norm=y_max_norm,
+            state=state,
+        )
+
+        y0 = int(round(1280 * y_min_norm))
+        y1 = int(round(1280 * y_max_norm))
+        # 1. Không chạm pixel ngoài ROI (vùng mặt/cổ phía trên)
+        self.assertTrue(np.array_equal(erased[:y0], dirty[:y0]))
+        self.assertTrue(np.array_equal(erased[y1:], dirty[y1:]))
+
+        # 2. Giữ nguyên > 85% diện tích nền sáng xung quanh trong ROI
+        roi_diff = np.any(erased[y0:y1] != dirty[y0:y1], axis=-1)
+        untouched_ratio = 1.0 - (float(np.count_nonzero(roi_diff)) / float(roi_diff.size))
+        self.assertGreater(
+            untouched_ratio,
+            0.85,
+            f"Xóa lan quá rộng trên nền sáng: chỉ giữ nguyên {untouched_ratio*100:.1f}% (yêu cầu > 85%)",
+        )
+
+        # 3. Độ chênh lệch màu trong vùng chữ phải giảm mạnh về sát màu nền sáng (235, 240, 245)
+        orig_err = float(np.mean(np.abs(dirty[char_mask > 0].astype(np.float32) - bright_bg[char_mask > 0].astype(np.float32))))
+        new_err = float(np.mean(np.abs(erased[char_mask > 0].astype(np.float32) - bright_bg[char_mask > 0].astype(np.float32))))
+        self.assertLess(
+            new_err,
+            orig_err * 0.25,
+            f"Chưa xóa sạch chữ trắng viền đen trên nền sáng (err trước={orig_err:.1f}, sau={new_err:.1f})",
+        )
+        self.assertLess(new_err, 20.0, f"Màu sau inpaint chưa tiệm cận nền sáng (new_err={new_err:.1f})")
+
+        # 4. Nền sáng có đường kẻ áo dài / cúc áo tối (không có phụ đề) vẫn giữ nguyên 100%
+        clean_bright_clothes = bright_bg.copy()
+        cv2.line(clean_bright_clothes, (100, 960), (620, 960), (45, 45, 45), 2)  # đường kẻ áo ngang dài
+        cv2.circle(clean_bright_clothes, (360, 1020), 6, (30, 30, 30), -1)      # cúc áo tròn đặc
+        out_clothes = SubtitleEraser.erase_frame(clean_bright_clothes, y_min_norm=y_min_norm, y_max_norm=y_max_norm)
+        self.assertTrue(
+            np.array_equal(out_clothes, clean_bright_clothes),
+            "Đường kẻ áo dài hoặc cúc áo tối trên nền sáng không được bị nhận nhầm thành phụ đề!",
+        )
+
     # ------------------------------------------------------------------
     # (b) Benchmark CPU throughput: video 15 phút (27,000 frames) < 5 phút (>= 90 FPS)
     # ------------------------------------------------------------------
     def test_c_subtitle_eraser_cpu_fps_benchmark(self):
         y_min_norm, y_max_norm = 0.72, 0.84
-        # Chuẩn bị bộ frame 720x1280 đại diện (50% có chữ động/tĩnh + 50% không chữ)
+        # Chuẩn bị bộ frame 720x1280 đại diện (nền tối + nền sáng có chữ + không chữ)
         frames = []
         for k in range(12):
-            base = _draw_textured_frame(720, 1280, phase=k)
+            if k % 3 == 0:
+                base = np.full((1280, 720, 3), (235, 240, 245), dtype=np.uint8)
+            else:
+                base = _draw_textured_frame(720, 1280, phase=k)
             if k % 2 == 0:
                 _draw_synthetic_cjk_subtitles(base, y_base=985, num_chars=9)
             frames.append(base)

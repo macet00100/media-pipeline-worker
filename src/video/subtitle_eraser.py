@@ -43,6 +43,9 @@ class SubtitleEraser:
 
     # Kernel pre-allocated để tránh cấp phát lặp lại trên hàng chục nghìn frame
     _K_TOPHAT = cv2.getStructuringElement(cv2.MORPH_RECT, (15, 15))
+    _K_BLACKHAT = cv2.getStructuringElement(cv2.MORPH_RECT, (9, 9))
+    _K_BRIGHT_ADJ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    _K_OUTLINE_CLOSE = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
     _K_DARK_HALO = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
     _K_CHAR_DILATE = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
     _K_CONNECT_X = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 1))
@@ -107,6 +110,85 @@ class SubtitleEraser:
         return mask_proc
 
     @classmethod
+    def _detect_dark_outline_on_bright_proc(
+        cls,
+        gray: np.ndarray,
+        s_ch: np.ndarray,
+        v_ch: np.ndarray,
+    ) -> np.ndarray:
+        """
+        Nhánh 2: Phát hiện phụ đề chữ trắng có viền tối nằm trên nền sáng
+        (áo blouse trắng, áo len kem, vest xanh nhạt, chăn trắng...).
+        - Dùng MORPH_BLACKHAT (9x9) kết hợp kiểm tra vùng kề sáng (V >= 175, S thấp).
+        - Lọc connected components theo tỷ lệ kích thước ký tự chuẩn (loại đường kẻ áo, cúc áo, cổ áo).
+        - Chạy MORPH_CLOSE (7x7) đóng kín phần ruột chữ trắng bên trong viền đen.
+        """
+        proc_h, proc_w = gray.shape[:2]
+        bright_bg_u8 = np.where((v_ch >= 175) & (s_ch <= 75), np.uint8(255), np.uint8(0))
+        if int(cv2.countNonZero(bright_bg_u8)) < 80:
+            return np.zeros((proc_h, proc_w), dtype=np.uint8)
+
+        blackhat = cv2.morphologyEx(gray, cv2.MORPH_BLACKHAT, cls._K_BLACKHAT)
+        dark_outline_cand = np.where((blackhat >= 32) & (gray <= 185), np.uint8(255), np.uint8(0))
+        if int(cv2.countNonZero(dark_outline_cand)) < 12:
+            return np.zeros((proc_h, proc_w), dtype=np.uint8)
+
+        near_bright = cv2.dilate(bright_bg_u8, cls._K_BRIGHT_ADJ, iterations=1)
+        outline_on_bright = cv2.bitwise_and(dark_outline_cand, near_bright)
+        if int(cv2.countNonZero(outline_on_bright)) < 12:
+            return np.zeros((proc_h, proc_w), dtype=np.uint8)
+
+        grouped = cv2.dilate(outline_on_bright, cls._K_CONNECT_X, iterations=1)
+        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(grouped, connectivity=8)
+        if num_labels <= 1:
+            return np.zeros((proc_h, proc_w), dtype=np.uint8)
+
+        min_h = max(5, int(round(proc_h * 0.09)))
+        max_h = max(min_h + 4, int(round(proc_h * 0.65)))
+        min_w = max(3, int(round(proc_h * 0.04)))
+        max_w = max(min_w + 8, int(round(proc_w * 0.35)))
+        min_area = max(12, int(round(proc_h * proc_h * 0.003)))
+        max_area = max(min_area + 24, int(round(proc_w * proc_h * 0.10)))
+
+        valid_ids = []
+        valid_bboxes = []
+        for idx in range(1, num_labels):
+            x, y, w, h, area = stats[idx]
+            if h < min_h or h > max_h:
+                continue
+            if w < min_w or w > max_w:
+                continue
+            if area < min_area or area > max_area:
+                continue
+            # Loại bỏ đường kẻ áo / viền cổ áo kéo dài theo phương ngang hoặc dọc
+            if w > h * 3.8 or h > w * 4.0:
+                continue
+            # Loại bỏ mảng tối đặc (cúc áo, đốm tối đặc) - viền chữ Hán có cấu trúc nét rỗng bên trong
+            fill_ratio = area / float(max(1, w * h))
+            if fill_ratio > 0.85:
+                continue
+            valid_ids.append(idx)
+            valid_bboxes.append((x, y, w, h, area, fill_ratio))
+
+        if not valid_ids:
+            return np.zeros((proc_h, proc_w), dtype=np.uint8)
+
+        if len(valid_ids) == 1:
+            _, _, _, bh, barea, bfill = valid_bboxes[0]
+            if bh < proc_h * 0.14 or barea < max(30, int(proc_h * proc_h * 0.010)) or bfill > 0.78:
+                return np.zeros((proc_h, proc_w), dtype=np.uint8)
+
+        valid_lookup = np.zeros(num_labels, dtype=np.uint8)
+        valid_lookup[valid_ids] = 255
+        outline_glyph_mask = cv2.bitwise_and(outline_on_bright, valid_lookup[labels])
+        if int(cv2.countNonZero(outline_glyph_mask)) < 12:
+            return np.zeros((proc_h, proc_w), dtype=np.uint8)
+
+        # Đóng kín phần ruột chữ trắng nằm bên trong viền đen
+        closed_mask = cv2.morphologyEx(outline_glyph_mask, cv2.MORPH_CLOSE, cls._K_OUTLINE_CLOSE)
+        return closed_mask
+
+    @classmethod
     def _detect_char_mask_proc(cls, proc_roi: np.ndarray) -> np.ndarray:
         """Phát hiện mask từng nét chữ ở độ phân giải tối ưu (`<= 440px` ngang)."""
         proc_h, proc_w = proc_roi.shape[:2]
@@ -125,8 +207,10 @@ class SubtitleEraser:
         if bright_pixels < 10:
             return np.zeros((proc_h, proc_w), dtype=np.uint8)
 
-        # 2. Lọc nét chữ thật bằng TOPHAT + loại bỏ vùng sáng phẳng lớn (áo trắng/tường sáng)
         gray = cv2.cvtColor(proc_roi, cv2.COLOR_BGR2GRAY)
+
+        # Nhánh 1: Chữ sáng trên nền tối (MORPH_TOPHAT)
+        branch1_mask = np.zeros((proc_h, proc_w), dtype=np.uint8)
         tophat = cv2.morphologyEx(gray, cv2.MORPH_TOPHAT, cls._K_TOPHAT)
         dark_u8 = np.where(gray <= 105, np.uint8(255), np.uint8(0))
 
@@ -134,80 +218,76 @@ class SubtitleEraser:
             bright_u8,
             np.where(tophat >= 42, np.uint8(255), np.uint8(0)),
         )
-        if int(cv2.countNonZero(stroke_cand)) < 8:
+        if int(cv2.countNonZero(stroke_cand)) >= 8:
+            # Chặn các mảng sáng đặc lớn (áo trắng, cửa sổ, nền trời) khỏi bị nhận nhầm mép thành chữ
+            n_b, lbl_b, stats_b, _ = cv2.connectedComponentsWithStats(bright_u8, connectivity=8)
+            if n_b > 1:
+                big_ids = []
+                for b_idx in range(1, n_b):
+                    _, _, bw, bh, barea = stats_b[b_idx]
+                    bfill = barea / float(max(1, bw * bh))
+                    if bw > proc_w * 0.14 and bh > proc_h * 0.38 and bfill > 0.65:
+                        big_ids.append(b_idx)
+                if big_ids:
+                    big_lookup = np.zeros(n_b, dtype=np.uint8)
+                    big_lookup[big_ids] = 255
+                    flat_mask = cv2.dilate(big_lookup[lbl_b], cls._K_CHAR_DILATE, iterations=1)
+                    stroke_cand = cv2.bitwise_and(stroke_cand, cv2.bitwise_not(flat_mask))
+
+        if int(cv2.countNonZero(stroke_cand)) >= 8:
+            # Kết nối nhẹ theo chiều ngang để các nét rời của chữ Hán gom thành component ổn định
+            grouped = cv2.dilate(stroke_cand, cls._K_CONNECT_X, iterations=1)
+            num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(grouped, connectivity=8)
+            if num_labels > 1:
+                min_h = max(4, int(round(proc_h * 0.075)))
+                max_h = max(min_h + 4, int(round(proc_h * 0.86)))
+                min_w = max(2, int(round(proc_h * 0.03)))
+                max_w = max(min_w + 8, int(round(proc_w * 0.42)))
+                min_area = max(8, int(round(proc_h * proc_h * 0.0022)))
+                max_area = max(min_area + 20, int(round(proc_w * proc_h * 0.14)))
+
+                valid_ids = []
+                valid_bboxes = []
+                for idx in range(1, num_labels):
+                    x, y, w, h, area = stats[idx]
+                    if h < min_h or h > max_h:
+                        continue
+                    if w < min_w or w > max_w:
+                        continue
+                    if area < min_area or area > max_area:
+                        continue
+                    # Loại bỏ các vệt ngang bẹt hoặc đường viền khung dài
+                    if w > h * 5.2 and h < proc_h * 0.12:
+                        continue
+                    # Mật độ đặc quá dày (> 0.90 ở component rất rộng) thường là mảng nền sáng chứ không phải chữ
+                    fill_ratio = area / float(max(1, w * h))
+                    if fill_ratio > 0.92 and w > proc_h * 0.60:
+                        continue
+                    valid_ids.append(idx)
+                    valid_bboxes.append((x, y, w, h, area))
+
+                if len(valid_ids) == 1:
+                    _, _, bw, bh, barea = valid_bboxes[0]
+                    if bh < proc_h * 0.14 or barea < max(24, int(proc_h * proc_h * 0.008)):
+                        valid_ids = []
+
+                if valid_ids:
+                    valid_lookup = np.zeros(num_labels, dtype=np.uint8)
+                    valid_lookup[valid_ids] = 255
+                    char_grouped_mask = valid_lookup[labels]
+                    core_glyph_mask = cv2.bitwise_and(stroke_cand, char_grouped_mask)
+                    if int(cv2.countNonZero(core_glyph_mask)) >= 8:
+                        # Gom viền đen bao quanh trực tiếp ký tự trắng/vàng để xóa sạch viền chữ
+                        text_dilated_tight = cv2.dilate(core_glyph_mask, cls._K_DARK_HALO, iterations=1)
+                        dark_outline = cv2.bitwise_and(dark_u8, text_dilated_tight)
+                        branch1_mask = cv2.bitwise_or(core_glyph_mask, dark_outline)
+
+        # Nhánh 2: Chữ trắng viền tối trên nền sáng (MORPH_BLACKHAT + MORPH_CLOSE)
+        branch2_mask = cls._detect_dark_outline_on_bright_proc(gray, s_ch, v_ch)
+
+        combined_glyph = cv2.bitwise_or(branch1_mask, branch2_mask)
+        if not np.any(combined_glyph):
             return np.zeros((proc_h, proc_w), dtype=np.uint8)
-
-        # Chặn các mảng sáng đặc lớn (áo trắng, cửa sổ, nền trời) khỏi bị nhận nhầm mép thành chữ
-        n_b, lbl_b, stats_b, _ = cv2.connectedComponentsWithStats(bright_u8, connectivity=8)
-        if n_b > 1:
-            big_ids = []
-            for b_idx in range(1, n_b):
-                _, _, bw, bh, barea = stats_b[b_idx]
-                bfill = barea / float(max(1, bw * bh))
-                if bw > proc_w * 0.14 and bh > proc_h * 0.38 and bfill > 0.65:
-                    big_ids.append(b_idx)
-            if big_ids:
-                big_lookup = np.zeros(n_b, dtype=np.uint8)
-                big_lookup[big_ids] = 255
-                flat_mask = cv2.dilate(big_lookup[lbl_b], cls._K_CHAR_DILATE, iterations=1)
-                stroke_cand = cv2.bitwise_and(stroke_cand, cv2.bitwise_not(flat_mask))
-                if int(cv2.countNonZero(stroke_cand)) < 8:
-                    return np.zeros((proc_h, proc_w), dtype=np.uint8)
-
-        # Kết nối nhẹ theo chiều ngang để các nét rời của chữ Hán gom thành component ổn định
-        grouped = cv2.dilate(stroke_cand, cls._K_CONNECT_X, iterations=1)
-        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(grouped, connectivity=8)
-        if num_labels <= 1:
-            return np.zeros((proc_h, proc_w), dtype=np.uint8)
-
-        min_h = max(4, int(round(proc_h * 0.075)))
-        max_h = max(min_h + 4, int(round(proc_h * 0.86)))
-        min_w = max(2, int(round(proc_h * 0.03)))
-        max_w = max(min_w + 8, int(round(proc_w * 0.42)))
-        min_area = max(8, int(round(proc_h * proc_h * 0.0022)))
-        max_area = max(min_area + 20, int(round(proc_w * proc_h * 0.14)))
-
-        valid_ids = []
-        valid_bboxes = []
-        for idx in range(1, num_labels):
-            x, y, w, h, area = stats[idx]
-            if h < min_h or h > max_h:
-                continue
-            if w < min_w or w > max_w:
-                continue
-            if area < min_area or area > max_area:
-                continue
-            # Loại bỏ các vệt ngang bẹt hoặc đường viền khung dài
-            if w > h * 5.2 and h < proc_h * 0.12:
-                continue
-            # Mật độ đặc quá dày (> 0.90 ở component rất rộng) thường là mảng nền sáng chứ không phải chữ
-            fill_ratio = area / float(max(1, w * h))
-            if fill_ratio > 0.92 and w > proc_h * 0.60:
-                continue
-            valid_ids.append(idx)
-            valid_bboxes.append((x, y, w, h, area))
-
-        if not valid_ids:
-            return np.zeros((proc_h, proc_w), dtype=np.uint8)
-
-        # Chống false positive đơn lẻ (1 đốm sáng nhỏ cô độc không tạo thành chữ)
-        if len(valid_ids) == 1:
-            _, _, bw, bh, barea = valid_bboxes[0]
-            if bh < proc_h * 0.14 or barea < max(24, int(proc_h * proc_h * 0.008)):
-                return np.zeros((proc_h, proc_w), dtype=np.uint8)
-
-        # Tạo mask chỉ giữ các nét chữ gốc thuộc component hợp lệ
-        valid_lookup = np.zeros(num_labels, dtype=np.uint8)
-        valid_lookup[valid_ids] = 255
-        char_grouped_mask = valid_lookup[labels]
-        core_glyph_mask = cv2.bitwise_and(stroke_cand, char_grouped_mask)
-        if int(cv2.countNonZero(core_glyph_mask)) < 8:
-            return np.zeros((proc_h, proc_w), dtype=np.uint8)
-
-        # Gom viền đen bao quanh trực tiếp ký tự trắng/vàng để xóa sạch viền chữ, tránh bóng ma
-        text_dilated_tight = cv2.dilate(core_glyph_mask, cls._K_DARK_HALO, iterations=1)
-        dark_outline = cv2.bitwise_and(dark_u8, text_dilated_tight)
-        combined_glyph = cv2.bitwise_or(core_glyph_mask, dark_outline)
 
         # Nở mask 3-4px bám sát quanh từng ký tự
         dilated_mask = cv2.dilate(combined_glyph, cls._K_CHAR_DILATE, iterations=1)
