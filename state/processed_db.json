@@ -24,7 +24,8 @@
     "lz_169633",
     "lz_169651",
     "lz_169648",
-    "lz_169646"
+    "lz_169646",
+    "lz_169645"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -481,6 +482,15 @@
       "coverage_percent": 89.2,
       "schedule_slot": "2026-12-08T11:30:00+07:00",
       "created_at": "2026-12-07T08:47:48.603702"
+    },
+    "lz_169645": {
+      "title": "Dã Tường Vi: Nở Rộ",
+      "raw_title": "野蔷薇：绽放",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/野蔷薇绽放_20261207_223523",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-08T17:30:00+07:00",
+      "created_at": "2026-12-08T00:02:27.524566"
     }
   },
   "completed": {
@@ -1167,9 +1177,39 @@
         "title": "Review Trọn Bộ Lật Bài Ngửa, Ta Chính Là Thần Tiên | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-07T08:47:48.600168"
+    },
+    "lz_169645": {
+      "title": "Review Trọn Bộ Dã Tường Vi Nở Rộ | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/野蔷薇绽放_20261207_223523",
+      "schedule_slot": "2026-12-08T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "EUvjI-oew6E",
+        "video_url": "https://www.youtube.com/watch?v=EUvjI-oew6E",
+        "publish_at_utc": "2026-12-08T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Dã Tường Vi Nở Rộ | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "4494906494097653",
+        "video_url": "https://www.facebook.com/watch/?v=4494906494097653",
+        "scheduled_publish_time": 1796725800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/野蔷薇绽放_20261207_223523/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Dã Tường Vi Nở Rộ | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-08T00:02:27.520100"
     }
   },
-  "last_updated": "2026-12-07T08:47:48.603720",
+  "last_updated": "2026-12-08T00:02:27.524588",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

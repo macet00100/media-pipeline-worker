@@ -397,6 +397,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-08 17:30": {
+      "slot_key": "2026-12-08 17:30",
+      "slot_vn": "2026-12-08T17:30:00+07:00",
+      "publish_at_utc": "2026-12-08T10:30:00Z",
+      "scheduled_publish_timestamp": 1796725800,
+      "golden_hour": "17:30",
+      "date": "2026-12-08",
+      "video_id": "lz_169645",
+      "title": "Review Trọn Bộ Dã Tường Vi Nở Rộ | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/野蔷薇绽放_20261207_223523",
+      "allocated_at": "2026-12-08T06:49:05.858647+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -789,7 +804,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-08 17:30",
+      "slot_vn": "2026-12-08T17:30:00+07:00",
+      "publish_at_utc": "2026-12-08T10:30:00Z",
+      "scheduled_publish_timestamp": 1796725800,
+      "golden_hour": "17:30",
+      "date": "2026-12-08",
+      "video_id": "lz_169645",
+      "title": "Review Trọn Bộ Dã Tường Vi Nở Rộ | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/野蔷薇绽放_20261207_223523",
+      "allocated_at": "2026-12-08T06:49:05.858647+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-07T15:33:39.444282+07:00"
+  "last_updated": "2026-12-08T06:49:05.859158+07:00"
 }
