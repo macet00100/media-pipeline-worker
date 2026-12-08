@@ -1445,7 +1445,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261205/17056_5f7e6c2c/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-07T22:35:14.950869"
     },
     {
@@ -1472,7 +1472,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261205/17053_48b3dcf8/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-07T22:35:14.950869"
     },
     {
@@ -1499,10 +1499,10 @@
       "m3u8_groups": [
         "https://lzv34.com/20261205/17055_db827801/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-07T22:35:14.950869"
     }
   ],
   "total_items": 48,
-  "last_updated": "2026-12-08T00:02:27.526571"
+  "last_updated": "2026-12-08T05:47:05.684322"
 }
