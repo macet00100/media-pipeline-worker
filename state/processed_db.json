@@ -293,6 +293,26 @@
       "title": "五灵根废柴，靠量子计算机修仙",
       "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
       "failed_at": "2026-12-08T04:03:15.596480"
+    },
+    "ff_100703": {
+      "title": "诸神黄昏",
+      "reason": "Tải tập #3 thất bại từ: https://super.ffzy-online6.com/20261204/47275_c83672b4/index.m3u8",
+      "failed_at": "2026-12-08T07:31:47.664062"
+    },
+    "lz_170085": {
+      "title": "风云再起之破晓追凶",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-08T07:32:07.731962"
+    },
+    "lz_170084": {
+      "title": "前门照相馆",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-08T07:32:37.782138"
+    },
+    "ff_100761": {
+      "title": "凤鸣天京",
+      "reason": "Tải tập #9 thất bại từ: https://svip.feifei-play.com/20261208/48547_69d1b01b/index.m3u8",
+      "failed_at": "2026-12-08T08:22:04.043867"
     }
   },
   "pending_review": {
@@ -1259,7 +1279,7 @@
       "completed_at": "2026-12-08T05:47:05.678908"
     }
   },
-  "last_updated": "2026-12-08T05:47:05.682640",
+  "last_updated": "2026-12-08T08:22:04.043901",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
