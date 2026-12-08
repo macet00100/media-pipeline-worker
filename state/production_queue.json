@@ -1601,8 +1601,89 @@
       ],
       "status": "failed",
       "queued_at": "2026-12-08T07:13:43.742254"
+    },
+    {
+      "id": "lz_170079",
+      "vod_id": "170079",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "全家皆顶流，唯我真学霸",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261207-1/307d6ece2e80bf106c9a2fff6a683418.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261205/17054_5ce2f790/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-08T22:11:00.839411"
+    },
+    {
+      "id": "lz_170078",
+      "vod_id": "170078",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "通透掌家不藏锋，夫妻同心护亲缘2",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261207-1/06f6e675b677a8a8f7a7400ba332afc5.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261205/17052_1bc66157/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-08T22:11:00.839411"
+    },
+    {
+      "id": "lz_170077",
+      "vod_id": "170077",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "大山走出来的绝代枭雄",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261207-1/fada2eaddde0507e7be9eaf70f332dbf.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261205/17051_018bba0f/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-08T22:11:00.839411"
     }
   ],
-  "total_items": 51,
-  "last_updated": "2026-12-08T08:22:04.045692"
+  "total_items": 54,
+  "last_updated": "2026-12-08T23:44:39.713078"
 }

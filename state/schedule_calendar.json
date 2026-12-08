@@ -427,6 +427,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-09 17:30": {
+      "slot_key": "2026-12-09 17:30",
+      "slot_vn": "2026-12-09T17:30:00+07:00",
+      "publish_at_utc": "2026-12-09T10:30:00Z",
+      "scheduled_publish_timestamp": 1796812200,
+      "golden_hour": "17:30",
+      "date": "2026-12-09",
+      "video_id": "lz_170079",
+      "title": "Review Trọn Bộ Cả Nhà Đều Là Đỉnh Lưu, Chỉ Mình Tôi Là Học Bá | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/全家皆顶流唯我真学霸_20261208_221109",
+      "allocated_at": "2026-12-09T06:31:08.888841+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -849,7 +864,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-09 17:30",
+      "slot_vn": "2026-12-09T17:30:00+07:00",
+      "publish_at_utc": "2026-12-09T10:30:00Z",
+      "scheduled_publish_timestamp": 1796812200,
+      "golden_hour": "17:30",
+      "date": "2026-12-09",
+      "video_id": "lz_170079",
+      "title": "Review Trọn Bộ Cả Nhà Đều Là Đỉnh Lưu, Chỉ Mình Tôi Là Học Bá | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/全家皆顶流唯我真学霸_20261208_221109",
+      "allocated_at": "2026-12-09T06:31:08.888841+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-08T12:34:46.663875+07:00"
+  "last_updated": "2026-12-09T06:31:08.895507+07:00"
 }
