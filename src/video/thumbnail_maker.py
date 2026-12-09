@@ -4,9 +4,12 @@ import unicodedata
 import subprocess
 from pathlib import Path
 from typing import Optional, Tuple, List, Dict, Any
+import cv2
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from config.settings import Settings, ASSETS_DIR
 from src.intelligence.gemini_client import GeminiClient
+from src.video.subtitle_eraser import SubtitleEraser
 
 class ThumbnailMaker:
     """
@@ -751,6 +754,376 @@ class ThumbnailMaker:
         print(f"[ThumbnailMaker] ✅ Xuất Thumbnail dọc chuẩn 9:16 (3 tầng cọ sơn): {output_path}")
         return output_path
 
+    _FACE_CASCADE: Optional[Any] = None
+    _FACE_CASCADE_LOADED: bool = False
+
+    @classmethod
+    def _get_face_cascade(cls) -> Optional[Any]:
+        """Tải Haar Cascade phát hiện khuôn mặt (cache 1 lần, an toàn nếu thiếu file)."""
+        if cls._FACE_CASCADE_LOADED:
+            return cls._FACE_CASCADE
+        cls._FACE_CASCADE_LOADED = True
+        try:
+            xml_path = os.path.join(cv2.data.haarcascades, "haarcascade_frontalface_default.xml")
+            if os.path.exists(xml_path):
+                cas = cv2.CascadeClassifier(xml_path)
+                if not cas.empty():
+                    cls._FACE_CASCADE = cas
+        except Exception:
+            cls._FACE_CASCADE = None
+        return cls._FACE_CASCADE
+
+    @classmethod
+    def _detect_primary_face(cls, frame_bgr: np.ndarray) -> Optional[Tuple[int, int, int, int]]:
+        """Tìm khuôn mặt lớn/rõ nhất trong khung hình BGR, trả về (x, y, w, h) hoặc None."""
+        cas = cls._get_face_cascade()
+        if cas is None or frame_bgr is None or frame_bgr.size == 0:
+            return None
+        try:
+            h, w = frame_bgr.shape[:2]
+            scale = min(1.0, 360.0 / float(max(1, w)))
+            small = cv2.resize(frame_bgr, (max(32, int(w * scale)), max(32, int(h * scale))), interpolation=cv2.INTER_AREA)
+            gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
+            faces = cas.detectMultiScale(gray, scaleFactor=1.15, minNeighbors=4, minSize=(24, 24))
+            if len(faces) == 0:
+                return None
+            # Ưu tiên mặt lớn nhất và nằm ở nửa trên khung hình
+            best = max(faces, key=lambda f: f[2] * f[3])
+            inv = 1.0 / scale
+            return (int(best[0] * inv), int(best[1] * inv), int(best[2] * inv), int(best[3] * inv))
+        except Exception:
+            return None
+
+    @classmethod
+    def _probe_video_geometry(cls, video_path: str) -> Tuple[int, int, float]:
+        """Trả về (width, height, duration_sec) của video gốc."""
+        w, h, dur = 0, 0, 0.0
+        try:
+            cap = cv2.VideoCapture(video_path)
+            if cap.isOpened():
+                w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
+                h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+                fps = float(cap.get(cv2.CAP_PROP_FPS) or 30.0)
+                fc = float(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0.0)
+                if fps > 0 and fc > 0:
+                    dur = fc / fps
+            cap.release()
+        except Exception:
+            pass
+        if w <= 0 or h <= 0 or dur <= 0:
+            try:
+                res = subprocess.run(
+                    [
+                        "ffprobe", "-v", "error", "-select_streams", "v:0",
+                        "-show_entries", "stream=width,height:format=duration",
+                        "-of", "default=noprint_wrappers=1:nokey=1", video_path,
+                    ],
+                    capture_output=True, text=True, timeout=10,
+                )
+                lines = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
+                if len(lines) >= 2:
+                    w = w or int(float(lines[0]))
+                    h = h or int(float(lines[1]))
+                if len(lines) >= 3:
+                    dur = dur or float(lines[2])
+            except Exception:
+                pass
+        return (w or 720, h or 1280, dur or 60.0)
+
+    @staticmethod
+    def _compute_hsv_hist(frame_bgr: np.ndarray) -> np.ndarray:
+        hsv = cv2.cvtColor(cv2.resize(frame_bgr, (160, 160), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2HSV)
+        hist = cv2.calcHist([hsv], [0, 1], None, [16, 16], [0, 180, 0, 256])
+        cv2.normalize(hist, hist)
+        return hist
+
+    @classmethod
+    def _score_candidate_frame(cls, frame_bgr: np.ndarray) -> Tuple[float, Optional[Tuple[int, int, int, int]]]:
+        """Chấm điểm 1 khung hình theo độ nét (Laplacian), sáng/tương phản và khuôn mặt."""
+        gray = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
+        mean_l = float(np.mean(gray))
+        std_l = float(np.std(gray))
+        lap_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+
+        # Phạt mạnh khung quá tối (< 35) hoặc cháy sáng (> 225)
+        if mean_l < 35.0 or mean_l > 225.0:
+            bright_score = 0.1
+        else:
+            bright_score = max(0.2, 1.0 - abs(mean_l - 125.0) / 110.0)
+
+        sharp_score = min(1.0, lap_var / 350.0)
+        contrast_score = min(1.0, std_l / 65.0)
+        face_box = cls._detect_primary_face(frame_bgr)
+        face_bonus = 0.45 if face_box is not None else 0.0
+
+        total = sharp_score * 0.40 + bright_score * 0.30 + contrast_score * 0.30 + face_bonus
+        return total, face_box
+
+    @classmethod
+    def select_three_highlight_frames(
+        cls,
+        video_path: str,
+        skip_ranges: Optional[List[Dict[str, Any]]] = None,
+        samples_per_segment: int = 4,
+    ) -> List[Dict[str, Any]]:
+        """
+        Chọn 3 khung hình nổi bật tách biệt từ video gốc (0% sub Việt):
+        - Khung 1 (Trái): 10% - 30% thời lượng
+        - Khung 2 (Giữa - điểm nhấn chính): 40% - 65% thời lượng
+        - Khung 3 (Phải - cao trào): 72% - 90% thời lượng
+        Kiểm tra độ nét, sáng/tương phản, khuôn mặt và độ khác biệt histogram giữa 3 khung.
+        """
+        _, _, duration = cls._probe_video_geometry(video_path)
+        segments = [(0.10, 0.30), (0.40, 0.65), (0.72, 0.90)]
+
+        skip_intervals = []
+        for s in (skip_ranges or []):
+            skip_intervals.append((float(s.get("start_sec", s.get("start", 0.0))), float(s.get("end_sec", s.get("end", 0.0)))))
+
+        cap = cv2.VideoCapture(video_path)
+        if not cap.isOpened():
+            raise RuntimeError(f"Không thể mở video nguồn để trích 3 khung hình: {video_path}")
+
+        selected: List[Dict[str, Any]] = []
+        selected_hists: List[np.ndarray] = []
+
+        try:
+            for seg_idx, (r_start, r_end) in enumerate(segments):
+                t_lo = duration * r_start
+                t_hi = duration * r_end
+                step = (t_hi - t_lo) / float(max(1, samples_per_segment - 1)) if samples_per_segment > 1 else 0.0
+                timestamps = [t_lo + i * step for i in range(max(1, samples_per_segment))]
+
+                candidates = []
+                for ts in timestamps:
+                    in_skip = any((st - 0.5) <= ts <= (en + 0.5) for st, en in skip_intervals)
+                    cap.set(cv2.CAP_PROP_POS_MSEC, max(0.0, ts) * 1000.0)
+                    ret, frame = cap.read()
+                    if not ret or frame is None or frame.size == 0:
+                        continue
+                    score, face_box = cls._score_candidate_frame(frame)
+                    if in_skip:
+                        score *= 0.4
+                    hist = cls._compute_hsv_hist(frame)
+                    candidates.append({
+                        "frame": frame,
+                        "timestamp": round(ts, 2),
+                        "score": score,
+                        "face_box": face_box,
+                        "hist": hist,
+                        "segment_index": seg_idx,
+                    })
+
+                if not candidates:
+                    # Fallback đọc frame đầu nếu seek lỗi
+                    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                    ret, frame = cap.read()
+                    if ret and frame is not None:
+                        candidates.append({
+                            "frame": frame,
+                            "timestamp": 0.0,
+                            "score": 0.1,
+                            "face_box": None,
+                            "hist": cls._compute_hsv_hist(frame),
+                            "segment_index": seg_idx,
+                        })
+
+                if not candidates:
+                    continue
+
+                # Chọn ứng viên có điểm cao nhất mà không bị trùng góc quay (histogram correlation <= 0.90)
+                best_cand = None
+                best_adj_score = -999.0
+                for cand in candidates:
+                    max_corr = 0.0
+                    for prev_h in selected_hists:
+                        corr = float(cv2.compareHist(cand["hist"], prev_h, cv2.HISTCMP_CORREL))
+                        if corr > max_corr:
+                            max_corr = corr
+                    adj = cand["score"] - (0.65 if max_corr > 0.90 else 0.0)
+                    if adj > best_adj_score:
+                        best_adj_score = adj
+                        best_cand = cand
+
+                if best_cand is not None:
+                    selected.append(best_cand)
+                    selected_hists.append(best_cand["hist"])
+        finally:
+            cap.release()
+
+        # Đảm bảo luôn đủ 3 khung (nếu video quá ngắn)
+        while selected and len(selected) < 3:
+            selected.append(dict(selected[-1]))
+        return selected[:3]
+
+    @classmethod
+    def _smart_crop_to_panel(
+        cls,
+        frame_bgr: np.ndarray,
+        panel_w: int = 424,
+        panel_h: int = 720,
+        face_box: Optional[Tuple[int, int, int, int]] = None,
+    ) -> Image.Image:
+        """
+        Crop/scale khung hình dọc về kích thước panel (424x720) kiểu face-aware:
+        ưu tiên giữ phần đầu & mặt nhân vật ở 1/3 trên, không cắt mất trán.
+        """
+        src_h, src_w = frame_bgr.shape[:2]
+        scale = max(panel_w / float(max(1, src_w)), panel_h / float(max(1, src_h)))
+        new_w = max(panel_w, int(round(src_w * scale)))
+        new_h = max(panel_h, int(round(src_h * scale)))
+        resized = cv2.resize(frame_bgr, (new_w, new_h), interpolation=cv2.INTER_LANCZOS4)
+
+        if face_box is not None:
+            fx, fy, fw, fh = face_box
+            face_cx = (fx + fw * 0.5) * scale
+            face_top = fy * scale
+            crop_x = int(round(face_cx - panel_w * 0.5))
+            # Đặt đỉnh đầu/trán cách mép trên khoảng 16% chiều cao panel
+            crop_y = int(round(face_top - panel_h * 0.16))
+        else:
+            crop_x = (new_w - panel_w) // 2
+            crop_y = int(round((new_h - panel_h) * 0.25))
+
+        crop_x = max(0, min(new_w - panel_w, crop_x))
+        crop_y = max(0, min(new_h - panel_h, crop_y))
+        cropped = resized[crop_y:crop_y + panel_h, crop_x:crop_x + panel_w]
+        rgb = cv2.cvtColor(cropped, cv2.COLOR_BGR2RGB)
+        return Image.fromarray(rgb)
+
+    @classmethod
+    def render_triptych_youtube_thumbnail(
+        cls,
+        panel_frames: List[Dict[str, Any]],
+        catchy_title: str,
+        output_path: str,
+        layers: Optional[Dict[str, str]] = None,
+        sub_detection: Optional[Dict[str, Any]] = None,
+    ) -> str:
+        """
+        Ghép bố cục 3 cột tỷ lệ 16:9 (1280x720) cho YouTube từ 3 khung hình dọc gốc:
+        - Xóa sạch sub Trung trên từng khung qua `SubtitleEraser` nếu `sub_detection['has_sub'] == True`.
+        - Mỗi ô 424x720 + 2 đường viền ngăn cách 4px sắc nét (424*3 + 4*2 = 1280px).
+        - Dải gradient tối mượt ở nửa dưới để 3 dòng tiêu đề nổi bật mà không che mặt nhân vật ở 1/3 trên.
+        - Xuất JPEG chất lượng cao dung lượng < 2MB.
+        """
+        target_w, target_h = 1280, 720
+        panel_w, divider_w = 424, 4  # 424 * 3 + 4 * 2 = 1280
+        has_sub = bool((sub_detection or {}).get("has_sub", False))
+        y_min_norm = (sub_detection or {}).get("y_min_norm")
+        y_max_norm = (sub_detection or {}).get("y_max_norm")
+
+        canvas = Image.new("RGBA", (target_w, target_h), (18, 18, 22, 255))
+        draw_bg = ImageDraw.Draw(canvas)
+
+        for idx in range(3):
+            item = panel_frames[min(idx, len(panel_frames) - 1)]
+            frame_bgr = item["frame"]
+            if has_sub and y_min_norm is not None and y_max_norm is not None:
+                frame_bgr = SubtitleEraser.erase_frame(
+                    frame_bgr,
+                    y_min_norm=y_min_norm,
+                    y_max_norm=y_max_norm,
+                    copy_on_modify=True,
+                )
+            panel_img = cls._smart_crop_to_panel(
+                frame_bgr,
+                panel_w=panel_w,
+                panel_h=target_h,
+                face_box=item.get("face_box"),
+            ).convert("RGBA")
+            x_pos = idx * (panel_w + divider_w)
+            canvas.paste(panel_img, (x_pos, 0))
+            if idx < 2:
+                div_x = x_pos + panel_w
+                draw_bg.rectangle([div_x, 0, div_x + divider_w - 1, target_h], fill=(245, 245, 245, 255))
+
+        # Dải gradient tối nhẹ nửa dưới (y=48%..100%) để nổi bật chữ tiêu đề mà không che mặt nhân vật ở 1/3 trên
+        grad = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
+        grad_arr = np.zeros((target_h, target_w, 4), dtype=np.uint8)
+        g_start = int(target_h * 0.48)
+        ramp = np.linspace(0.0, 1.0, target_h - g_start)
+        alpha_vals = (np.power(ramp, 1.35) * 215.0).astype(np.uint8)
+        grad_arr[g_start:, :, 3] = alpha_vals[:, None]
+        grad = Image.fromarray(grad_arr, mode="RGBA")
+        canvas = Image.alpha_composite(canvas, grad)
+
+        # Vẽ 3 dòng chữ tiêu đề Thumbnail (từ SEOGenerator) ở vùng dưới
+        if not layers:
+            layers = cls.parse_layers_from_title(catchy_title)
+        l1_text = layers.get("line1_red_brush", "TRỌN BỘ FULL").upper().strip()
+        l2_text = layers.get("line2_big_yellow", "VẢ MẶT").upper().strip()
+        l3_text = layers.get("line3_yellow_block", "CẢ NHÀ QUỲ XIN!").upper().strip()
+
+        font_path = cls.get_display_font_path()
+        draw = ImageDraw.Draw(canvas)
+        max_text_w = 1120
+
+        def _fit_font(txt: str, start_sz: int, min_sz: int) -> Tuple[ImageFont.FreeTypeFont, Tuple[int, int, int, int]]:
+            sz = start_sz
+            f = ImageFont.truetype(font_path, sz)
+            bb = f.getbbox(txt)
+            while (bb[2] - bb[0]) > max_text_w and sz > min_sz:
+                sz -= 2
+                f = ImageFont.truetype(font_path, sz)
+                bb = f.getbbox(txt)
+            return f, bb
+
+        # Dòng 1: Banner đỏ chữ trắng
+        f1, bb1 = _fit_font(l1_text, 44, 26)
+        w1, h1 = bb1[2] - bb1[0], bb1[3] - bb1[1]
+        pad_x1, pad_y1 = 28, 12
+        bx1 = (target_w - (w1 + pad_x1 * 2)) // 2
+        by1 = 425
+        draw.rounded_rectangle(
+            [bx1, by1, bx1 + w1 + pad_x1 * 2, by1 + h1 + pad_y1 * 2],
+            radius=10,
+            fill=(210, 22, 32, 238),
+            outline=(255, 220, 90, 255),
+            width=3,
+        )
+        draw.text((bx1 + pad_x1 - bb1[0], by1 + pad_y1 - bb1[1] - 2), l1_text, font=f1, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0, 255))
+
+        # Dòng 2: Chữ vàng lớn viền đen dày
+        f2, bb2 = _fit_font(l2_text, 74, 38)
+        w2, h2 = bb2[2] - bb2[0], bb2[3] - bb2[1]
+        tx2 = (target_w - w2) // 2 - bb2[0]
+        ty2 = by1 + h1 + pad_y1 * 2 + 12
+        draw.text((tx2, ty2 - bb2[1]), l2_text, font=f2, fill=(255, 230, 0, 255), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+
+        # Dòng 3: Chữ trắng/vàng nổi bật đáy
+        f3, bb3 = _fit_font(l3_text, 54, 30)
+        w3, h3 = bb3[2] - bb3[0], bb3[3] - bb3[1]
+        tx3 = (target_w - w3) // 2 - bb3[0]
+        ty3 = min(target_h - h3 - 26, ty2 + h2 + 16)
+        draw.text((tx3, ty3 - bb3[1]), l3_text, font=f3, fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
+
+        # Huy hiệu FULL (góc trên phải) & Avatar kênh (góc trên trái)
+        badge_full_path = str(ASSETS_DIR / "thumb_kit" / "badge_full.png")
+        if os.path.exists(badge_full_path):
+            badge = Image.open(badge_full_path).convert("RGBA").resize((190, 88), Image.Resampling.LANCZOS)
+            canvas.paste(badge, (target_w - 190 - 24, 22), badge)
+
+        avatar_path = str(ASSETS_DIR / "avatar.png")
+        if os.path.exists(avatar_path):
+            av = Image.open(avatar_path).convert("RGBA").resize((84, 84), Image.Resampling.LANCZOS)
+            av_mask = Image.new("L", (84, 84), 0)
+            ImageDraw.Draw(av_mask).ellipse((0, 0, 84, 84), fill=255)
+            av_circ = Image.new("RGBA", (84, 84), (0, 0, 0, 0))
+            av_circ.paste(av, (0, 0), av_mask)
+            ImageDraw.Draw(av_circ).ellipse((2, 2, 81, 81), outline=(255, 215, 0, 255), width=3)
+            canvas.paste(av_circ, (24, 22), av_circ)
+
+        os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
+        out_rgb = canvas.convert("RGB")
+        for q in (93, 88, 82, 75):
+            out_rgb.save(output_path, "JPEG", quality=q, optimize=True)
+            if os.path.getsize(output_path) < 1_950_000:
+                break
+
+        print(f"[ThumbnailMaker] ✅ Xuất Thumbnail YouTube 3-cột 16:9 (1280x720) cho phim dọc: {output_path}")
+        return output_path
+
     @classmethod
     def generate_thumbnails(
         cls,
@@ -762,10 +1135,20 @@ class ThumbnailMaker:
         skip_ranges: Optional[List[Dict[str, Any]]] = None,
         story_bible: Optional[Dict[str, Any]] = None,
         layers: Optional[Dict[str, str]] = None,
-        raw_video_path: Optional[str] = None
+        raw_video_path: Optional[str] = None,
+        sub_detection: Optional[Dict[str, Any]] = None,
     ) -> Tuple[str, str]:
-        """Tạo trọn bộ 2 phiên bản Thumbnail chất lượng cao từ video gốc sạch."""
+        """
+        Tạo trọn bộ 2 phiên bản Thumbnail chất lượng cao từ video gốc sạch:
+        - Phim ngang (`width >= height`): giữ nguyên 100% logic cũ cho cả 2 bản.
+        - Phim dọc (`height > width`):
+          + Facebook (`output_vertical_path`): giữ nguyên thumbnail dọc 720x1280.
+          + YouTube (`output_horizontal_path`): ghép 3 khung hình nổi bật từ phim gốc (đã xóa sub Trung qua SubtitleEraser) thành bố cục 3 cột 16:9 (1280x720).
+        """
         clean_source = cls.resolve_clean_video_source(video_path, raw_video_path=raw_video_path)
+        src_w, src_h, _ = cls._probe_video_geometry(clean_source)
+        is_vertical_source = src_h > src_w
+
         best_frame_path, face_cx_ratio = cls.select_best_frame_with_ai(
             clean_source,
             tmp_dir,
@@ -773,7 +1156,7 @@ class ThumbnailMaker:
             story_bible=story_bible
         )
 
-        # Chỉ cân chỉnh sáng/nét nhẹ trên khung hình gốc sạch rồi mới vẽ chữ 3 tầng
+        # 1. Thumbnail Dọc 720x1280 (Facebook Reels / Shorts) - giữ nguyên
         bg_v = cls.prepare_clean_background(
             source_frame_path=best_frame_path,
             target_w=720,
@@ -781,15 +1164,6 @@ class ThumbnailMaker:
             face_cx_ratio=face_cx_ratio,
             scale=2
         )
-        bg_h = cls.prepare_clean_background(
-            source_frame_path=best_frame_path,
-            target_w=1280,
-            target_h=720,
-            face_cx_ratio=face_cx_ratio,
-            scale=2
-        )
-
-        # 1. Thumbnail Dọc (Shorts/TikTok) với Face-Centered Crop & 3 Tầng Vệt Cọ
         cls.render_vertical_thumbnail(
             best_frame_path,
             catchy_title,
@@ -799,15 +1173,35 @@ class ThumbnailMaker:
             bg_image=bg_v
         )
 
-        # 2. Thumbnail Ngang (YouTube) với Bố cục Điện ảnh Split 16:9 & 3 Tầng Vệt Cọ
-        cls.render_horizontal_thumbnail(
-            best_frame_path,
-            catchy_title,
-            output_horizontal_path,
-            face_cx_ratio=face_cx_ratio,
-            layers=layers,
-            bg_image=bg_h
-        )
+        # 2. Thumbnail Ngang 1280x720 (YouTube)
+        if is_vertical_source:
+            three_frames = cls.select_three_highlight_frames(
+                clean_source,
+                skip_ranges=skip_ranges,
+            )
+            cls.render_triptych_youtube_thumbnail(
+                panel_frames=three_frames,
+                catchy_title=catchy_title,
+                output_path=output_horizontal_path,
+                layers=layers,
+                sub_detection=sub_detection,
+            )
+        else:
+            bg_h = cls.prepare_clean_background(
+                source_frame_path=best_frame_path,
+                target_w=1280,
+                target_h=720,
+                face_cx_ratio=face_cx_ratio,
+                scale=2
+            )
+            cls.render_horizontal_thumbnail(
+                best_frame_path,
+                catchy_title,
+                output_horizontal_path,
+                face_cx_ratio=face_cx_ratio,
+                layers=layers,
+                bg_image=bg_h
+            )
 
         # 3. Ghi metadata text thumbnail nếu thư mục chưa có (phục vụ QA Gate đối chiếu trực tiếp)
         out_dir = Path(output_vertical_path).parent

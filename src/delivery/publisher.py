@@ -872,7 +872,9 @@ class Publisher:
         package_dir: Union[str, Path],
         custom_scheduler: Optional[VideoScheduler] = None,
         force_publish: bool = False,
-        video_id: Optional[str] = None
+        video_id: Optional[str] = None,
+        yt_thumbnail_path: Optional[str] = None,
+        fb_thumbnail_path: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Đăng tải gói video chuẩn Gói Xét Duyệt 3 phần:
@@ -921,30 +923,36 @@ class Publisher:
         is_vertical = v_h > v_w
 
         # Tìm thumbnail phù hợp theo từng nền tảng:
-        # YouTube: Luôn ưu tiên thumbnail ngang 16:9 cho chuẩn videos.insert
-        thumb_yt_candidates = [
+        # YouTube: Ưu tiên yt_thumbnail_path truyền riêng (16:9 1280x720), sau đó thumbnail_horizontal.jpg
+        thumb_yt_candidates = []
+        if yt_thumbnail_path:
+            thumb_yt_candidates.append(Path(yt_thumbnail_path))
+        thumb_yt_candidates.extend([
             pkg_dir / "thumbnail_horizontal.jpg",
             pkg_dir / "thumbnail_song_thu_horizontal.jpg",
             pkg_dir / "thumbnail_tieu_thu_horizontal.jpg",
             pkg_dir / "thumbnail.jpg"
-        ]
+        ])
         thumb_file_yt = next((c for c in thumb_yt_candidates if c.exists()), None)
 
-        # Facebook: Video DỌC (Reels) BẮT BUỘC dùng thumbnail DỌC (9:16, e.g. 720x1280). Video NGANG dùng ngang 16:9.
+        # Facebook: Ưu tiên fb_thumbnail_path truyền riêng (9:16 720x1280 cho Reels dọc)
+        thumb_fb_candidates = []
+        if fb_thumbnail_path:
+            thumb_fb_candidates.append(Path(fb_thumbnail_path))
         if is_vertical:
-            thumb_fb_candidates = [
+            thumb_fb_candidates.extend([
                 pkg_dir / "thumbnail.jpg",
                 pkg_dir / "thumbnail_vertical.jpg",
                 pkg_dir / "thumbnail_song_thu_vertical.jpg",
                 pkg_dir / "thumbnail_tieu_thu_vertical.jpg"
-            ]
+            ])
         else:
-            thumb_fb_candidates = [
+            thumb_fb_candidates.extend([
                 pkg_dir / "thumbnail_horizontal.jpg",
                 pkg_dir / "thumbnail_song_thu_horizontal.jpg",
                 pkg_dir / "thumbnail_tieu_thu_horizontal.jpg",
                 pkg_dir / "thumbnail.jpg"
-            ]
+            ])
         thumb_file_fb = next((c for c in thumb_fb_candidates if c.exists()), None)
 
         # Đọc SEO metadata
@@ -1173,7 +1181,9 @@ class Publisher:
         package_dir: Optional[str] = None,
         video_id: Optional[str] = None,
         from_time: Optional[datetime] = None,
-        custom_scheduler: Optional[VideoScheduler] = None
+        custom_scheduler: Optional[VideoScheduler] = None,
+        yt_thumbnail_path: Optional[str] = None,
+        fb_thumbnail_path: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Giao diện gọi tương thích hoàn toàn với main.py và PublisherStub.
@@ -1192,12 +1202,16 @@ class Publisher:
                 package_dir=package_dir,
                 video_id=video_id,
                 from_time=from_time,
-                custom_scheduler=custom_scheduler
+                custom_scheduler=custom_scheduler,
+                yt_thumbnail_path=yt_thumbnail_path,
+                fb_thumbnail_path=fb_thumbnail_path,
             )
 
         # Khi AUTO_PUBLISH bật -> Chạy qua Cổng QA Gate và publish
         return cls.publish_package(
             package_dir=pkg_d,
             custom_scheduler=custom_scheduler,
-            video_id=video_id
+            video_id=video_id,
+            yt_thumbnail_path=yt_thumbnail_path,
+            fb_thumbnail_path=fb_thumbnail_path,
         )

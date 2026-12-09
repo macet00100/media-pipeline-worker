@@ -705,8 +705,11 @@ def process_drama_voice_driven(
                 "rolling_summary": story_bible.rolling_summary,
                 "genre": genre
             },
-            layers=seo_data.get("thumbnail_layers")
+            layers=seo_data.get("thumbnail_layers"),
+            sub_detection=movie_sub_detection,
         )
+        yt_thumbnail_path = thumb_h if os.path.exists(thumb_h) else thumb_v
+        fb_thumbnail_path = thumb_v if os.path.exists(thumb_v) else thumb_h
 
         # Lưu story_bible.json vào package_dir kèm thể loại genre
         with open(package_dir / "story_bible.json", "w", encoding="utf-8") as f:
@@ -761,7 +764,9 @@ def process_drama_voice_driven(
             video_path=final_video_path,
             title=seo_data["title"],
             description=seo_data["description"],
-            thumbnail_path=thumb_v,
+            thumbnail_path=fb_thumbnail_path,
+            yt_thumbnail_path=yt_thumbnail_path,
+            fb_thumbnail_path=fb_thumbnail_path,
             package_dir=str(package_dir),
             video_id=movie_id
         )
