@@ -27,7 +27,8 @@
     "lz_169646",
     "lz_169645",
     "lz_170080",
-    "lz_170079"
+    "lz_170079",
+    "lz_170078"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -541,6 +542,15 @@
       "coverage_percent": 89.2,
       "schedule_slot": "2026-12-09T17:30:00+07:00",
       "created_at": "2026-12-08T23:44:39.711354"
+    },
+    "lz_170078": {
+      "title": "Gia Tộc Hào Môn: Nàng Dâu Thông Tuệ",
+      "raw_title": "通透掌家不藏锋，夫妻同心护亲缘2",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/通透掌家不藏锋夫妻同心护亲缘2_20261209_041524",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-09T20:30:00+07:00",
+      "created_at": "2026-12-09T05:55:21.948472"
     }
   },
   "completed": {
@@ -1317,9 +1327,39 @@
         "title": "Review Trọn Bộ Cả Nhà Đều Là Đỉnh Lưu, Chỉ Mình Tôi Là Học Bá | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-08T23:44:39.707456"
+    },
+    "lz_170078": {
+      "title": "Review Trọn Bộ Gia Tộc Hào Môn Nàng Dâu Thông Tuệ | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/通透掌家不藏锋夫妻同心护亲缘2_20261209_041524",
+      "schedule_slot": "2026-12-09T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "o7bjsm2J4ZM",
+        "video_url": "https://www.youtube.com/watch?v=o7bjsm2J4ZM",
+        "publish_at_utc": "2026-12-09T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Gia Tộc Hào Môn Nàng Dâu Thông Tuệ | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1927144632063725",
+        "video_url": "https://www.facebook.com/watch/?v=1927144632063725",
+        "scheduled_publish_time": 1796823000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/通透掌家不藏锋夫妻同心护亲缘2_20261209_041524/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Gia Tộc Hào Môn Nàng Dâu Thông Tuệ | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-09T05:55:21.944257"
     }
   },
-  "last_updated": "2026-12-08T23:44:39.711372",
+  "last_updated": "2026-12-09T05:55:21.948491",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
