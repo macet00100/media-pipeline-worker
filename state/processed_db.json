@@ -28,7 +28,8 @@
     "lz_169645",
     "lz_170080",
     "lz_170079",
-    "lz_170078"
+    "lz_170078",
+    "lz_170369"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -315,6 +316,11 @@
       "title": "凤鸣天京",
       "reason": "Tải tập #9 thất bại từ: https://svip.feifei-play.com/20261208/48547_69d1b01b/index.m3u8",
       "failed_at": "2026-12-08T08:22:04.043867"
+    },
+    "lz_170077": {
+      "title": "大山走出来的绝代枭雄",
+      "reason": "Tải tập #1 thất bại từ: https://lzv34.com/20261205/17051_018bba0f/index.m3u8",
+      "failed_at": "2026-12-09T07:38:11.886004"
     }
   },
   "pending_review": {
@@ -551,6 +557,15 @@
       "coverage_percent": 89.2,
       "schedule_slot": "2026-12-09T20:30:00+07:00",
       "created_at": "2026-12-09T05:55:21.948472"
+    },
+    "lz_170369": {
+      "title": "Chị Gái Là Sát Thủ Đáng Sợ",
+      "raw_title": "别惹她，她姐是绝世狠人",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹她她姐是绝世狠人_20261209_073834",
+      "qa_passed": true,
+      "coverage_percent": 88.9,
+      "schedule_slot": "2026-12-10T11:30:00+07:00",
+      "created_at": "2026-12-09T08:23:23.510734"
     }
   },
   "completed": {
@@ -1357,9 +1372,39 @@
         "title": "Review Trọn Bộ Gia Tộc Hào Môn Nàng Dâu Thông Tuệ | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-09T05:55:21.944257"
+    },
+    "lz_170369": {
+      "title": "Review Trọn Bộ Chị Gái Là Sát Thủ Đáng Sợ | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹她她姐是绝世狠人_20261209_073834",
+      "schedule_slot": "2026-12-10T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "7VM2svXE8YM",
+        "video_url": "https://www.youtube.com/watch?v=7VM2svXE8YM",
+        "publish_at_utc": "2026-12-10T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Chị Gái Là Sát Thủ Đáng Sợ | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2490491728023304",
+        "video_url": "https://www.facebook.com/watch/?v=2490491728023304",
+        "scheduled_publish_time": 1796877000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹她她姐是绝世狠人_20261209_073834/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Chị Gái Là Sát Thủ Đáng Sợ | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-09T08:23:23.507263"
     }
   },
-  "last_updated": "2026-12-09T05:55:21.948491",
+  "last_updated": "2026-12-09T08:23:23.510758",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

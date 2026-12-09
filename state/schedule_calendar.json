@@ -457,6 +457,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-10 11:30": {
+      "slot_key": "2026-12-10 11:30",
+      "slot_vn": "2026-12-10T11:30:00+07:00",
+      "publish_at_utc": "2026-12-10T04:30:00Z",
+      "scheduled_publish_timestamp": 1796877000,
+      "golden_hour": "11:30",
+      "date": "2026-12-10",
+      "video_id": "lz_170369",
+      "title": "Review Trọn Bộ Chị Gái Là Sát Thủ Đáng Sợ | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹她她姐是绝世狠人_20261209_073834",
+      "allocated_at": "2026-12-09T15:11:30.800314+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -909,7 +924,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-10 11:30",
+      "slot_vn": "2026-12-10T11:30:00+07:00",
+      "publish_at_utc": "2026-12-10T04:30:00Z",
+      "scheduled_publish_timestamp": 1796877000,
+      "golden_hour": "11:30",
+      "date": "2026-12-10",
+      "video_id": "lz_170369",
+      "title": "Review Trọn Bộ Chị Gái Là Sát Thủ Đáng Sợ | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹她她姐是绝世狠人_20261209_073834",
+      "allocated_at": "2026-12-09T15:11:30.800314+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-09T12:42:33.135004+07:00"
+  "last_updated": "2026-12-09T15:11:30.801134+07:00"
 }
