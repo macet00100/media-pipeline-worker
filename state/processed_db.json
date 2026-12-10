@@ -32,7 +32,8 @@
     "lz_170369",
     "lz_170370",
     "lz_170368",
-    "lz_170367"
+    "lz_170367",
+    "lz_170356"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -334,6 +335,16 @@
       "title": "清醒抉择之科研天才转身逐梦",
       "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
       "failed_at": "2026-12-09T22:45:01.862036"
+    },
+    "lz_170361": {
+      "title": "携子同行，她拆穿骗局迎来新人生",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-10T22:02:47.490545"
+    },
+    "lz_170357": {
+      "title": "雨夜入局，她从利刃到执棋人",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-10T22:03:04.802256"
     }
   },
   "pending_review": {
@@ -606,6 +617,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-11T11:30:00+07:00",
       "created_at": "2026-12-10T08:54:38.201135"
+    },
+    "lz_170356": {
+      "title": "Đứa Con Lưu Lạc",
+      "raw_title": "我不吃你们那套",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我不吃你们那套_20261210_220322",
+      "qa_passed": true,
+      "coverage_percent": 88.8,
+      "schedule_slot": "2026-12-11T17:30:00+07:00",
+      "created_at": "2026-12-10T23:08:58.189368"
     }
   },
   "completed": {
@@ -1532,9 +1552,39 @@
         "title": "Review Trọn Bộ Huyền Thiên Quy Phàm Trần | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-10T08:54:38.195924"
+    },
+    "lz_170356": {
+      "title": "Review Trọn Bộ Đứa Con Lưu Lạc | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我不吃你们那套_20261210_220322",
+      "schedule_slot": "2026-12-11T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "Xy7tGzatpvs",
+        "video_url": "https://www.youtube.com/watch?v=Xy7tGzatpvs",
+        "publish_at_utc": "2026-12-11T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Đứa Con Lưu Lạc | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2002809380695068",
+        "video_url": "https://www.facebook.com/watch/?v=2002809380695068",
+        "scheduled_publish_time": 1796985000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我不吃你们那套_20261210_220322/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Đứa Con Lưu Lạc | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-10T23:08:58.183661"
     }
   },
-  "last_updated": "2026-12-10T08:54:38.201157",
+  "last_updated": "2026-12-10T23:08:58.189394",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

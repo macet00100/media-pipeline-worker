@@ -517,6 +517,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-11 17:30": {
+      "slot_key": "2026-12-11 17:30",
+      "slot_vn": "2026-12-11T17:30:00+07:00",
+      "publish_at_utc": "2026-12-11T10:30:00Z",
+      "scheduled_publish_timestamp": 1796985000,
+      "golden_hour": "17:30",
+      "date": "2026-12-11",
+      "video_id": "lz_170356",
+      "title": "Review Trọn Bộ Đứa Con Lưu Lạc | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我不吃你们那套_20261210_220322",
+      "allocated_at": "2026-12-11T05:57:41.992111+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1029,7 +1044,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-11 17:30",
+      "slot_vn": "2026-12-11T17:30:00+07:00",
+      "publish_at_utc": "2026-12-11T10:30:00Z",
+      "scheduled_publish_timestamp": 1796985000,
+      "golden_hour": "17:30",
+      "date": "2026-12-11",
+      "video_id": "lz_170356",
+      "title": "Review Trọn Bộ Đứa Con Lưu Lạc | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我不吃你们那套_20261210_220322",
+      "allocated_at": "2026-12-11T05:57:41.992111+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-10T15:41:33.244341+07:00"
+  "last_updated": "2026-12-11T05:57:41.993042+07:00"
 }
