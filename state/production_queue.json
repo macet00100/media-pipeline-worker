@@ -1815,7 +1815,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261207/17288_b857ed3e/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-09T22:14:17.305930"
     },
     {
@@ -1844,8 +1844,89 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-09T22:14:17.305930"
+    },
+    {
+      "id": "lz_170361",
+      "vod_id": "170361",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "携子同行，她拆穿骗局迎来新人生",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261209-1/38be7a344a87f710df43a715910bffcf.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261207/17281_e548e7de/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-10T04:14:06.832762"
+    },
+    {
+      "id": "lz_170357",
+      "vod_id": "170357",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "雨夜入局，她从利刃到执棋人",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261209-1/c3b7882d17f95be6239e3bf497be58d5.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261207/17276_6fd95a0f/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-10T04:14:06.832762"
+    },
+    {
+      "id": "lz_170356",
+      "vod_id": "170356",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "我不吃你们那套",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261118.com/upload/vod/20261209-1/f544cc56d72df4f7973fb9526479acaa.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261207/17277_c0e2026f/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-10T04:14:06.832762"
     }
   ],
-  "total_items": 60,
-  "last_updated": "2026-12-09T23:40:49.995442"
+  "total_items": 63,
+  "last_updated": "2026-12-10T05:58:37.401426"
 }

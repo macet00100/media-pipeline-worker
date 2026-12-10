@@ -487,6 +487,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-10 20:30": {
+      "slot_key": "2026-12-10 20:30",
+      "slot_vn": "2026-12-10T20:30:00+07:00",
+      "publish_at_utc": "2026-12-10T13:30:00Z",
+      "scheduled_publish_timestamp": 1796909400,
+      "golden_hour": "20:30",
+      "date": "2026-12-10",
+      "video_id": "lz_170368",
+      "title": "Review Trọn Bộ Theo Đuổi Ánh Sáng, Cùng Con Gái Hướng Về Ngày Mai Tươi Sáng | Full Từ Đầu Đến K",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/七零逐光携女奔赴暖日子_20261210_041415",
+      "allocated_at": "2026-12-10T12:44:23.172220+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -969,7 +984,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-10 20:30",
+      "slot_vn": "2026-12-10T20:30:00+07:00",
+      "publish_at_utc": "2026-12-10T13:30:00Z",
+      "scheduled_publish_timestamp": 1796909400,
+      "golden_hour": "20:30",
+      "date": "2026-12-10",
+      "video_id": "lz_170368",
+      "title": "Review Trọn Bộ Theo Đuổi Ánh Sáng, Cùng Con Gái Hướng Về Ngày Mai Tươi Sáng | Full Từ Đầu Đến K",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/七零逐光携女奔赴暖日子_20261210_041415",
+      "allocated_at": "2026-12-10T12:44:23.172220+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-10T06:30:27.838645+07:00"
+  "last_updated": "2026-12-10T12:44:23.179628+07:00"
 }

@@ -30,7 +30,8 @@
     "lz_170079",
     "lz_170078",
     "lz_170369",
-    "lz_170370"
+    "lz_170370",
+    "lz_170368"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -586,6 +587,15 @@
       "coverage_percent": 88.7,
       "schedule_slot": "2026-12-10T17:30:00+07:00",
       "created_at": "2026-12-09T23:40:49.993516"
+    },
+    "lz_170368": {
+      "title": "Theo Đuổi Ánh Sáng, Cùng Con Gái Hướng Về Ngày Mai Tươi Sáng",
+      "raw_title": "七零逐光，携女奔赴暖日子",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/七零逐光携女奔赴暖日子_20261210_041415",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-10T20:30:00+07:00",
+      "created_at": "2026-12-10T05:58:37.398995"
     }
   },
   "completed": {
@@ -1452,9 +1462,39 @@
         "title": "Review Trọn Bộ Ẩn Danh Quân Nhân | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-09T23:40:49.989311"
+    },
+    "lz_170368": {
+      "title": "Review Trọn Bộ Theo Đuổi Ánh Sáng, Cùng Con Gái Hướng Về Ngày Mai Tươi Sáng | Full Từ Đầu Đến K",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/七零逐光携女奔赴暖日子_20261210_041415",
+      "schedule_slot": "2026-12-10T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "iaXQsBd3w_E",
+        "video_url": "https://www.youtube.com/watch?v=iaXQsBd3w_E",
+        "publish_at_utc": "2026-12-10T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Theo Đuổi Ánh Sáng, Cùng Con Gái Hướng Về Ngày Mai Tươi Sáng | Full Từ Đầu Đến K"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1705505357618940",
+        "video_url": "https://www.facebook.com/watch/?v=1705505357618940",
+        "scheduled_publish_time": 1796909400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/七零逐光携女奔赴暖日子_20261210_041415/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Theo Đuổi Ánh Sáng, Cùng Con Gái Hướng Về Ngày Mai Tươi Sáng | Full Từ Đầu Đến K"
+      },
+      "completed_at": "2026-12-10T05:58:37.393536"
     }
   },
-  "last_updated": "2026-12-09T23:40:49.993534",
+  "last_updated": "2026-12-10T05:58:37.399017",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
