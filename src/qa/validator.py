@@ -816,9 +816,12 @@ class QualityValidator:
         report["checks"]["no_dead_silence"] = silence_ok
         report["metrics"]["max_silence_duration_sec"] = max_silence
 
-        # 5. Kiểm tra Thương hiệu 'Cool Mèo Phim'
+        # 5. Kiểm tra Thương hiệu 'Cool Mèo Phim' (cho phép nhận diện qua kịch bản hoặc SEO metadata khi bỏ câu chào 00:00)
         full_script = " ".join([s.get("script", "") for s in aligned_segments])
-        has_brand = bool(re.search(r"Cool\s*Mèo\s*Phim|@CoolMeoPhim", full_script, re.IGNORECASE))
+        brand_corpus = full_script
+        if seo_data:
+            brand_corpus += " " + str(seo_data.get("description", "")) + " " + " ".join(seo_data.get("tags", []) if isinstance(seo_data.get("tags"), list) else [])
+        has_brand = bool(re.search(r"Cool\s*Mèo\s*Phim|@CoolMeoPhim|CoolMeoPhim", brand_corpus, re.IGNORECASE))
         report["checks"]["brand_cool_meo_phim_included"] = has_brand
 
         # 6. Kiểm tra từ khóa cờ bạc / tên kênh lạ từ blacklist

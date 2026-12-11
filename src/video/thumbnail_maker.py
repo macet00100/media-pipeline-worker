@@ -1038,26 +1038,32 @@ class ThumbnailMaker:
                 div_x = x_pos + panel_w
                 draw_bg.rectangle([div_x, 0, div_x + divider_w - 1, target_h], fill=(245, 245, 245, 255))
 
-        # Dải gradient tối nhẹ nửa dưới (y=48%..100%) để nổi bật chữ tiêu đề mà không che mặt nhân vật ở 1/3 trên
-        grad = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
+        # Dải gradient tối mượt nửa dưới (y=46%..100%) để 2 dòng chữ lớn nổi bật mà không che mặt ở 1/3 trên
         grad_arr = np.zeros((target_h, target_w, 4), dtype=np.uint8)
-        g_start = int(target_h * 0.48)
+        g_start = int(target_h * 0.46)
         ramp = np.linspace(0.0, 1.0, target_h - g_start)
-        alpha_vals = (np.power(ramp, 1.35) * 215.0).astype(np.uint8)
+        alpha_vals = (np.power(ramp, 1.30) * 225.0).astype(np.uint8)
         grad_arr[g_start:, :, 3] = alpha_vals[:, None]
         grad = Image.fromarray(grad_arr, mode="RGBA")
         canvas = Image.alpha_composite(canvas, grad)
 
-        # Vẽ 3 dòng chữ tiêu đề Thumbnail (từ SEOGenerator) ở vùng dưới
+        # Rút gọn tối đa 2 dòng ngắn cực đại (tăng cỡ chữ 1.5x-1.8x, chừa trống góc dưới phải x > 1050, y > 610)
         if not layers:
             layers = cls.parse_layers_from_title(catchy_title)
-        l1_text = layers.get("line1_red_brush", "TRỌN BỘ FULL").upper().strip()
-        l2_text = layers.get("line2_big_yellow", "VẢ MẶT").upper().strip()
-        l3_text = layers.get("line3_yellow_block", "CẢ NHÀ QUỲ XIN!").upper().strip()
+        raw_l1 = (layers.get("line2_big_yellow") or layers.get("line1_red_brush") or catchy_title or "CÚ LẬT CỰC GẮT").upper().strip()
+        raw_l2 = (layers.get("line3_yellow_block") or "CẢ NHÀ QUỲ XIN!").upper().strip()
+        l1_words = raw_l1.split()
+        l2_words = raw_l2.split()
+        l1_text = " ".join(l1_words[:4]) if len(l1_words) > 4 else raw_l1
+        l2_text = " ".join(l2_words[:5]) if len(l2_words) > 5 else raw_l2
 
         font_path = cls.get_display_font_path()
         draw = ImageDraw.Draw(canvas)
-        max_text_w = 1120
+        # Vùng an toàn lệch trái nhẹ: x trong [36..1020] -> tuyệt đối chừa trống góc dưới phải (x > 1050, y > 610)
+        safe_x_left = 36
+        safe_x_right = 1020
+        max_text_w = safe_x_right - safe_x_left
+        safe_center_x = (safe_x_left + safe_x_right) // 2
 
         def _fit_font(txt: str, start_sz: int, min_sz: int) -> Tuple[ImageFont.FreeTypeFont, Tuple[int, int, int, int]]:
             sz = start_sz
@@ -1069,34 +1075,22 @@ class ThumbnailMaker:
                 bb = f.getbbox(txt)
             return f, bb
 
-        # Dòng 1: Banner đỏ chữ trắng
-        f1, bb1 = _fit_font(l1_text, 44, 26)
+        # Dòng 1: Vàng rực cực đại (116px, gấp ~1.6x cũ) + viền đen dày + đổ bóng mạnh
+        f1, bb1 = _fit_font(l1_text, 116, 66)
         w1, h1 = bb1[2] - bb1[0], bb1[3] - bb1[1]
-        pad_x1, pad_y1 = 28, 12
-        bx1 = (target_w - (w1 + pad_x1 * 2)) // 2
-        by1 = 425
-        draw.rounded_rectangle(
-            [bx1, by1, bx1 + w1 + pad_x1 * 2, by1 + h1 + pad_y1 * 2],
-            radius=10,
-            fill=(210, 22, 32, 238),
-            outline=(255, 220, 90, 255),
-            width=3,
-        )
-        draw.text((bx1 + pad_x1 - bb1[0], by1 + pad_y1 - bb1[1] - 2), l1_text, font=f1, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0, 255))
+        tx1 = max(safe_x_left, safe_center_x - w1 // 2) - bb1[0]
+        ty1 = 435
+        # Đổ bóng sâu
+        draw.text((tx1 + 7, ty1 - bb1[1] + 7), l1_text, font=f1, fill=(0, 0, 0, 225), stroke_width=10, stroke_fill=(0, 0, 0, 225))
+        draw.text((tx1, ty1 - bb1[1]), l1_text, font=f1, fill=(255, 230, 0, 255), stroke_width=10, stroke_fill=(0, 0, 0, 255))
 
-        # Dòng 2: Chữ vàng lớn viền đen dày
-        f2, bb2 = _fit_font(l2_text, 74, 38)
+        # Dòng 2: Trắng sắc nét cực đại (88px) + viền đen dày + đổ bóng mạnh, nằm gọn trong [36..1020]
+        f2, bb2 = _fit_font(l2_text, 88, 50)
         w2, h2 = bb2[2] - bb2[0], bb2[3] - bb2[1]
-        tx2 = (target_w - w2) // 2 - bb2[0]
-        ty2 = by1 + h1 + pad_y1 * 2 + 12
-        draw.text((tx2, ty2 - bb2[1]), l2_text, font=f2, fill=(255, 230, 0, 255), stroke_width=6, stroke_fill=(0, 0, 0, 255))
-
-        # Dòng 3: Chữ trắng/vàng nổi bật đáy
-        f3, bb3 = _fit_font(l3_text, 54, 30)
-        w3, h3 = bb3[2] - bb3[0], bb3[3] - bb3[1]
-        tx3 = (target_w - w3) // 2 - bb3[0]
-        ty3 = min(target_h - h3 - 26, ty2 + h2 + 16)
-        draw.text((tx3, ty3 - bb3[1]), l3_text, font=f3, fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(0, 0, 0, 255))
+        tx2 = max(safe_x_left, safe_center_x - w2 // 2) - bb2[0]
+        ty2 = min(target_h - h2 - 30, ty1 + h1 + 24)
+        draw.text((tx2 + 6, ty2 - bb2[1] + 6), l2_text, font=f2, fill=(0, 0, 0, 225), stroke_width=8, stroke_fill=(0, 0, 0, 225))
+        draw.text((tx2, ty2 - bb2[1]), l2_text, font=f2, fill=(255, 255, 255, 255), stroke_width=8, stroke_fill=(0, 0, 0, 255))
 
         # Huy hiệu FULL (góc trên phải) & Avatar kênh (góc trên trái)
         badge_full_path = str(ASSETS_DIR / "thumb_kit" / "badge_full.png")

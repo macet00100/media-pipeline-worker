@@ -635,6 +635,15 @@ def process_drama_voice_driven(
         if not stitch_ok or not os.path.exists(final_video_path):
             raise RuntimeError("Ghép nối trọn bộ final_review.mp4 thất bại.")
 
+        # Xuất thêm clip Hook ngắn 45-55s (short_hook.mp4) kéo phễu YouTube Shorts / Facebook Reels
+        short_hook_path = None
+        if Settings.EXPORT_SHORT_HOOK_CLIP:
+            short_hook_path = VoiceDrivenEditor.export_short_hook_clip(
+                final_video_path=final_video_path,
+                output_short_path=str(package_dir / "short_hook.mp4"),
+                target_duration_sec=50.0,
+            )
+
         # Gộp toàn bộ file ASS subtitles thành 1 file duy nhất từ 00:00 đến hết phim
         pkg_ass_path = str(package_dir / "subtitles.ass")
         ep_durs = [VoiceDrivenEditor.probe_video(f)["duration"] for f in rendered_ep_files]

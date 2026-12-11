@@ -1545,3 +1545,59 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         os.replace(movie_body_path, output_video_path)
         print(f"[VoiceDrivenEditor] Hoàn tất render thân phim (không outro): {output_video_path}")
         return True
+
+    @classmethod
+    def export_short_hook_clip(
+        cls,
+        final_video_path: str,
+        output_short_path: str,
+        target_duration_sec: float = 50.0,
+        min_sec: float = 45.0,
+        max_sec: float = 55.0,
+    ) -> Optional[str]:
+        """
+        Tự động cắt 1 clip Hook ngắn 45-55 giây từ đoạn mở đầu kịch tính nhất của final_review.mp4
+        (đã có sẵn giọng đọc + phụ đề Việt + logo) để đăng kéo traffic YouTube Shorts / Facebook Reels.
+        """
+        if not Settings.EXPORT_SHORT_HOOK_CLIP:
+            return None
+        if not final_video_path or not os.path.exists(final_video_path):
+            return None
+
+        src_dur = float(cls.probe_video(final_video_path).get("duration") or 0.0)
+        if src_dur <= 1.0:
+            return None
+
+        clamped_target = max(min_sec, min(max_sec, float(target_duration_sec)))
+        clip_dur = round(min(src_dur, clamped_target), 2)
+        os.makedirs(os.path.dirname(os.path.abspath(output_short_path)), exist_ok=True)
+
+        # Thử stream copy siêu tốc trước
+        cmd_copy = [
+            "ffmpeg", "-nostdin", "-y",
+            "-ss", "0",
+            "-i", final_video_path,
+            "-t", f"{clip_dur:.2f}",
+            "-c", "copy",
+            "-movflags", "+faststart",
+            output_short_path,
+        ]
+        res = subprocess.run(cmd_copy, capture_output=True, text=True, timeout=120)
+        if res.returncode != 0 or not os.path.exists(output_short_path) or os.path.getsize(output_short_path) < 10000:
+            cmd_reenc = [
+                "ffmpeg", "-nostdin", "-y",
+                "-ss", "0",
+                "-i", final_video_path,
+                "-t", f"{clip_dur:.2f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "192k",
+                "-movflags", "+faststart",
+                output_short_path,
+            ]
+            res2 = subprocess.run(cmd_reenc, capture_output=True, text=True, timeout=300)
+            if res2.returncode != 0 or not os.path.exists(output_short_path):
+                print(f"[VoiceDrivenEditor] ⚠️ Không thể xuất short_hook.mp4: {res2.stderr[-200:]}")
+                return None
+
+        print(f"[VoiceDrivenEditor] 🎬 Đã xuất clip Hook ngắn ({clip_dur:.1f}s) cho Shorts/Reels: {output_short_path}")
+        return output_short_path

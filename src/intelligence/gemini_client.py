@@ -368,8 +368,9 @@ class GeminiClient:
         continuity_section = ""
         if is_first_part:
             flow_instruction = (
-                "- LỜI MỞ ĐẦU THƯƠNG HIỆU: Vì đây là phần mở đầu của video Review Trọn Bộ, ở đầu phân đoạn 1 BẮT BUỘC có lời chào: "
-                "'Chào mừng quý khán giả đến với Cool Mèo Phim.'"
+                "- MỞ ĐẦU HOOK 5-7 GIÂY (CẤM CHÀO KÊNH Ở 00:00): TUYỆT ĐỐI KHÔNG chào hỏi kiểu 'Chào mừng quý khán giả đến với kênh Mèo Phim / Cool Mèo Phim'.\n"
+                "  BẮT BUỘC mở đầu ngay giây 00:00 (phân đoạn 1) bằng 1-2 câu HOOK gây tò mò/sốc nhất của bộ phim (dài khoảng 15-25 từ, đọc trong 5-7 giây), "
+                "sau đó chuyển mượt ngay vào diễn biến mở đầu phim."
             )
         else:
             continuity_block = cls.build_continuity_prompt_block(
@@ -391,9 +392,8 @@ class GeminiClient:
             )
         else:
             ending_instruction = (
-                "- CẤM TUYỆT ĐỐI CÂU KẾT LỬNG / NGẮT MẠCH: TUYỆT ĐỐI CẤM các câu ngắt mạch như 'Hãy cùng theo dõi diễn biến tiếp theo của bộ phim', "
-                "'tập sau sẽ rõ', 'chuyện gì sẽ xảy ra tiếp theo hãy cùng đón xem'. "
-                "Vì toàn bộ các phần sẽ được ghép nối liền mạch thành 1 video duy nhất, câu cuối của phần này PHẢI dẫn thẳng tự nhiên sang diễn biến tiếp theo!"
+                "- CÂU DẪN TÒ MÒ (CLIFFHANGER) CUỐI CHƯƠNG: TUYỆT ĐỐI CẤM các câu ngắt mạch kiểu 'Hãy cùng theo dõi diễn biến tiếp theo', 'tập sau sẽ rõ'. "
+                "Thay vào đó, câu cuối chương này PHẢI là một câu dẫn gợi tò mò kịch tính (cliffhanger tự nhiên) nối thẳng mượt mà sang biến cố ở chương kế tiếp!"
             )
 
         return f"""
@@ -427,7 +427,7 @@ HÃY XEM KỸ TỪNG GIÂY CỦA VIDEO, NGHE THOẠI TIẾNG TRUNG VÀ ĐỌC PH
    {budget_instruction}
    {flow_instruction}
    {ending_instruction}
-   - Mỗi phân đoạn review khoảng 35 đến 50 từ tiếng Việt, kể chi tiết diễn biến, lời thoại kịch tính, hành động và cảm xúc nhân vật trong từng phân cảnh cụ thể.
+   - PHONG CÁCH KỂ CHUYỆN CUỐN HÚT: Viết câu văn ngắn gọn, sắc nét, giàu nhịp điệu cao trào thay vì tóm tắt đều đều kiểu văn bản. Mỗi phân đoạn review khoảng 35 đến 50 từ tiếng Việt, kể sống động hành động, xung đột, lời thoại đắt giá và cú lật cảm xúc.
    - BẮT BUỘC KHỚP CẢNH 1-1: Mỗi phân đoạn phải có `source_clip_ranges` là khoảng thời gian [start, end] trong video gốc của chính cảnh đó. CẤM TUYỆT ĐỐI lấy hình ảnh rơi vào đoạn Ending Credits ({ending_hint:.1f}s đến {v_dur:.1f}s) hoặc đoạn Title Cards!
    - Lời đọc 100% bằng Tiếng Việt chuẩn ngữ pháp, xưng hô ngôi thứ ba, KHÔNG chứa chữ Hán, KHÔNG lặp câu vô nghĩa. CẤM TUYỆT ĐỐI lỗi lặp tên nhân vật với chính mình trong cùng câu (như 'Lâm Long và Lâm Long...', 'Lâm Long tiết lộ với Lâm Long...').
    - CHUẨN PHÁT THANH TRUYỀN HÌNH: Dùng câu văn giàu cảm xúc, đúng ngữ pháp. Tránh dùng các từ nhạy cảm dễ bị hệ thống giọng đọc chặn như 'kết thúc cuộc đời', 'đâm nát', 'chém giết' (thay bằng 'qua đời', 'va chạm mạnh', 'hư hỏng nặng', 'nguy cấp').

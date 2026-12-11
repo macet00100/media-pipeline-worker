@@ -379,6 +379,62 @@ class SEOGenerator:
         }
 
     @classmethod
+    def _sanitize_hook_title(cls, raw_candidate: str) -> str:
+        """Loại bỏ triệt để khuôn rập 'Review Trọn Bộ' và '| Full Từ Đầu Đến Kết' khỏi tiêu đề."""
+        t = ReviewWriter.clean_text_for_vietnamese(raw_candidate or "")
+        t = re.sub(r"^\s*review\s*trọn\s*bộ\s*[:\-–—|]*\s*", "", t, flags=re.IGNORECASE)
+        t = re.sub(r"\s*\|?\s*full\s*từ\s*đầu\s*đến\s*kết\s*$", "", t, flags=re.IGNORECASE)
+        t = re.sub(r"[\"'`]+", "", t).strip(" |-–—")
+        if len(t) > 78:
+            # Cắt gọn tại ranh giới từ để không cụt chữ
+            cut = t[:78].rsplit(" ", 1)[0].rstrip(",;:-–—")
+            t = cut if len(cut) >= 40 else t[:78].strip()
+        return t.strip()
+
+    @classmethod
+    def generate_hook_title(
+        cls,
+        clean_title: str,
+        rolling_summary: str = "",
+        script_corpus: str = "",
+        genre: str = "",
+    ) -> str:
+        """
+        Sinh tiêu đề dạng Hook tình huống / nghịch lý / cú lật cao trào (55-78 ký tự).
+        TUYỆT ĐỐI CẤM mở đầu bằng 'Review Trọn Bộ' và CẤM đuôi '| Full Từ Đầu Đến Kết'.
+        """
+        context_snippet = (rolling_summary or script_corpus or clean_title)[:600].strip()
+        prompt = (
+            "Bạn là chuyên gia tối ưu CTR YouTube cho kênh kể chuyện phim.\n"
+            f"Tên phim tham khảo: '{clean_title}' | Thể loại: '{genre or 'drama'}'\n"
+            f"Nội dung chính: {context_snippet}\n\n"
+            "Hãy viết ĐÚNG 1 TIÊU ĐỀ tiếng Việt dạng HOOK tình huống / nghịch lý / cú lật cao trào:\n"
+            "- Độ dài BẮT BUỘC từ 55 đến 78 ký tự.\n"
+            "- CẤM TUYỆT ĐỐI mở đầu bằng 'Review Trọn Bộ' hoặc 'Review Phim'.\n"
+            "- CẤM TUYỆT ĐỐI kết thúc bằng '| Full Từ Đầu Đến Kết' hay 'Full Tập'.\n"
+            "- Xoay vòng cấu trúc tự nhiên (tương phản thân phận, hành động gây sốc, bí mật phơi bày), không cần nhét nguyên tên phim nếu không gây tò mò.\n"
+            "- Chỉ trả về duy nhất 1 dòng tiêu đề, không ngoặc kép, không giải thích."
+        )
+        try:
+            client, model_name = GeminiClient.get_client_and_model()
+            resp = client.models.generate_content(model=model_name, contents=prompt)
+            cand = cls._sanitize_hook_title((resp.text or "").splitlines()[0])
+            if 35 <= len(cand) <= 82 and not re.search(r"review\s*trọn\s*bộ|full\s*từ\s*đầu\s*đến\s*kết", cand, re.IGNORECASE):
+                return cand
+        except Exception:
+            pass
+
+        # Fallback đa dạng theo cấu trúc Hook (không rập khuôn, không dính cụm cấm)
+        templates = [
+            f"Bị coi thường tận đáy, cú lật thân phận khiến cả nhà sững sờ: {clean_title}",
+            f"Sự thật chấn động đằng sau màn phản bội khiến kẻ ác trả giá đắt - {clean_title}",
+            f"Tưởng là quân cờ yếu thế, không ngờ màn phản công lại gắt đến vậy ({clean_title})",
+            f"Bí mật giấu kín nhiều năm bất ngờ bị phơi bày giữa bữa tiệc: {clean_title}",
+        ]
+        idx = sum(ord(ch) for ch in clean_title) % len(templates)
+        return cls._sanitize_hook_title(templates[idx])
+
+    @classmethod
     def generate_seo_package(
         cls,
         raw_title: str,
@@ -388,7 +444,7 @@ class SEOGenerator:
         script_corpus: str = "",
         genre: str = ""
     ) -> Dict[str, Any]:
-        """Tạo trọn bộ thông tin SEO hoàn chỉnh sẵn sàng copy (Thống nhất theo Genre và Script)."""
+        """Tạo trọn bộ thông tin SEO hoàn chỉnh (Hook title 55-78 ký tự + Mô tả mở bằng 2 câu Hook riêng phim)."""
         # Ưu tiên tiêu đề tiếng Việt đã dịch chuẩn, xóa sạch các hậu tố tập/phần (ví dụ: - Tập 1)
         clean_title = vietnamese_title.strip() if vietnamese_title else raw_title.strip()
         clean_title = ReviewWriter.clean_text_for_vietnamese(clean_title)
@@ -403,11 +459,15 @@ class SEOGenerator:
         if not genre:
             genre = cls.detect_genre(clean_title, rolling_summary, script_corpus)
 
-        # 1. Tiêu đề chuẩn SEO theo yêu cầu: "Review Trọn Bộ [Tên Phim] | Full Từ Đầu Đến Kết"
-        final_title = f"Review Trọn Bộ {clean_title} | Full Từ Đầu Đến Kết"
-        final_title = ReviewWriter.clean_text_for_vietnamese(final_title)[:95].strip()
+        # 1. Tiêu đề dạng Hook tình huống/nghịch lý/cú lật (55-78 ký tự, CẤM khuôn rập cũ)
+        final_title = cls.generate_hook_title(
+            clean_title=clean_title,
+            rolling_summary=rolling_summary,
+            script_corpus=script_corpus,
+            genre=genre,
+        )
 
-        # 2. Sinh tiêu đề 3 tầng cho Thumbnail kiểu vệt cọ (trọn nghĩa, không cắt cụt từ) chuẩn theo Genre
+        # 2. Sinh tiêu đề cho Thumbnail chuẩn theo Genre
         explicit_thumb = ReviewWriter.clean_text_for_vietnamese(thumbnail_title).upper() if thumbnail_title else ""
         thumbnail_layers = cls.generate_thumbnail_layers(
             clean_title,
@@ -417,7 +477,7 @@ class SEOGenerator:
             genre=genre
         )
 
-        # 2.1 Tiêu đề ngắn cho Thumbnail (1 dòng trọn nghĩa, lấy từ explicit hoặc line2 trọn vẹn)
+        # 2.1 Tiêu đề ngắn cho Thumbnail
         thumb_title = explicit_thumb if explicit_thumb else thumbnail_layers.get("line2_big_yellow", "SỰ THẬT KINH HOÀNG")
 
         # 3. Danh sách Hashtag xu hướng (Khớp 100% với thể loại thật)
@@ -442,16 +502,21 @@ class SEOGenerator:
         else:
             hashtags.extend(["#ReviewPhimHay", "#PhimKichTinh"])
 
-        # 4. Mô tả chi tiết kèm Fair Use & CTA (Tóm tắt sạch từ Gemini, không rác tag [Diễn biến mới]:)
+        # 4. Mô tả mở đầu bằng 2 câu Hook kịch tính riêng của bộ phim (bỏ câu chào copy-paste ở 2 dòng đầu)
         clean_synopsis = cls.generate_clean_synopsis(clean_title, rolling_summary, script_corpus=script_corpus)
-        summary_block = f"📖 TÓM TẮT NỘI DUNG:\n{clean_synopsis}\n\n" if clean_synopsis else ""
+        if clean_synopsis:
+            hook_intro = clean_synopsis
+        else:
+            hook_intro = (
+                f"Chỉ một quyết định sai lầm đã đẩy nhân vật chính trong '{clean_title}' vào vòng xoáy phản bội không lối thoát. "
+                f"Nhưng khi thân phận thật bất ngờ lộ diện, cái kết nghẹt thở sẽ khiến mọi kẻ từng coi thường phải trả giá!"
+            )
 
         description = (
-            f"🎬 {final_title}\n\n"
-            f"Chào mừng các bạn đến với kênh {Settings.CHANNEL_NAME} ({Settings.CHANNEL_HANDLE})!\n"
-            f"Đón xem toàn bộ diễn biến kịch tính và nghẹt thở của bộ phim '{clean_title}'.\n\n"
-            f"{summary_block}"
-            "👉 Hãy nhấn LIKE, BÌNH LUẬN cảm nghĩ của bạn và bấm ĐĂNG KÝ KÊNH để ủng hộ Cool Mèo Phim ra thêm nhiều video review chất lượng nhé!\n\n"
+            f"{hook_intro}\n\n"
+            f"🎬 {final_title}\n"
+            f"📌 Kênh: {Settings.CHANNEL_NAME} ({Settings.CHANNEL_HANDLE}) — Kể chuyện phim kịch tính, trọn mạch cảm xúc.\n"
+            "👉 Nhấn LIKE, BÌNH LUẬN cảm nghĩ và ĐĂNG KÝ KÊNH để không bỏ lỡ những siêu phẩm tiếp theo!\n\n"
             "--------------------------------------------------\n"
             "⚖️ TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM (FAIR USE):\n"
             "- Kênh @CoolMeoPhim không sở hữu toàn bộ hình ảnh gốc của bộ phim. Video được biên tập, "

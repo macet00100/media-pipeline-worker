@@ -125,7 +125,7 @@ class TestCharacterBibleContinuity(unittest.TestCase):
         bible.lock_character("Triệu Quát", "Triệu Quát", role="Tài xế trung thành", gender="nam", pronoun="anh", alignment="chính diện", status="đã chết")
         bible.update_last_chapter_ending("Cuối chương 1, Triệu Quát đã qua đời trên đường đi cấp cứu sau khi giao bằng chứng cho An Vân Nhi.")
 
-        # Chương 1: Có lời chào, không tiêm KẾT THÚC CHƯƠNG TRƯỚC
+        # Chương 1: Mở đầu bằng Hook 5-7 giây, không tiêm KẾT THÚC CHƯƠNG TRƯỚC
         prompt_ch1 = GeminiClient.build_multimodal_prompt(
             drama_title="Hào Môn Phản Công",
             v_dur=420.0,
@@ -135,7 +135,7 @@ class TestCharacterBibleContinuity(unittest.TestCase):
             is_last=False,
             story_bible=bible,
         )
-        self.assertIn("Chào mừng quý khán giả đến với Cool Mèo Phim.", prompt_ch1)
+        self.assertIn("HOOK 5-7 GIÂY", prompt_ch1)
         self.assertNotIn("KẾT THÚC CHƯƠNG TRƯỚC:", prompt_ch1)
 
         # Chương 2+: Tiêm đầy đủ HỒ SƠ NHÂN VẬT ĐÃ KHÓA & KẾT THÚC CHƯƠNG TRƯỚC (không bị cắt cụt)

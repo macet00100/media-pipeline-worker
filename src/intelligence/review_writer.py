@@ -277,6 +277,19 @@ class ReviewWriter:
         return blocks
 
     @classmethod
+    def strip_channel_greeting_intro(cls, text: str) -> str:
+        """Gỡ bỏ câu chào kênh rập khuôn ở giây 00:00 để vào thẳng Hook 5-7 giây đầu."""
+        if not text:
+            return text
+        cleaned = re.sub(
+            r"^\s*(?:chào\s+mừng\s+(?:quý\s+khán\s+giả|các\s+bạn|mọi\s+người)\s+(?:đã\s+)?(?:quay\s+trở\s+lại|trở\s+lại|đến)\s+với\s+(?:kênh\s+)?(?:cool\s+)?mèo\s+phim[!.,:\s]*)",
+            "",
+            text,
+            flags=re.IGNORECASE,
+        ).strip()
+        return cleaned if cleaned else text
+
+    @classmethod
     def write_full_review_multimodal(
         cls,
         source_video: str,
@@ -336,13 +349,15 @@ class ReviewWriter:
 
         from src.intelligence.story_bible import normalize_character_names
         prev_block_script = ""
-        for block in result["narration_blocks"]:
+        for b_idx, block in enumerate(result["narration_blocks"]):
             raw_script = block.get("script", "")
             # Áp dụng chuẩn hóa tên nhân vật từ Story Bible (glossary + chống trôi âm Hán-Việt)
             if story_bible and hasattr(story_bible, "apply_glossary_to_text"):
                 raw_script = story_bible.apply_glossary_to_text(raw_script)
             if story_bible:
                 raw_script = normalize_character_names(raw_script, story_bible)
+            if b_idx == 0 and (is_first or (is_first is None and episode_index == 1)):
+                raw_script = cls.strip_channel_greeting_intro(raw_script)
 
             cleaned = cls.clean_text_for_vietnamese(raw_script)
             rep_hits = cls.detect_self_paired_name_errors(cleaned, known_names=known_names)
