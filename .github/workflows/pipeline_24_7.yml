@@ -255,16 +255,23 @@ jobs:
                   slot_vn = pr.get('schedule_slot', {}).get('slot_vn', 'N/A')
                   yt = pr.get('youtube', {})
                   fb = pr.get('facebook', {})
+                  yts = pr.get('youtube_short', {})
+                  fbr = pr.get('facebook_reel', {})
 
                   yt_line = f'✅ [Xem video]({yt.get(\"video_url\")})' if yt.get('success') else (f'❌ Lỗi: {yt.get(\"error\")}' if yt.get('error') else 'Chưa cấu hình')
                   fb_line = f'✅ [Xem video]({fb.get(\"video_url\")})' if fb.get('success') else (f'❌ Lỗi: {fb.get(\"error\")}' if fb.get('error') else 'Chưa cấu hình')
+                  extra_shorts = ''
+                  if yts.get('success'):
+                      extra_shorts += f'\n⚡ *YouTube Shorts (+30p):* [Xem Shorts]({yts.get(\"video_url\")})'
+                  if fbr.get('success'):
+                      extra_shorts += f'\n⚡ *Facebook Reels (+30p):* [Xem Reels]({fbr.get(\"video_url\")})'
 
                   msg = (
                       f'🚀 *[Cool Mèo Phim] TỰ ĐỘNG XUẤT BẢN #{run_num}*\n\n'
                       f'🎬 *Tác phẩm:* {title}\n'
                       f'⏰ *Giờ Vàng VN:* \`{slot_vn}\`\n\n'
                       f'🔴 *YouTube (Private Scheduled):*\n{yt_line}\n\n'
-                      f'🔵 *Facebook Fanpage (Scheduled):*\n{fb_line}\n\n'
+                      f'🔵 *Facebook Fanpage (Scheduled):*\n{fb_line}{extra_shorts}\n\n'
                       f'🔒 *Bảo mật: Đã vượt qua 100% Cổng QA Gate ({storage_note}).*'
                   )
               except Exception as pe:

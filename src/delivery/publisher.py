@@ -866,6 +866,199 @@ class Publisher:
 
         return slot_info
 
+    @staticmethod
+    def _extract_short_hook_lines(seo_data: Dict[str, Any], max_lines: int = 2) -> str:
+        """Lấy 1-2 câu Hook ngắn gọn từ mô tả hoặc tiêu đề SEO."""
+        desc = str((seo_data or {}).get("description", "") or "").strip()
+        lines = [ln.strip() for ln in desc.splitlines() if ln.strip() and not ln.strip().startswith(("#", "⚖️", "---", "👉", "📌", "🎬"))]
+        if lines:
+            return " ".join(lines[:max_lines])[:240].strip()
+        return str((seo_data or {}).get("title", "Cú lật không ai ngờ tới!")).strip()
+
+    @classmethod
+    def upload_youtube_short(
+        cls,
+        short_video_path: str,
+        full_video_id: str,
+        seo_data: Dict[str, Any],
+        scheduled_time_iso: str,
+    ) -> Dict[str, Any]:
+        """
+        Tự động đăng clip `short_hook.mp4` lên YouTube Shorts qua YouTube Data API v3 (`videos.insert`):
+        - Hẹn giờ công khai `publishAt` = `scheduled_time_iso + SHORTS_DELAY_MINUTES` (mặc định +30 phút).
+        - Tiêu đề <= 85 ký tự + hậu tố ` #Shorts`.
+        - Mô tả gồm 1-2 câu Hook + link trực tiếp tới bản Full (`watch?v={full_video_id}`).
+        - KHÔNG ngâm 6 phút riêng (tiết kiệm thời gian runner vì video dài đã qua vòng ngâm bản quyền).
+        """
+        if not short_video_path or not os.path.exists(short_video_path):
+            return {"success": False, "platform": "youtube_short", "error": "Không tìm thấy file short_hook.mp4"}
+
+        from googleapiclient.http import MediaFileUpload
+
+        delay_min = int(getattr(Settings, "SHORTS_DELAY_MINUTES", 30))
+        base_dt = datetime.fromisoformat(str(scheduled_time_iso).replace("Z", "+00:00"))
+        short_dt = base_dt + timedelta(minutes=delay_min)
+        short_publish_at_utc = short_dt.astimezone(UTC_TIMEZONE).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        raw_title = str((seo_data or {}).get("title", "Cú lật gây sốc")).strip()
+        clean_t, _, _ = cls.sanitize_youtube_metadata(raw_title, "")
+        clean_t = clean_t.replace("#Shorts", "").replace("#shorts", "").strip()
+        if len(clean_t) > 85:
+            clean_t = clean_t[:85].rsplit(" ", 1)[0].rstrip(",;:-–—")
+        short_title = f"{clean_t} #Shorts"
+
+        hook_text = cls._extract_short_hook_lines(seo_data, max_lines=2)
+        short_desc = (
+            f"{hook_text}\n\n"
+            f"👉 Xem trọn bộ Full tại đây: https://www.youtube.com/watch?v={full_video_id}\n\n"
+            "#Shorts #ReviewPhim #CoolMeoPhim"
+        )
+
+        body = {
+            "snippet": {
+                "title": short_title,
+                "description": short_desc,
+                "tags": ["Shorts", "ReviewPhim", "CoolMeoPhim", "TomTatPhim"],
+                "categoryId": "24",
+                "defaultLanguage": "vi",
+                "defaultAudioLanguage": "vi",
+            },
+            "status": {
+                "privacyStatus": "private",
+                "publishAt": short_publish_at_utc,
+                "selfDeclaredMadeForKids": False,
+            },
+        }
+
+        print(f"[YouTube Shorts] 🚀 Đang tải short_hook.mp4 lên YouTube Shorts (hẹn giờ {short_publish_at_utc})...")
+        youtube = cls.get_youtube_service()
+        media = MediaFileUpload(short_video_path, mimetype="video/mp4", resumable=True, chunksize=8 * 1024 * 1024)
+        request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+        response = None
+        while response is None:
+            _, response = request.next_chunk()
+
+        short_id = response.get("id", "")
+        short_url = f"https://www.youtube.com/shorts/{short_id}" if short_id else ""
+        print(f"[YouTube Shorts] ✅ Đã lên lịch YouTube Shorts thành công! ID: {short_id} | {short_publish_at_utc}")
+        return {
+            "success": bool(short_id),
+            "platform": "youtube_short",
+            "video_id": short_id,
+            "video_url": short_url,
+            "title": short_title,
+            "description": short_desc,
+            "publish_at_utc": short_publish_at_utc,
+        }
+
+    @classmethod
+    def upload_facebook_reel(
+        cls,
+        short_video_path: str,
+        full_fb_video_id: str,
+        seo_data: Dict[str, Any],
+        scheduled_timestamp: int,
+    ) -> Dict[str, Any]:
+        """
+        Tự động đăng clip `short_hook.mp4` lên Facebook Reels bằng Graph API Reels 3 bước:
+        1. POST /{page_id}/video_reels (upload_phase=start)
+        2. POST binary lên rupload.facebook.com/video-upload/...
+        3. POST /{page_id}/video_reels (upload_phase=finish, video_state=SCHEDULED, +SHORTS_DELAY_MINUTES)
+        Nếu Graph API từ chối SCHEDULED cho Reels -> log cảnh báo rõ ràng, không làm crash pipeline.
+        """
+        if not short_video_path or not os.path.exists(short_video_path):
+            return {"success": False, "platform": "facebook_reel", "error": "Không tìm thấy file short_hook.mp4"}
+
+        page_id = os.getenv("FB_PAGE_ID") or getattr(Settings, "FB_PAGE_ID", "")
+        access_token = (
+            os.getenv("FB_PAGE_ACCESS_TOKEN")
+            or os.getenv("FB_ACCESS_TOKEN")
+            or getattr(Settings, "FB_PAGE_ACCESS_TOKEN", "")
+            or getattr(Settings, "FB_ACCESS_TOKEN", "")
+        )
+        if not page_id or not access_token:
+            print("[Facebook Reels] ⚠️ Thiếu FB_PAGE_ID hoặc FB_ACCESS_TOKEN, bỏ qua đăng Reels.")
+            return {"success": False, "platform": "facebook_reel", "error": "missing_fb_credentials"}
+
+        import requests
+
+        delay_sec = int(getattr(Settings, "SHORTS_DELAY_MINUTES", 30)) * 60
+        reel_scheduled_ts = int(scheduled_timestamp) + delay_sec
+        hook_text = cls._extract_short_hook_lines(seo_data, max_lines=2)
+        caption = (
+            f"{hook_text}\n\n"
+            "👇 Xem bản FULL trọn bộ ngay trên Fanpage Cool Mèo Phim!\n"
+            "#Reels #ReviewPhim #CoolMeoPhim"
+        )
+
+        base_url = f"https://graph.facebook.com/v20.0/{page_id}/video_reels"
+        print(f"[Facebook Reels] 🚀 Bắt đầu đăng short_hook.mp4 lên Facebook Reels (hẹn giờ ts={reel_scheduled_ts})...")
+
+        # Bước 1: Start
+        r_start = requests.post(
+            base_url,
+            data={"upload_phase": "start", "access_token": access_token},
+            timeout=30,
+        )
+        start_data = r_start.json() if r_start.content else {}
+        reel_video_id = start_data.get("video_id")
+        if r_start.status_code != 200 or not reel_video_id:
+            err_msg = str(start_data.get("error", r_start.text[:200]))
+            print(f"[Facebook Reels] ⚠️ Bước start Reels thất bại (không ảnh hưởng video dài): {err_msg}")
+            return {"success": False, "platform": "facebook_reel", "error": f"start_failed: {err_msg}"}
+
+        upload_url = start_data.get("upload_url") or f"https://rupload.facebook.com/video-upload/v20.0/{reel_video_id}"
+        file_size = os.path.getsize(short_video_path)
+
+        # Bước 2: Upload binary
+        with open(short_video_path, "rb") as vf:
+            r_up = requests.post(
+                upload_url,
+                headers={
+                    "Authorization": f"OAuth {access_token}",
+                    "offset": "0",
+                    "file_size": str(file_size),
+                },
+                data=vf,
+                timeout=300,
+            )
+        up_data = r_up.json() if r_up.content else {}
+        if r_up.status_code != 200 or up_data.get("error"):
+            err_msg = str(up_data.get("error", r_up.text[:200]))
+            print(f"[Facebook Reels] ⚠️ Bước upload binary Reels thất bại: {err_msg}")
+            return {"success": False, "platform": "facebook_reel", "error": f"upload_failed: {err_msg}"}
+
+        # Bước 3: Finish với SCHEDULED
+        r_fin = requests.post(
+            base_url,
+            data={
+                "upload_phase": "finish",
+                "video_id": reel_video_id,
+                "video_state": "SCHEDULED",
+                "scheduled_publish_time": reel_scheduled_ts,
+                "description": caption,
+                "access_token": access_token,
+            },
+            timeout=60,
+        )
+        fin_data = r_fin.json() if r_fin.content else {}
+        if r_fin.status_code != 200 or fin_data.get("error") or not fin_data.get("success", True):
+            err_msg = str(fin_data.get("error", r_fin.text[:200]))
+            print(f"[Facebook Reels] ⚠️ Graph API từ chối SCHEDULED cho Reels (fallback an toàn, giữ nguyên video dài): {err_msg}")
+            return {"success": False, "platform": "facebook_reel", "error": f"finish_failed: {err_msg}", "video_id": reel_video_id}
+
+        reel_url = f"https://www.facebook.com/reel/{reel_video_id}"
+        print(f"[Facebook Reels] ✅ Đã lên lịch Facebook Reels thành công! ID: {reel_video_id} | ts={reel_scheduled_ts}")
+        return {
+            "success": True,
+            "platform": "facebook_reel",
+            "video_id": reel_video_id,
+            "video_url": reel_url,
+            "caption": caption,
+            "scheduled_publish_time": reel_scheduled_ts,
+            "full_fb_video_id": full_fb_video_id,
+        }
+
     @classmethod
     def publish_package(
         cls,
@@ -875,6 +1068,7 @@ class Publisher:
         video_id: Optional[str] = None,
         yt_thumbnail_path: Optional[str] = None,
         fb_thumbnail_path: Optional[str] = None,
+        short_hook_path: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Đăng tải gói video chuẩn Gói Xét Duyệt 3 phần:
@@ -1134,6 +1328,36 @@ class Publisher:
         has_at_least_one = (auto_yt and yt_result.get("success", False)) or (auto_fb and fb_result.get("success", False))
         overall_success = yt_ok and fb_ok and has_at_least_one
 
+        # C. ĐĂNG TỰ ĐỘNG CLIP HOOK NGẮN (YOUTUBE SHORTS & FACEBOOK REELS) — CÁCH LY LỖI HOÀN TOÀN
+        yt_short_result: Dict[str, Any] = {"success": False, "skipped": True, "platform": "youtube_short"}
+        fb_reel_result: Dict[str, Any] = {"success": False, "skipped": True, "platform": "facebook_reel"}
+
+        eff_short_hook = Path(short_hook_path) if short_hook_path else (pkg_dir / "short_hook.mp4")
+        if getattr(Settings, "AUTO_PUBLISH_SHORTS_REELS", True) and eff_short_hook.exists():
+            if auto_yt and yt_result.get("success") and yt_result.get("video_id") and not yt_result.get("copyright_blocked"):
+                try:
+                    yt_short_result = cls.upload_youtube_short(
+                        short_video_path=str(eff_short_hook),
+                        full_video_id=str(yt_result["video_id"]),
+                        seo_data=seo_data or {"title": title, "description": description},
+                        scheduled_time_iso=publish_at_utc,
+                    )
+                except Exception as yts_err:
+                    print(f"[YouTube Shorts] ⚠️ Lỗi đăng YouTube Shorts (không ảnh hưởng video dài): {yts_err}")
+                    yt_short_result = {"success": False, "error": str(yts_err), "platform": "youtube_short"}
+
+            if auto_fb and fb_result.get("success") and not fb_result.get("copyright_blocked"):
+                try:
+                    fb_reel_result = cls.upload_facebook_reel(
+                        short_video_path=str(eff_short_hook),
+                        full_fb_video_id=str(fb_result.get("video_id", "")),
+                        seo_data=seo_data or {"title": title, "description": description},
+                        scheduled_timestamp=scheduled_timestamp,
+                    )
+                except Exception as fbr_err:
+                    print(f"[Facebook Reels] ⚠️ Lỗi đăng Facebook Reels (không ảnh hưởng video dài): {fbr_err}")
+                    fb_reel_result = {"success": False, "error": str(fbr_err), "platform": "facebook_reel"}
+
         # 5. GHI KẾT QUẢ VÀO publish_result.json VÀ CẬP NHẬT STATE
         result_payload = {
             "movie_id": movie_id,
@@ -1143,6 +1367,8 @@ class Publisher:
             "auto_publish": True,
             "overall_success": overall_success,
             "published_at": datetime.now(VN_TIMEZONE).isoformat(),
+            "youtube_short": yt_short_result,
+            "facebook_reel": fb_reel_result,
             "schedule_slot": {
                 "slot_vn": slot_info["slot_vn"],
                 "golden_hour": slot_info["golden_hour"],
@@ -1184,6 +1410,7 @@ class Publisher:
         custom_scheduler: Optional[VideoScheduler] = None,
         yt_thumbnail_path: Optional[str] = None,
         fb_thumbnail_path: Optional[str] = None,
+        short_hook_path: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Giao diện gọi tương thích hoàn toàn với main.py và PublisherStub.
@@ -1205,6 +1432,7 @@ class Publisher:
                 custom_scheduler=custom_scheduler,
                 yt_thumbnail_path=yt_thumbnail_path,
                 fb_thumbnail_path=fb_thumbnail_path,
+                short_hook_path=short_hook_path,
             )
 
         # Khi AUTO_PUBLISH bật -> Chạy qua Cổng QA Gate và publish
@@ -1214,4 +1442,5 @@ class Publisher:
             video_id=video_id,
             yt_thumbnail_path=yt_thumbnail_path,
             fb_thumbnail_path=fb_thumbnail_path,
+            short_hook_path=short_hook_path,
         )

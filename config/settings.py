@@ -117,6 +117,8 @@ class Settings:
     FULL_BLEED_SUB_CENTER_Y: int = 998
     # Tự động cắt thêm 1 clip Hook ngắn 45-55s (short_hook.mp4) để kéo traffic Shorts / Reels
     EXPORT_SHORT_HOOK_CLIP: bool = os.getenv("EXPORT_SHORT_HOOK_CLIP", "true").strip().lower() in ("true", "1", "yes")
+    AUTO_PUBLISH_SHORTS_REELS: bool = os.getenv("AUTO_PUBLISH_SHORTS_REELS", "true").strip().lower() in ("true", "1", "yes")
+    SHORTS_DELAY_MINUTES: int = int(os.getenv("SHORTS_DELAY_MINUTES", "30"))
 
     # Inset 80% & Frosted Glass Subtitle Mask Coordinates (Fallback khi FULL_BLEED_MODE=False)
     # Khung lồng 80% trên nền 720x1280 có kích thước 576x1024 đặt tại (72, 128).

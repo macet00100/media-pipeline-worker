@@ -218,6 +218,7 @@ class PublisherStub:
         custom_scheduler: Optional[VideoScheduler] = None,
         yt_thumbnail_path: Optional[str] = None,
         fb_thumbnail_path: Optional[str] = None,
+        short_hook_path: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Giao diện publish_video:
@@ -244,6 +245,7 @@ class PublisherStub:
                 custom_scheduler=custom_scheduler,
                 yt_thumbnail_path=yt_thumbnail_path,
                 fb_thumbnail_path=fb_thumbnail_path,
+                short_hook_path=short_hook_path,
             )
 
         # Mặc định khi AUTO_PUBLISH=false: Không gọi upload API, xuất schedule_plan.json

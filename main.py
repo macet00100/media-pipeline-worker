@@ -776,6 +776,7 @@ def process_drama_voice_driven(
             thumbnail_path=fb_thumbnail_path,
             yt_thumbnail_path=yt_thumbnail_path,
             fb_thumbnail_path=fb_thumbnail_path,
+            short_hook_path=short_hook_path,
             package_dir=str(package_dir),
             video_id=movie_id
         )
