@@ -547,6 +547,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-12 11:30": {
+      "slot_key": "2026-12-12 11:30",
+      "slot_vn": "2026-12-12T11:30:00+07:00",
+      "publish_at_utc": "2026-12-12T04:30:00Z",
+      "scheduled_publish_timestamp": 1797049800,
+      "golden_hour": "11:30",
+      "date": "2026-12-12",
+      "video_id": "lz_170699",
+      "title": "Review Trọn Bộ Bá Chủ Hạ Sơn | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/破局下山后锋芒初露_20261211_071723",
+      "allocated_at": "2026-12-11T15:11:02.708720+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1089,7 +1104,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-12 11:30",
+      "slot_vn": "2026-12-12T11:30:00+07:00",
+      "publish_at_utc": "2026-12-12T04:30:00Z",
+      "scheduled_publish_timestamp": 1797049800,
+      "golden_hour": "11:30",
+      "date": "2026-12-12",
+      "video_id": "lz_170699",
+      "title": "Review Trọn Bộ Bá Chủ Hạ Sơn | Full Từ Đầu Đến Kết",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/破局下山后锋芒初露_20261211_071723",
+      "allocated_at": "2026-12-11T15:11:02.708720+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-11T12:15:40.850269+07:00"
+  "last_updated": "2026-12-11T15:11:02.709543+07:00"
 }

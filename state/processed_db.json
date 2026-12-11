@@ -34,7 +34,8 @@
     "lz_170368",
     "lz_170367",
     "lz_170356",
-    "lz_170700"
+    "lz_170700",
+    "lz_170699"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -636,6 +637,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-11T20:30:00+07:00",
       "created_at": "2026-12-11T05:28:43.348965"
+    },
+    "lz_170699": {
+      "title": "Bá Chủ Hạ Sơn",
+      "raw_title": "破局，下山后锋芒初露",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/破局下山后锋芒初露_20261211_071723",
+      "qa_passed": true,
+      "coverage_percent": 89.0,
+      "schedule_slot": "2026-12-12T11:30:00+07:00",
+      "created_at": "2026-12-11T08:22:45.572342"
     }
   },
   "completed": {
@@ -1622,9 +1632,39 @@
         "title": "Review Trọn Bộ Vô Địch Thiên Sư Hạ Sơn | Full Từ Đầu Đến Kết"
       },
       "completed_at": "2026-12-11T05:28:43.343762"
+    },
+    "lz_170699": {
+      "title": "Review Trọn Bộ Bá Chủ Hạ Sơn | Full Từ Đầu Đến Kết",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/破局下山后锋芒初露_20261211_071723",
+      "schedule_slot": "2026-12-12T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "qav_yDOiJ30",
+        "video_url": "https://www.youtube.com/watch?v=qav_yDOiJ30",
+        "publish_at_utc": "2026-12-12T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Review Trọn Bộ Bá Chủ Hạ Sơn | Full Từ Đầu Đến Kết"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1147916814823063",
+        "video_url": "https://www.facebook.com/watch/?v=1147916814823063",
+        "scheduled_publish_time": 1797049800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/破局下山后锋芒初露_20261211_071723/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Review Trọn Bộ Bá Chủ Hạ Sơn | Full Từ Đầu Đến Kết"
+      },
+      "completed_at": "2026-12-11T08:22:45.567386"
     }
   },
-  "last_updated": "2026-12-11T05:28:43.349018",
+  "last_updated": "2026-12-11T08:22:45.572360",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

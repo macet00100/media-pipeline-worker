@@ -1977,7 +1977,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261209/17500_64727f7f/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-11T04:14:17.735646"
     },
     {
@@ -2017,8 +2017,108 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-11T04:14:17.735646"
+    },
+    {
+      "id": "lz_170720",
+      "vod_id": "170720",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "婚碎梦醒",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/c913124eb332139c77069d20f70a5678.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261209/17518_06bbd87c/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-11T07:17:15.019826"
+    },
+    {
+      "id": "lz_170719",
+      "vod_id": "170719",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "大提琴遇见梨想型",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/9188cf3e4d7027cb581ab1b590fd7281.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261209/17520_68a08adc/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-11T07:17:15.019826"
+    },
+    {
+      "id": "ff_100792",
+      "vod_id": "100792",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "幽冥十三骑",
+      "category": "long_series",
+      "episodes_count": 20,
+      "total_episodes": 20,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [真相], độ trọn vẹn 20 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261210-1/d1c887ca3e1ae82010bd5d41a6410b23.webp",
+      "m3u8_groups": [
+        "https://svip.feifei-play.com/20261210/48652_104c6f99/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48653_32b586f1/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48654_b1d2128c/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48655_fd72ecaa/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48656_1bdde90e/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48657_9d9f448d/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48658_b9800431/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48659_2ee4162f/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48660_e658047c/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48661_a830839b/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48662_37286bc4/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48663_99242b82/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48664_079bc08c/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48665_73ce6453/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48666_811cf46d/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48667_8af7d74d/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48668_578d9dd5/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48669_cc0e12fa/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48670_c706723a/index.m3u8",
+        "https://svip.feifei-play.com/20261210/48671_7b1b2105/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-11T07:17:15.019826"
     }
   ],
-  "total_items": 66,
-  "last_updated": "2026-12-11T05:28:43.351374"
+  "total_items": 69,
+  "last_updated": "2026-12-11T08:22:45.574603"
 }
