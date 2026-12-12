@@ -592,6 +592,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-13 11:30": {
+      "slot_key": "2026-12-13 11:30",
+      "slot_vn": "2026-12-13T11:30:00+07:00",
+      "publish_at_utc": "2026-12-13T04:30:00Z",
+      "scheduled_publish_timestamp": 1797136200,
+      "golden_hour": "11:30",
+      "date": "2026-12-13",
+      "video_id": "lz_170729",
+      "title": "Kẻ thù đe dọa gia đình, Diệp Thương Lan lật kèo thu mua toàn bộ tài sản",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/重回九八商海不负意中人_20261212_074715",
+      "allocated_at": "2026-12-12T15:22:28.280086+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1179,7 +1194,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-13 11:30",
+      "slot_vn": "2026-12-13T11:30:00+07:00",
+      "publish_at_utc": "2026-12-13T04:30:00Z",
+      "scheduled_publish_timestamp": 1797136200,
+      "golden_hour": "11:30",
+      "date": "2026-12-13",
+      "video_id": "lz_170729",
+      "title": "Kẻ thù đe dọa gia đình, Diệp Thương Lan lật kèo thu mua toàn bộ tài sản",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/重回九八商海不负意中人_20261212_074715",
+      "allocated_at": "2026-12-12T15:22:28.280086+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-12T11:58:26.590445+07:00"
+  "last_updated": "2026-12-12T15:22:28.285030+07:00"
 }

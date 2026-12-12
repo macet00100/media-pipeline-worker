@@ -37,7 +37,8 @@
     "lz_170700",
     "lz_170699",
     "lz_170720",
-    "lz_170719"
+    "lz_170719",
+    "lz_170729"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -349,6 +350,16 @@
       "title": "雨夜入局，她从利刃到执棋人",
       "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
       "failed_at": "2026-12-10T22:03:04.802256"
+    },
+    "ff_100791": {
+      "title": "天命盲婿",
+      "reason": "Tải tập #4 thất bại từ: https://super.ffzy-online6.com/20261210/47664_95345799/index.m3u8",
+      "failed_at": "2026-12-12T07:33:23.174092"
+    },
+    "ff_100792": {
+      "title": "幽冥十三骑",
+      "reason": "Tải tập #4 thất bại từ: https://svip.feifei-play.com/20261210/48655_fd72ecaa/index.m3u8",
+      "failed_at": "2026-12-12T07:46:48.066988"
     }
   },
   "pending_review": {
@@ -666,6 +677,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-12T20:30:00+07:00",
       "created_at": "2026-12-12T05:08:55.930093"
+    },
+    "lz_170729": {
+      "title": "Trở Về Năm 98: Thương Hải Không Phụ Người Thương",
+      "raw_title": "重回九八：商海不负意中人",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/重回九八商海不负意中人_20261212_074715",
+      "qa_passed": true,
+      "coverage_percent": 88.6,
+      "schedule_slot": "2026-12-13T11:30:00+07:00",
+      "created_at": "2026-12-12T08:33:39.430237"
     }
   },
   "completed": {
@@ -1742,9 +1762,39 @@
         "title": "Vợ đòi ly hôn ngay sinh nhật, chồng làm điều này khiến tình địch tái mặt"
       },
       "completed_at": "2026-12-12T05:08:55.926004"
+    },
+    "lz_170729": {
+      "title": "Kẻ thù đe dọa gia đình, Diệp Thương Lan lật kèo thu mua toàn bộ tài sản",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/重回九八商海不负意中人_20261212_074715",
+      "schedule_slot": "2026-12-13T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "Bc-SUKb1vIQ",
+        "video_url": "https://www.youtube.com/watch?v=Bc-SUKb1vIQ",
+        "publish_at_utc": "2026-12-13T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Kẻ thù đe dọa gia đình, Diệp Thương Lan lật kèo thu mua toàn bộ tài sản"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1203925788836140",
+        "video_url": "https://www.facebook.com/watch/?v=1203925788836140",
+        "scheduled_publish_time": 1797136200,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/重回九八商海不负意中人_20261212_074715/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Kẻ thù đe dọa gia đình, Diệp Thương Lan lật kèo thu mua toàn bộ tài sản"
+      },
+      "completed_at": "2026-12-12T08:33:39.426035"
     }
   },
-  "last_updated": "2026-12-12T05:08:55.930114",
+  "last_updated": "2026-12-12T08:33:39.430259",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
