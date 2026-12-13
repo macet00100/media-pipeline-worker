@@ -40,7 +40,8 @@
     "lz_170719",
     "lz_170729",
     "lz_170745",
-    "lz_170728"
+    "lz_170728",
+    "lz_170744"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -711,6 +712,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-13T20:30:00+07:00",
       "created_at": "2026-12-13T05:19:36.819477"
+    },
+    "lz_170744": {
+      "title": "Vợ Của Kẻ Thù",
+      "raw_title": "一睁眼，我成了宿敌的妻子",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/一睁眼我成了宿敌的妻子_20261213_071507",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-14T11:30:00+07:00",
+      "created_at": "2026-12-13T08:47:37.520607"
     }
   },
   "completed": {
@@ -1877,9 +1887,39 @@
         "title": "Cầu hôn lãng mạn hóa ra là kịch bản, vợ sốc nặng khi biết bí mật trợ lý"
       },
       "completed_at": "2026-12-13T05:19:36.815037"
+    },
+    "lz_170744": {
+      "title": "Giả làm bác sĩ tâm lý để đầu độc con trai kẻ thù, cô ta lộ bộ mặt thật",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/一睁眼我成了宿敌的妻子_20261213_071507",
+      "schedule_slot": "2026-12-14T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "D2__EeAZO30",
+        "video_url": "https://www.youtube.com/watch?v=D2__EeAZO30",
+        "publish_at_utc": "2026-12-14T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Giả làm bác sĩ tâm lý để đầu độc con trai kẻ thù, cô ta lộ bộ mặt thật"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1590113649553476",
+        "video_url": "https://www.facebook.com/watch/?v=1590113649553476",
+        "scheduled_publish_time": 1797222600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/一睁眼我成了宿敌的妻子_20261213_071507/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Giả làm bác sĩ tâm lý để đầu độc con trai kẻ thù, cô ta lộ bộ mặt thật"
+      },
+      "completed_at": "2026-12-13T08:47:37.513920"
     }
   },
-  "last_updated": "2026-12-13T05:19:36.819498",
+  "last_updated": "2026-12-13T08:47:37.520629",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
