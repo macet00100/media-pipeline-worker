@@ -607,6 +607,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-13 17:30": {
+      "slot_key": "2026-12-13 17:30",
+      "slot_vn": "2026-12-13T17:30:00+07:00",
+      "publish_at_utc": "2026-12-13T10:30:00Z",
+      "scheduled_publish_timestamp": 1797157800,
+      "golden_hour": "17:30",
+      "date": "2026-12-13",
+      "video_id": "lz_170745",
+      "title": "Đại ca giấu mặt lộ diện cứu người, Lăng Tiêu thẳng thừng từ chối làm đàn em",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/一身硬本领护得小女周全_20261212_232516",
+      "allocated_at": "2026-12-13T07:30:08.410276+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1209,7 +1224,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-13 17:30",
+      "slot_vn": "2026-12-13T17:30:00+07:00",
+      "publish_at_utc": "2026-12-13T10:30:00Z",
+      "scheduled_publish_timestamp": 1797157800,
+      "golden_hour": "17:30",
+      "date": "2026-12-13",
+      "video_id": "lz_170745",
+      "title": "Đại ca giấu mặt lộ diện cứu người, Lăng Tiêu thẳng thừng từ chối làm đàn em",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/一身硬本领护得小女周全_20261212_232516",
+      "allocated_at": "2026-12-13T07:30:08.410276+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-12T15:22:28.285030+07:00"
+  "last_updated": "2026-12-13T07:30:08.410945+07:00"
 }

@@ -2207,10 +2207,102 @@
         "https://v.lzcdn27.com/20261211/23671_d60eef8b/index.m3u8",
         "https://v.lzcdn27.com/20261211/23670_8e1f5ab7/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-12T07:19:58.716582"
+    },
+    {
+      "id": "lz_170745",
+      "vod_id": "170745",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "一身硬本领，护得小女周全",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/429fc49352fb662fc26052ca37e248cd.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261210/17541_760ed7eb/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-12T22:14:17.678347"
+    },
+    {
+      "id": "lz_170744",
+      "vod_id": "170744",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "一睁眼，我成了宿敌的妻子",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/bc7c2ac33c033a1460153523e505dd13.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261210/17542_455226a0/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-12T22:14:17.678347"
+    },
+    {
+      "id": "lz_158464",
+      "vod_id": "158464",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "非你之物",
+      "category": "long_series",
+      "episodes_count": 12,
+      "total_episodes": 12,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 73,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 73,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 12 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20260927-1/a704979c847ae0f6debd65bbadc0fdde.webp",
+      "m3u8_groups": [
+        "https://v.lfthirtytwo.com/20260926/10958_3ef96f39/index.m3u8",
+        "https://v.lfthirtytwo.com/20261004/11322_30b7dafa/index.m3u8",
+        "https://v.lzcdn27.com/20261011/18753_49c51f25/index.m3u8",
+        "https://v.lzcdn27.com/20261018/19529_c57db7dc/index.m3u8",
+        "https://v.lzcdn27.com/20261025/20153_baf45333/index.m3u8",
+        "https://v.lzcdn27.com/20261101/20976_36cdb872/index.m3u8",
+        "https://v.lfthirtytwo.com/20261108/11588_1904e721/index.m3u8",
+        "https://v.lfthirtytwo.com/20261115/12005_a0b3ddae/index.m3u8",
+        "https://v.lfthirtytwo.com/20261122/12344_1da34e1b/index.m3u8",
+        "https://v.lfthirtytwo.com/20261129/12661_e44f79b5/index.m3u8",
+        "https://v.lfthirtytwo.com/20261206/13081_4fa142be/index.m3u8",
+        "https://v.lfthirtytwo.com/20261213/13405_f9d007f7/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-12T22:14:17.678347"
     }
   ],
-  "total_items": 72,
-  "last_updated": "2026-12-12T08:33:39.432109"
+  "total_items": 75,
+  "last_updated": "2026-12-13T00:42:59.511316"
 }
