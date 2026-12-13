@@ -368,6 +368,26 @@
       "title": "疾风劲草",
       "reason": "Tải tập #2 thất bại từ: https://v.lzcdn27.com/20261204/23287_e81a7a3a/index.m3u8",
       "failed_at": "2026-12-12T23:25:00.311118"
+    },
+    "lz_158464": {
+      "title": "非你之物",
+      "reason": "Tải tập #3 thất bại từ: https://v.lzcdn27.com/20261011/18753_49c51f25/index.m3u8",
+      "failed_at": "2026-12-13T22:50:39.562139"
+    },
+    "lz_170743": {
+      "title": "竹马老公天天请我喝茶",
+      "reason": "Tải tập #1 thất bại từ: https://lzv34.com/20261210/17543_298476a8/index.m3u8",
+      "failed_at": "2026-12-13T22:51:08.998078"
+    },
+    "lz_170742": {
+      "title": "她的沉默",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-13T22:51:28.260748"
+    },
+    "ff_100720": {
+      "title": "冒牌王妃",
+      "reason": "Tải tập #10 thất bại từ: https://super.ffzy-online6.com/20261208/47521_e90925dc/index.m3u8",
+      "failed_at": "2026-12-13T23:26:34.726106"
     }
   },
   "pending_review": {
@@ -1919,7 +1939,7 @@
       "completed_at": "2026-12-13T08:47:37.513920"
     }
   },
-  "last_updated": "2026-12-13T08:47:37.520629",
+  "last_updated": "2026-12-13T23:26:34.726214",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
