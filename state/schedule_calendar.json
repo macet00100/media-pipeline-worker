@@ -622,6 +622,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-13 20:30": {
+      "slot_key": "2026-12-13 20:30",
+      "slot_vn": "2026-12-13T20:30:00+07:00",
+      "publish_at_utc": "2026-12-13T13:30:00Z",
+      "scheduled_publish_timestamp": 1797168600,
+      "golden_hour": "20:30",
+      "date": "2026-12-13",
+      "video_id": "lz_170728",
+      "title": "Cầu hôn lãng mạn hóa ra là kịch bản, vợ sốc nặng khi biết bí mật trợ lý",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚捡了个宠妻狂_20261213_040257",
+      "allocated_at": "2026-12-13T12:07:06.223469+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1239,7 +1254,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-13 20:30",
+      "slot_vn": "2026-12-13T20:30:00+07:00",
+      "publish_at_utc": "2026-12-13T13:30:00Z",
+      "scheduled_publish_timestamp": 1797168600,
+      "golden_hour": "20:30",
+      "date": "2026-12-13",
+      "video_id": "lz_170728",
+      "title": "Cầu hôn lãng mạn hóa ra là kịch bản, vợ sốc nặng khi biết bí mật trợ lý",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚捡了个宠妻狂_20261213_040257",
+      "allocated_at": "2026-12-13T12:07:06.223469+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-13T07:30:08.410945+07:00"
+  "last_updated": "2026-12-13T12:07:06.224013+07:00"
 }

@@ -2169,7 +2169,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261210/17528_9627082c/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-12T07:19:58.716582"
     },
     {
@@ -2304,5 +2304,5 @@
     }
   ],
   "total_items": 75,
-  "last_updated": "2026-12-13T00:42:59.511316"
+  "last_updated": "2026-12-13T05:19:36.821429"
 }
