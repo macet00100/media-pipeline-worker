@@ -2453,7 +2453,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261210/17538_02930bb0/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-14T04:11:12.348627"
     },
     {
@@ -2498,8 +2498,89 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-14T04:11:12.348627"
+    },
+    {
+      "id": "lz_170739",
+      "vod_id": "170739",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "再睁眼，姜太太她不忍了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/260fa548b9b47801b4aee353957e3f0e.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261210/17539_22bcc5ff/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-14T07:14:28.888340"
+    },
+    {
+      "id": "lz_170738",
+      "vod_id": "170738",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "叶辰归来，医术动江城",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/a7d46dc414a26104f5e7d2e839ff2603.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261210/17536_68d61086/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-14T07:14:28.888340"
+    },
+    {
+      "id": "lz_170737",
+      "vod_id": "170737",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "被封归墟三千年",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/4ddfb806181dfefaf0787d8d5be9b411.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261210/17535_575671e6/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-14T07:14:28.888340"
     }
   ],
-  "total_items": 81,
-  "last_updated": "2026-12-14T05:10:18.697820"
+  "total_items": 84,
+  "last_updated": "2026-12-14T08:46:29.210754"
 }

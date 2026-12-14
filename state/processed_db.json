@@ -42,7 +42,8 @@
     "lz_170745",
     "lz_170728",
     "lz_170744",
-    "lz_170741"
+    "lz_170741",
+    "lz_170740"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -751,6 +752,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-14T20:30:00+07:00",
       "created_at": "2026-12-14T05:10:18.695231"
+    },
+    "lz_170740": {
+      "title": "Liên Minh Khuê Mật, Thống Trị Gia Tộc",
+      "raw_title": "和闺蜜联手，制霸全家",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/和闺蜜联手制霸全家_20261214_071436",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-15T11:30:00+07:00",
+      "created_at": "2026-12-14T08:46:29.208310"
     }
   },
   "completed": {
@@ -1947,9 +1957,39 @@
         "title": "Giả làm bác sĩ tâm lý để đầu độc con trai kẻ thù, cô ta lộ bộ mặt thật"
       },
       "completed_at": "2026-12-13T08:47:37.513920"
+    },
+    "lz_170740": {
+      "title": "Bạch Nhược Vi bị bắt tại chỗ: Bí mật chuyển khoản vạch trần kẻ thao túng",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/和闺蜜联手制霸全家_20261214_071436",
+      "schedule_slot": "2026-12-15T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "5DbPtApL4bA",
+        "video_url": "https://www.youtube.com/watch?v=5DbPtApL4bA",
+        "publish_at_utc": "2026-12-15T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Bạch Nhược Vi bị bắt tại chỗ: Bí mật chuyển khoản vạch trần kẻ thao túng"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "28559347633741855",
+        "video_url": "https://www.facebook.com/watch/?v=28559347633741855",
+        "scheduled_publish_time": 1797309000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/和闺蜜联手制霸全家_20261214_071436/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Bạch Nhược Vi bị bắt tại chỗ: Bí mật chuyển khoản vạch trần kẻ thao túng"
+      },
+      "completed_at": "2026-12-14T08:46:29.202946"
     }
   },
-  "last_updated": "2026-12-14T05:10:18.695255",
+  "last_updated": "2026-12-14T08:46:29.208326",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

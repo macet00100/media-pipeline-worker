@@ -667,6 +667,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-15 11:30": {
+      "slot_key": "2026-12-15 11:30",
+      "slot_vn": "2026-12-15T11:30:00+07:00",
+      "publish_at_utc": "2026-12-15T04:30:00Z",
+      "scheduled_publish_timestamp": 1797309000,
+      "golden_hour": "11:30",
+      "date": "2026-12-15",
+      "video_id": "lz_170740",
+      "title": "Bạch Nhược Vi bị bắt tại chỗ: Bí mật chuyển khoản vạch trần kẻ thao túng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/和闺蜜联手制霸全家_20261214_071436",
+      "allocated_at": "2026-12-14T15:33:58.937589+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1329,7 +1344,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-15 11:30",
+      "slot_vn": "2026-12-15T11:30:00+07:00",
+      "publish_at_utc": "2026-12-15T04:30:00Z",
+      "scheduled_publish_timestamp": 1797309000,
+      "golden_hour": "11:30",
+      "date": "2026-12-15",
+      "video_id": "lz_170740",
+      "title": "Bạch Nhược Vi bị bắt tại chỗ: Bí mật chuyển khoản vạch trần kẻ thao túng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/和闺蜜联手制霸全家_20261214_071436",
+      "allocated_at": "2026-12-14T15:33:58.937589+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-14T11:56:18.348486+07:00"
+  "last_updated": "2026-12-14T15:33:58.938215+07:00"
 }
