@@ -682,6 +682,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-15 17:30": {
+      "slot_key": "2026-12-15 17:30",
+      "slot_vn": "2026-12-15T17:30:00+07:00",
+      "publish_at_utc": "2026-12-15T10:30:00Z",
+      "scheduled_publish_timestamp": 1797330600,
+      "golden_hour": "17:30",
+      "date": "2026-12-15",
+      "video_id": "lz_170739",
+      "title": "Vợ cũ từ bỏ hào môn, chồng cũ phát điên tìm cách níu kéo kẻ thù của cô",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/再睁眼姜太太她不忍了_20261214_220236",
+      "allocated_at": "2026-12-15T06:16:06.954148+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1359,7 +1374,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-15 17:30",
+      "slot_vn": "2026-12-15T17:30:00+07:00",
+      "publish_at_utc": "2026-12-15T10:30:00Z",
+      "scheduled_publish_timestamp": 1797330600,
+      "golden_hour": "17:30",
+      "date": "2026-12-15",
+      "video_id": "lz_170739",
+      "title": "Vợ cũ từ bỏ hào môn, chồng cũ phát điên tìm cách níu kéo kẻ thù của cô",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/再睁眼姜太太她不忍了_20261214_220236",
+      "allocated_at": "2026-12-15T06:16:06.954148+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-14T15:33:58.938215+07:00"
+  "last_updated": "2026-12-15T06:16:06.961104+07:00"
 }

@@ -43,7 +43,8 @@
     "lz_170728",
     "lz_170744",
     "lz_170741",
-    "lz_170740"
+    "lz_170740",
+    "lz_170739"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -761,6 +762,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-15T11:30:00+07:00",
       "created_at": "2026-12-14T08:46:29.208310"
+    },
+    "lz_170739": {
+      "title": "Tái Sinh: Vợ Cả Không Còn Nhẫn Nhịn",
+      "raw_title": "再睁眼，姜太太她不忍了",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/再睁眼姜太太她不忍了_20261214_220236",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-15T17:30:00+07:00",
+      "created_at": "2026-12-14T23:30:23.798692"
     }
   },
   "completed": {
@@ -1987,9 +1997,39 @@
         "title": "Bạch Nhược Vi bị bắt tại chỗ: Bí mật chuyển khoản vạch trần kẻ thao túng"
       },
       "completed_at": "2026-12-14T08:46:29.202946"
+    },
+    "lz_170739": {
+      "title": "Vợ cũ từ bỏ hào môn, chồng cũ phát điên tìm cách níu kéo kẻ thù của cô",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/再睁眼姜太太她不忍了_20261214_220236",
+      "schedule_slot": "2026-12-15T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "MhtXyIvsmDE",
+        "video_url": "https://www.youtube.com/watch?v=MhtXyIvsmDE",
+        "publish_at_utc": "2026-12-15T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vợ cũ từ bỏ hào môn, chồng cũ phát điên tìm cách níu kéo kẻ thù của cô"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2392566818229930",
+        "video_url": "https://www.facebook.com/watch/?v=2392566818229930",
+        "scheduled_publish_time": 1797330600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/再睁眼姜太太她不忍了_20261214_220236/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vợ cũ từ bỏ hào môn, chồng cũ phát điên tìm cách níu kéo kẻ thù của cô"
+      },
+      "completed_at": "2026-12-14T23:30:23.793013"
     }
   },
-  "last_updated": "2026-12-14T08:46:29.208326",
+  "last_updated": "2026-12-14T23:30:23.798729",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
