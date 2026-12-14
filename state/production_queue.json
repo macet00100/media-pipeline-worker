@@ -2401,8 +2401,105 @@
       ],
       "status": "failed",
       "queued_at": "2026-12-13T07:14:58.693187"
+    },
+    {
+      "id": "lz_170741",
+      "vod_id": "170741",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "圆梦名校后，我勤工俭学踏实逐梦",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/249d46d7e72bf57a1919af6eb6325bd3.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261210/17540_3d48e4eb/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-14T04:11:12.348627"
+    },
+    {
+      "id": "lz_170740",
+      "vod_id": "170740",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "和闺蜜联手，制霸全家",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261211-1/37fe1e06ed6046a1c0098ed9ac3c488a.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261210/17538_02930bb0/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-14T04:11:12.348627"
+    },
+    {
+      "id": "ff_100801",
+      "vod_id": "100801",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "何生菩提·半世萤梦",
+      "category": "long_series",
+      "episodes_count": 17,
+      "total_episodes": 17,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 73,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 73,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 17 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261211-1/778f812359cf075f7ae81a71bbe8f9aa.webp",
+      "m3u8_groups": [
+        "https://super.ffzy-online6.com/20261211/47751_254b64c2/index.m3u8",
+        "https://super.ffzy-online6.com/20261211/47752_01c629f6/index.m3u8",
+        "https://super.ffzy-online6.com/20261211/47753_f3256c30/index.m3u8",
+        "https://super.ffzy-online6.com/20261211/47754_18451bbd/index.m3u8",
+        "https://super.ffzy-online6.com/20261211/47755_846a958c/index.m3u8",
+        "https://super.ffzy-online6.com/20261211/47756_8984d064/index.m3u8",
+        "https://super.ffzy-online6.com/20261211/47757_44f5aced/index.m3u8",
+        "https://super.ffzy-online6.com/20261211/47758_4f0f33bd/index.m3u8",
+        "https://super.ffzy-online6.com/20261211/47759_473b112b/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47821_768a02c3/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47822_e38f3350/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47823_3fdf5b1f/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47824_daa178b0/index.m3u8",
+        "https://super.ffzy-online6.com/20261213/47897_81641646/index.m3u8",
+        "https://super.ffzy-online6.com/20261213/47898_aae86d52/index.m3u8",
+        "https://super.ffzy-online6.com/20261213/47899_29ed0987/index.m3u8",
+        "https://super.ffzy-online6.com/20261213/47900_7a38a775/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-14T04:11:12.348627"
     }
   ],
-  "total_items": 78,
-  "last_updated": "2026-12-13T23:26:34.732152"
+  "total_items": 81,
+  "last_updated": "2026-12-14T05:10:18.697820"
 }

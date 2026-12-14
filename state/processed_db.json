@@ -41,7 +41,8 @@
     "lz_170729",
     "lz_170745",
     "lz_170728",
-    "lz_170744"
+    "lz_170744",
+    "lz_170741"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -741,6 +742,15 @@
       "coverage_percent": 89.2,
       "schedule_slot": "2026-12-14T11:30:00+07:00",
       "created_at": "2026-12-13T08:47:37.520607"
+    },
+    "lz_170741": {
+      "title": "Sau Khi Trở Về Hào Môn, Tôi Nỗ Lực Theo Đuổi Giấc Mơ",
+      "raw_title": "圆梦名校后，我勤工俭学踏实逐梦",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/圆梦名校后我勤工俭学踏实逐梦_20261214_041120",
+      "qa_passed": true,
+      "coverage_percent": 89.0,
+      "schedule_slot": "2026-12-14T20:30:00+07:00",
+      "created_at": "2026-12-14T05:10:18.695231"
     }
   },
   "completed": {
@@ -1939,7 +1949,7 @@
       "completed_at": "2026-12-13T08:47:37.513920"
     }
   },
-  "last_updated": "2026-12-13T23:26:34.726214",
+  "last_updated": "2026-12-14T05:10:18.695255",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
