@@ -727,6 +727,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-16 17:30": {
+      "slot_key": "2026-12-16 17:30",
+      "slot_vn": "2026-12-16T17:30:00+07:00",
+      "publish_at_utc": "2026-12-16T10:30:00Z",
+      "scheduled_publish_timestamp": 1797417000,
+      "golden_hour": "17:30",
+      "date": "2026-12-16",
+      "video_id": "lz_171068",
+      "title": "Vợ cũ ngất xỉu trong ca trực, Tổng tài lạnh lùng xót xa đòi ly hôn lại",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公动了心_20261215_220311",
+      "allocated_at": "2026-12-16T06:08:33.072567+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1449,7 +1464,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-16 17:30",
+      "slot_vn": "2026-12-16T17:30:00+07:00",
+      "publish_at_utc": "2026-12-16T10:30:00Z",
+      "scheduled_publish_timestamp": 1797417000,
+      "golden_hour": "17:30",
+      "date": "2026-12-16",
+      "video_id": "lz_171068",
+      "title": "Vợ cũ ngất xỉu trong ca trực, Tổng tài lạnh lùng xót xa đòi ly hôn lại",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公动了心_20261215_220311",
+      "allocated_at": "2026-12-16T06:08:33.072567+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-15T15:32:22.524379+07:00"
+  "last_updated": "2026-12-16T06:08:33.073093+07:00"
 }

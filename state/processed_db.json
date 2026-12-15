@@ -46,7 +46,8 @@
     "lz_170740",
     "lz_170739",
     "lz_170738",
-    "lz_170737"
+    "lz_170737",
+    "lz_171068"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -796,6 +797,15 @@
       "coverage_percent": 88.9,
       "schedule_slot": "2026-12-16T11:30:00+07:00",
       "created_at": "2026-12-15T08:44:59.286249"
+    },
+    "lz_171068": {
+      "title": "Hôn Nhân Chớp Nhoáng Của Tổng Tài",
+      "raw_title": "闪婚老公动了心",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公动了心_20261215_220311",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-16T17:30:00+07:00",
+      "created_at": "2026-12-15T23:20:17.145979"
     }
   },
   "completed": {
@@ -2112,9 +2122,39 @@
         "title": "Để qua sông Nhược Thủy, nàng chấp nhận mất ký ức về người mình yêu nhất"
       },
       "completed_at": "2026-12-15T08:44:59.281353"
+    },
+    "lz_171068": {
+      "title": "Vợ cũ ngất xỉu trong ca trực, Tổng tài lạnh lùng xót xa đòi ly hôn lại",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公动了心_20261215_220311",
+      "schedule_slot": "2026-12-16T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "5fhEO2W4xJo",
+        "video_url": "https://www.youtube.com/watch?v=5fhEO2W4xJo",
+        "publish_at_utc": "2026-12-16T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vợ cũ ngất xỉu trong ca trực, Tổng tài lạnh lùng xót xa đòi ly hôn lại"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1496707389060187",
+        "video_url": "https://www.facebook.com/watch/?v=1496707389060187",
+        "scheduled_publish_time": 1797417000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公动了心_20261215_220311/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vợ cũ ngất xỉu trong ca trực, Tổng tài lạnh lùng xót xa đòi ly hôn lại"
+      },
+      "completed_at": "2026-12-15T23:20:17.140971"
     }
   },
-  "last_updated": "2026-12-15T08:44:59.286271",
+  "last_updated": "2026-12-15T23:20:17.146002",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
