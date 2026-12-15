@@ -712,6 +712,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-16 11:30": {
+      "slot_key": "2026-12-16 11:30",
+      "slot_vn": "2026-12-16T11:30:00+07:00",
+      "publish_at_utc": "2026-12-16T04:30:00Z",
+      "scheduled_publish_timestamp": 1797395400,
+      "golden_hour": "11:30",
+      "date": "2026-12-16",
+      "video_id": "lz_170737",
+      "title": "Để qua sông Nhược Thủy, nàng chấp nhận mất ký ức về người mình yêu nhất",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/被封归墟三千年_20261215_072302",
+      "allocated_at": "2026-12-15T15:32:22.523752+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1419,7 +1434,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-16 11:30",
+      "slot_vn": "2026-12-16T11:30:00+07:00",
+      "publish_at_utc": "2026-12-16T04:30:00Z",
+      "scheduled_publish_timestamp": 1797395400,
+      "golden_hour": "11:30",
+      "date": "2026-12-16",
+      "video_id": "lz_170737",
+      "title": "Để qua sông Nhược Thủy, nàng chấp nhận mất ký ức về người mình yêu nhất",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/被封归墟三千年_20261215_072302",
+      "allocated_at": "2026-12-15T15:32:22.523752+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-15T12:00:51.382160+07:00"
+  "last_updated": "2026-12-15T15:32:22.524379+07:00"
 }

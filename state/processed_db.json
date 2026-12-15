@@ -45,7 +45,8 @@
     "lz_170741",
     "lz_170740",
     "lz_170739",
-    "lz_170738"
+    "lz_170738",
+    "lz_170737"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -392,6 +393,11 @@
       "title": "冒牌王妃",
       "reason": "Tải tập #10 thất bại từ: https://super.ffzy-online6.com/20261208/47521_e90925dc/index.m3u8",
       "failed_at": "2026-12-13T23:26:34.726106"
+    },
+    "ff_100801": {
+      "title": "何生菩提·半世萤梦",
+      "reason": "Tải tập #2 thất bại từ: https://super.ffzy-online6.com/20261211/47752_01c629f6/index.m3u8",
+      "failed_at": "2026-12-15T07:22:45.941280"
     }
   },
   "pending_review": {
@@ -781,6 +787,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-15T20:30:00+07:00",
       "created_at": "2026-12-15T05:13:52.740625"
+    },
+    "lz_170737": {
+      "title": "Phong Ấn Quy Khư Ba Ngàn Năm",
+      "raw_title": "被封归墟三千年",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/被封归墟三千年_20261215_072302",
+      "qa_passed": true,
+      "coverage_percent": 88.9,
+      "schedule_slot": "2026-12-16T11:30:00+07:00",
+      "created_at": "2026-12-15T08:44:59.286249"
     }
   },
   "completed": {
@@ -2067,9 +2082,39 @@
         "title": "Vạch trần kẻ giả mạo, Hạ Nhược Tuyết tự tay kết liễu kẻ thù ngay tại chỗ"
       },
       "completed_at": "2026-12-15T05:13:52.736252"
+    },
+    "lz_170737": {
+      "title": "Để qua sông Nhược Thủy, nàng chấp nhận mất ký ức về người mình yêu nhất",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/被封归墟三千年_20261215_072302",
+      "schedule_slot": "2026-12-16T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "dtHRhr453WI",
+        "video_url": "https://www.youtube.com/watch?v=dtHRhr453WI",
+        "publish_at_utc": "2026-12-16T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Để qua sông Nhược Thủy, nàng chấp nhận mất ký ức về người mình yêu nhất"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1117385261344134",
+        "video_url": "https://www.facebook.com/watch/?v=1117385261344134",
+        "scheduled_publish_time": 1797395400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/被封归墟三千年_20261215_072302/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Để qua sông Nhược Thủy, nàng chấp nhận mất ký ức về người mình yêu nhất"
+      },
+      "completed_at": "2026-12-15T08:44:59.281353"
     }
   },
-  "last_updated": "2026-12-15T05:13:52.740640",
+  "last_updated": "2026-12-15T08:44:59.286271",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
