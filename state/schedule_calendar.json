@@ -772,6 +772,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-17 17:30": {
+      "slot_key": "2026-12-17 17:30",
+      "slot_vn": "2026-12-17T17:30:00+07:00",
+      "publish_at_utc": "2026-12-17T10:30:00Z",
+      "scheduled_publish_timestamp": 1797503400,
+      "golden_hour": "17:30",
+      "date": "2026-12-17",
+      "video_id": "lz_171102",
+      "title": "Thần y dỏm bị vạch trần khi cố chiếm Thiên niên tuyết liên cứu đại gia",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/炼气小神医_20261216_222949",
+      "allocated_at": "2026-12-17T06:27:45.230019+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1539,7 +1554,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-17 17:30",
+      "slot_vn": "2026-12-17T17:30:00+07:00",
+      "publish_at_utc": "2026-12-17T10:30:00Z",
+      "scheduled_publish_timestamp": 1797503400,
+      "golden_hour": "17:30",
+      "date": "2026-12-17",
+      "video_id": "lz_171102",
+      "title": "Thần y dỏm bị vạch trần khi cố chiếm Thiên niên tuyết liên cứu đại gia",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/炼气小神医_20261216_222949",
+      "allocated_at": "2026-12-17T06:27:45.230019+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-16T15:16:53.283004+07:00"
+  "last_updated": "2026-12-17T06:27:45.230865+07:00"
 }
