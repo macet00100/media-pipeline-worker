@@ -48,7 +48,8 @@
     "lz_170738",
     "lz_170737",
     "lz_171068",
-    "lz_171074"
+    "lz_171074",
+    "lz_171083"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -400,6 +401,16 @@
       "title": "何生菩提·半世萤梦",
       "reason": "Tải tập #2 thất bại từ: https://super.ffzy-online6.com/20261211/47752_01c629f6/index.m3u8",
       "failed_at": "2026-12-15T07:22:45.941280"
+    },
+    "lz_171073": {
+      "title": "拾野驯色",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-16T07:03:01.220280"
+    },
+    "lz_171087": {
+      "title": "离婚了，前妻才知我是赊刀门主",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-16T07:03:25.950701"
     }
   },
   "pending_review": {
@@ -816,6 +827,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-16T20:30:00+07:00",
       "created_at": "2026-12-16T05:33:19.529140"
+    },
+    "lz_171083": {
+      "title": "Bí Mật Tấm Thẻ Ngân Hàng Đẫm Máu",
+      "raw_title": "带血银行卡的秘密",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/带血银行卡的秘密_20261216_070334",
+      "qa_passed": true,
+      "coverage_percent": 89.0,
+      "schedule_slot": "2026-12-17T11:30:00+07:00",
+      "created_at": "2026-12-16T08:30:47.613656"
     }
   },
   "completed": {
@@ -2192,9 +2212,39 @@
         "title": "Vợ bị bắt cóc, Tần Thiên vung tay quét sạch thế lực ngầm Giang Thành"
       },
       "completed_at": "2026-12-16T05:33:19.520099"
+    },
+    "lz_171083": {
+      "title": "Kẻ thủ ác lộ mặt trước giờ G, bí mật thân thế khiến Chu Niệm bàng hoàng",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/带血银行卡的秘密_20261216_070334",
+      "schedule_slot": "2026-12-17T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "F62rWHS1Mbg",
+        "video_url": "https://www.youtube.com/watch?v=F62rWHS1Mbg",
+        "publish_at_utc": "2026-12-17T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Kẻ thủ ác lộ mặt trước giờ G, bí mật thân thế khiến Chu Niệm bàng hoàng"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2285226332417588",
+        "video_url": "https://www.facebook.com/watch/?v=2285226332417588",
+        "scheduled_publish_time": 1797481800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/带血银行卡的秘密_20261216_070334/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Kẻ thủ ác lộ mặt trước giờ G, bí mật thân thế khiến Chu Niệm bàng hoàng"
+      },
+      "completed_at": "2026-12-16T08:30:47.607094"
     }
   },
-  "last_updated": "2026-12-16T05:33:19.529162",
+  "last_updated": "2026-12-16T08:30:47.613678",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
