@@ -2631,7 +2631,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261211/17760_55a3e9df/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-15T07:12:18.269614"
     },
     {
@@ -2660,8 +2660,102 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-15T07:12:18.269614"
+    },
+    {
+      "id": "lz_171087",
+      "vod_id": "171087",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "离婚了，前妻才知我是赊刀门主",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 79,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 79,
+        "reasoning": "Phim có đề tài viral [离婚], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261215-1/869cdf63705d0d2565fe62678d014fb8.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261211/17775_63b534fc/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-16T04:14:38.954984"
+    },
+    {
+      "id": "lz_171083",
+      "vod_id": "171083",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "带血银行卡的秘密",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 78,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 78,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [秘密], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261215-1/780624885862fc92d0e03390eb0a9592.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261211/17769_fc5e194b/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-16T04:14:38.954984"
+    },
+    {
+      "id": "ff_100822",
+      "vod_id": "100822",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "唐朝诡案之妖异录",
+      "category": "long_series",
+      "episodes_count": 14,
+      "total_episodes": 14,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 73,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 73,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 14 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261212-1/0962a02245d897a75ab5414cde3fb6ab.webp",
+      "m3u8_groups": [
+        "https://super.ffzy-online6.com/20261212/47825_5c3c878c/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47826_7cc36317/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47827_df986d86/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47828_249e8cea/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47829_0ba500d1/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47830_37bdad8c/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47831_9588bf5a/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47832_307fcae8/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47833_df1d7cf1/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47834_1bbd2e97/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47835_f5386ed3/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47836_b9041847/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47837_01308a38/index.m3u8",
+        "https://super.ffzy-online6.com/20261212/47838_7c47a1fc/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-16T04:14:38.954984"
     }
   ],
-  "total_items": 87,
-  "last_updated": "2026-12-15T23:20:17.148179"
+  "total_items": 90,
+  "last_updated": "2026-12-16T05:33:19.532469"
 }

@@ -47,7 +47,8 @@
     "lz_170739",
     "lz_170738",
     "lz_170737",
-    "lz_171068"
+    "lz_171068",
+    "lz_171074"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -806,6 +807,15 @@
       "coverage_percent": 89.2,
       "schedule_slot": "2026-12-16T17:30:00+07:00",
       "created_at": "2026-12-15T23:20:17.145979"
+    },
+    "lz_171074": {
+      "title": "Ẩn Long Tàng Phong",
+      "raw_title": "隐龙藏锋",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/隐龙藏锋_20261216_041446",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-16T20:30:00+07:00",
+      "created_at": "2026-12-16T05:33:19.529140"
     }
   },
   "completed": {
@@ -2152,9 +2162,39 @@
         "title": "Vợ cũ ngất xỉu trong ca trực, Tổng tài lạnh lùng xót xa đòi ly hôn lại"
       },
       "completed_at": "2026-12-15T23:20:17.140971"
+    },
+    "lz_171074": {
+      "title": "Vợ bị bắt cóc, Tần Thiên vung tay quét sạch thế lực ngầm Giang Thành",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/隐龙藏锋_20261216_041446",
+      "schedule_slot": "2026-12-16T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "aDFru4EBLBc",
+        "video_url": "https://www.youtube.com/watch?v=aDFru4EBLBc",
+        "publish_at_utc": "2026-12-16T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vợ bị bắt cóc, Tần Thiên vung tay quét sạch thế lực ngầm Giang Thành"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1874473670406948",
+        "video_url": "https://www.facebook.com/watch/?v=1874473670406948",
+        "scheduled_publish_time": 1797427800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/隐龙藏锋_20261216_041446/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vợ bị bắt cóc, Tần Thiên vung tay quét sạch thế lực ngầm Giang Thành"
+      },
+      "completed_at": "2026-12-16T05:33:19.520099"
     }
   },
-  "last_updated": "2026-12-15T23:20:17.146002",
+  "last_updated": "2026-12-16T05:33:19.529162",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
