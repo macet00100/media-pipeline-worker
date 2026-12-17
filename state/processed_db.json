@@ -52,7 +52,8 @@
     "lz_171083",
     "lz_171102",
     "lz_171105",
-    "lz_171104"
+    "lz_171104",
+    "lz_171397"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -871,6 +872,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-18T11:30:00+07:00",
       "created_at": "2026-12-17T07:56:04.289434"
+    },
+    "lz_171397": {
+      "title": "Hợp Đồng Hôn Nhân Của Tổng Tài",
+      "raw_title": "闪婚老公马甲藏不住",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公马甲藏不住_20261217_220320",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-18T17:30:00+07:00",
+      "created_at": "2026-12-17T23:32:48.011392"
     }
   },
   "completed": {
@@ -2367,9 +2377,39 @@
         "title": "Bí mật giấu kín nhiều năm bất ngờ bị phơi bày giữa bữa tiệc: Mễ Khả Nấu Cháo"
       },
       "completed_at": "2026-12-17T07:56:04.283147"
+    },
+    "lz_171397": {
+      "title": "Vừa nhậm chức tổng tài đã bị hãm hại, bí mật mẹ ruột khiến ai cũng sốc",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公马甲藏不住_20261217_220320",
+      "schedule_slot": "2026-12-18T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "cSH6auWBVuA",
+        "video_url": "https://www.youtube.com/watch?v=cSH6auWBVuA",
+        "publish_at_utc": "2026-12-18T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vừa nhậm chức tổng tài đã bị hãm hại, bí mật mẹ ruột khiến ai cũng sốc"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1830406801559205",
+        "video_url": "https://www.facebook.com/watch/?v=1830406801559205",
+        "scheduled_publish_time": 1797589800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公马甲藏不住_20261217_220320/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vừa nhậm chức tổng tài đã bị hãm hại, bí mật mẹ ruột khiến ai cũng sốc"
+      },
+      "completed_at": "2026-12-17T23:32:48.004985"
     }
   },
-  "last_updated": "2026-12-17T07:56:04.289456",
+  "last_updated": "2026-12-17T23:32:48.011418",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

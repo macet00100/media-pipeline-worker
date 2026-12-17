@@ -817,6 +817,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-18 17:30": {
+      "slot_key": "2026-12-18 17:30",
+      "slot_vn": "2026-12-18T17:30:00+07:00",
+      "publish_at_utc": "2026-12-18T10:30:00Z",
+      "scheduled_publish_timestamp": 1797589800,
+      "golden_hour": "17:30",
+      "date": "2026-12-18",
+      "video_id": "lz_171397",
+      "title": "Vừa nhậm chức tổng tài đã bị hãm hại, bí mật mẹ ruột khiến ai cũng sốc",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公马甲藏不住_20261217_220320",
+      "allocated_at": "2026-12-18T06:19:36.910816+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1629,7 +1644,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-18 17:30",
+      "slot_vn": "2026-12-18T17:30:00+07:00",
+      "publish_at_utc": "2026-12-18T10:30:00Z",
+      "scheduled_publish_timestamp": 1797589800,
+      "golden_hour": "17:30",
+      "date": "2026-12-18",
+      "video_id": "lz_171397",
+      "title": "Vừa nhậm chức tổng tài đã bị hãm hại, bí mật mẹ ruột khiến ai cũng sốc",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚老公马甲藏不住_20261217_220320",
+      "allocated_at": "2026-12-18T06:19:36.910816+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-17T14:43:47.600654+07:00"
+  "last_updated": "2026-12-18T06:19:36.911519+07:00"
 }
