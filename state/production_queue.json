@@ -2806,7 +2806,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261211/17791_acbdf02c/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-16T22:12:29.299119"
     },
     {
@@ -2835,8 +2835,89 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-16T22:12:29.299119"
+    },
+    {
+      "id": "lz_171397",
+      "vod_id": "171397",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "闪婚老公马甲藏不住",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 82,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 23,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 82,
+        "reasoning": "Phim có đề tài viral [闪婚, 马甲], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261217-1/a5c7d0787691f3996c678863bd169e50.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261216/18211_e31961a2/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-17T04:15:10.971162"
+    },
+    {
+      "id": "lz_171398",
+      "vod_id": "171398",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "东北彪妻驾到，娇夫恋爱脑上头了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261217-1/ebb28217c78ea7d34d8754d1de5f4ec3.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261216/18212_ea04bfab/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-17T04:15:10.971162"
+    },
+    {
+      "id": "lz_171396",
+      "vod_id": "171396",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "找错夫人，爱对人",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261217-1/ab06b3b52764acf33393c4f34232404a.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261216/18210_2fac6be9/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-17T04:15:10.971162"
     }
   ],
-  "total_items": 93,
-  "last_updated": "2026-12-16T23:40:53.588172"
+  "total_items": 96,
+  "last_updated": "2026-12-17T05:20:36.700347"
 }
