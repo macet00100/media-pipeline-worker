@@ -51,7 +51,8 @@
     "lz_171074",
     "lz_171083",
     "lz_171102",
-    "lz_171105"
+    "lz_171105",
+    "lz_171104"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -861,6 +862,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-17T20:30:00+07:00",
       "created_at": "2026-12-17T05:20:36.698224"
+    },
+    "lz_171104": {
+      "title": "Mễ Khả Nấu Cháo",
+      "raw_title": "米可煮粥",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/米可煮粥_20261217_070237",
+      "qa_passed": true,
+      "coverage_percent": 89.0,
+      "schedule_slot": "2026-12-18T11:30:00+07:00",
+      "created_at": "2026-12-17T07:56:04.289434"
     }
   },
   "completed": {
@@ -2327,9 +2337,39 @@
         "title": "Công ty phá sản, bạn gái âm thầm bỏ học nuôi tôi làm lại từ đầu"
       },
       "completed_at": "2026-12-17T05:20:36.389153"
+    },
+    "lz_171104": {
+      "title": "Bí mật giấu kín nhiều năm bất ngờ bị phơi bày giữa bữa tiệc: Mễ Khả Nấu Cháo",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/米可煮粥_20261217_070237",
+      "schedule_slot": "2026-12-18T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "cdPZ-OE1f0s",
+        "video_url": "https://www.youtube.com/watch?v=cdPZ-OE1f0s",
+        "publish_at_utc": "2026-12-18T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Bí mật giấu kín nhiều năm bất ngờ bị phơi bày giữa bữa tiệc: Mễ Khả Nấu Cháo"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2259667588292983",
+        "video_url": "https://www.facebook.com/watch/?v=2259667588292983",
+        "scheduled_publish_time": 1797568200,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/米可煮粥_20261217_070237/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Bí mật giấu kín nhiều năm bất ngờ bị phơi bày giữa bữa tiệc: Mễ Khả Nấu Cháo"
+      },
+      "completed_at": "2026-12-17T07:56:04.283147"
     }
   },
-  "last_updated": "2026-12-17T05:20:36.698240",
+  "last_updated": "2026-12-17T07:56:04.289456",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
