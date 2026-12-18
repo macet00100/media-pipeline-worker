@@ -832,6 +832,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-18 20:30": {
+      "slot_key": "2026-12-18 20:30",
+      "slot_vn": "2026-12-18T20:30:00+07:00",
+      "publish_at_utc": "2026-12-18T13:30:00Z",
+      "scheduled_publish_timestamp": 1797600600,
+      "golden_hour": "20:30",
+      "date": "2026-12-18",
+      "video_id": "lz_171398",
+      "title": "Chồng tổng tài chuyển hết tài sản cho vợ, sự thật phía sau khiến ai cũng sốc",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/东北彪妻驾到娇夫恋爱脑上头了_20261218_041640",
+      "allocated_at": "2026-12-18T11:58:01.411003+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1659,7 +1674,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-18 20:30",
+      "slot_vn": "2026-12-18T20:30:00+07:00",
+      "publish_at_utc": "2026-12-18T13:30:00Z",
+      "scheduled_publish_timestamp": 1797600600,
+      "golden_hour": "20:30",
+      "date": "2026-12-18",
+      "video_id": "lz_171398",
+      "title": "Chồng tổng tài chuyển hết tài sản cho vợ, sự thật phía sau khiến ai cũng sốc",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/东北彪妻驾到娇夫恋爱脑上头了_20261218_041640",
+      "allocated_at": "2026-12-18T11:58:01.411003+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-18T06:19:36.911519+07:00"
+  "last_updated": "2026-12-18T11:58:01.411659+07:00"
 }
