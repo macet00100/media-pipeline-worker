@@ -54,7 +54,8 @@
     "lz_171105",
     "lz_171104",
     "lz_171397",
-    "lz_171398"
+    "lz_171398",
+    "lz_171396"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -891,6 +892,15 @@
       "coverage_percent": 88.6,
       "schedule_slot": "2026-12-18T20:30:00+07:00",
       "created_at": "2026-12-18T05:09:56.068914"
+    },
+    "lz_171396": {
+      "title": "Nhầm Lẫn Phu Nhân, Yêu Đúng Người",
+      "raw_title": "找错夫人，爱对人",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/找错夫人爱对人_20261218_070249",
+      "qa_passed": true,
+      "coverage_percent": 88.7,
+      "schedule_slot": "2026-12-19T11:30:00+07:00",
+      "created_at": "2026-12-18T08:12:38.407183"
     }
   },
   "completed": {
@@ -2447,9 +2457,39 @@
         "title": "Chồng tổng tài chuyển hết tài sản cho vợ, sự thật phía sau khiến ai cũng sốc"
       },
       "completed_at": "2026-12-18T05:09:56.062768"
+    },
+    "lz_171396": {
+      "title": "Vạch trần tiểu tam, CEO bắt cô giúp việc làm quản gia và đóng vai cha",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/找错夫人爱对人_20261218_070249",
+      "schedule_slot": "2026-12-19T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "Z0Beai0Sngw",
+        "video_url": "https://www.youtube.com/watch?v=Z0Beai0Sngw",
+        "publish_at_utc": "2026-12-19T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vạch trần tiểu tam, CEO bắt cô giúp việc làm quản gia và đóng vai cha"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1594228659134216",
+        "video_url": "https://www.facebook.com/watch/?v=1594228659134216",
+        "scheduled_publish_time": 1797654600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/找错夫人爱对人_20261218_070249/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vạch trần tiểu tam, CEO bắt cô giúp việc làm quản gia và đóng vai cha"
+      },
+      "completed_at": "2026-12-18T08:12:38.398867"
     }
   },
-  "last_updated": "2026-12-18T05:09:56.068935",
+  "last_updated": "2026-12-18T08:12:38.407204",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

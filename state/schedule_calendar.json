@@ -847,6 +847,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-19 11:30": {
+      "slot_key": "2026-12-19 11:30",
+      "slot_vn": "2026-12-19T11:30:00+07:00",
+      "publish_at_utc": "2026-12-19T04:30:00Z",
+      "scheduled_publish_timestamp": 1797654600,
+      "golden_hour": "11:30",
+      "date": "2026-12-19",
+      "video_id": "lz_171396",
+      "title": "Vạch trần tiểu tam, CEO bắt cô giúp việc làm quản gia và đóng vai cha",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/找错夫人爱对人_20261218_070249",
+      "allocated_at": "2026-12-18T15:01:49.306637+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1689,7 +1704,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-19 11:30",
+      "slot_vn": "2026-12-19T11:30:00+07:00",
+      "publish_at_utc": "2026-12-19T04:30:00Z",
+      "scheduled_publish_timestamp": 1797654600,
+      "golden_hour": "11:30",
+      "date": "2026-12-19",
+      "video_id": "lz_171396",
+      "title": "Vạch trần tiểu tam, CEO bắt cô giúp việc làm quản gia và đóng vai cha",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/找错夫人爱对人_20261218_070249",
+      "allocated_at": "2026-12-18T15:01:49.306637+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-18T11:58:01.411659+07:00"
+  "last_updated": "2026-12-18T15:01:49.307488+07:00"
 }
