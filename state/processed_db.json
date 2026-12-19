@@ -57,7 +57,8 @@
     "lz_171398",
     "lz_171396",
     "lz_171411",
-    "lz_171410"
+    "lz_171410",
+    "lz_171714"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -921,6 +922,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-19T20:30:00+07:00",
       "created_at": "2026-12-19T05:33:05.945320"
+    },
+    "lz_171714": {
+      "title": "Đại Năng Huyền Môn Bạo Hồng Giới Giải Trí",
+      "raw_title": "玄门大佬在娱乐圈爆红",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/玄门大佬在娱乐圈爆红_20261219_070259",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-20T11:30:00+07:00",
+      "created_at": "2026-12-19T08:42:28.290600"
     }
   },
   "completed": {
@@ -2567,9 +2577,39 @@
         "title": "Vạch trần thần y giả, Sở Tiêu xông vào sào huyệt tử thần cứu mỹ nhân"
       },
       "completed_at": "2026-12-19T05:33:05.938755"
+    },
+    "lz_171714": {
+      "title": "Thuê thủy quân hãm hại đối thủ, tiểu thư họ Tạ bị chính đồng bọn báo ngược",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/玄门大佬在娱乐圈爆红_20261219_070259",
+      "schedule_slot": "2026-12-20T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "r_kEix9OFIc",
+        "video_url": "https://www.youtube.com/watch?v=r_kEix9OFIc",
+        "publish_at_utc": "2026-12-20T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Thuê thủy quân hãm hại đối thủ, tiểu thư họ Tạ bị chính đồng bọn báo ngược"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2334432560459356",
+        "video_url": "https://www.facebook.com/watch/?v=2334432560459356",
+        "scheduled_publish_time": 1797741000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/玄门大佬在娱乐圈爆红_20261219_070259/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Thuê thủy quân hãm hại đối thủ, tiểu thư họ Tạ bị chính đồng bọn báo ngược"
+      },
+      "completed_at": "2026-12-19T08:42:28.284688"
     }
   },
-  "last_updated": "2026-12-19T05:33:05.945341",
+  "last_updated": "2026-12-19T08:42:28.290625",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

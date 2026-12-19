@@ -892,6 +892,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-20 11:30": {
+      "slot_key": "2026-12-20 11:30",
+      "slot_vn": "2026-12-20T11:30:00+07:00",
+      "publish_at_utc": "2026-12-20T04:30:00Z",
+      "scheduled_publish_timestamp": 1797741000,
+      "golden_hour": "11:30",
+      "date": "2026-12-20",
+      "video_id": "lz_171714",
+      "title": "Thuê thủy quân hãm hại đối thủ, tiểu thư họ Tạ bị chính đồng bọn báo ngược",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/玄门大佬在娱乐圈爆红_20261219_070259",
+      "allocated_at": "2026-12-19T15:30:39.727995+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1779,7 +1794,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-20 11:30",
+      "slot_vn": "2026-12-20T11:30:00+07:00",
+      "publish_at_utc": "2026-12-20T04:30:00Z",
+      "scheduled_publish_timestamp": 1797741000,
+      "golden_hour": "11:30",
+      "date": "2026-12-20",
+      "video_id": "lz_171714",
+      "title": "Thuê thủy quân hãm hại đối thủ, tiểu thư họ Tạ bị chính đồng bọn báo ngược",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/玄门大佬在娱乐圈爆红_20261219_070259",
+      "allocated_at": "2026-12-19T15:30:39.727995+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-19T12:21:42.035766+07:00"
+  "last_updated": "2026-12-19T15:30:39.728658+07:00"
 }
