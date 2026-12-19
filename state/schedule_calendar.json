@@ -877,6 +877,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-19 20:30": {
+      "slot_key": "2026-12-19 20:30",
+      "slot_vn": "2026-12-19T20:30:00+07:00",
+      "publish_at_utc": "2026-12-19T13:30:00Z",
+      "scheduled_publish_timestamp": 1797687000,
+      "golden_hour": "20:30",
+      "date": "2026-12-19",
+      "video_id": "lz_171410",
+      "title": "Vạch trần thần y giả, Sở Tiêu xông vào sào huyệt tử thần cứu mỹ nhân",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/天医下山_20261219_041704",
+      "allocated_at": "2026-12-19T12:21:42.034925+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1749,7 +1764,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-19 20:30",
+      "slot_vn": "2026-12-19T20:30:00+07:00",
+      "publish_at_utc": "2026-12-19T13:30:00Z",
+      "scheduled_publish_timestamp": 1797687000,
+      "golden_hour": "20:30",
+      "date": "2026-12-19",
+      "video_id": "lz_171410",
+      "title": "Vạch trần thần y giả, Sở Tiêu xông vào sào huyệt tử thần cứu mỹ nhân",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/天医下山_20261219_041704",
+      "allocated_at": "2026-12-19T12:21:42.034925+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-19T05:43:15.058626+07:00"
+  "last_updated": "2026-12-19T12:21:42.035766+07:00"
 }

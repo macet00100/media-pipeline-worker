@@ -2968,7 +2968,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261216/18220_e256b969/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-18T04:16:31.968843"
     },
     {
@@ -3016,8 +3016,102 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-18T04:16:31.968843"
+    },
+    {
+      "id": "lz_171714",
+      "vod_id": "171714",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "玄门大佬在娱乐圈爆红",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/4b9be2115168eeed5c11a3a3c722614b.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261217/18354_65155db0/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-19T04:16:55.994291"
+    },
+    {
+      "id": "lz_171713",
+      "vod_id": "171713",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "她一别两宽不回头",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/d14fd4db0942fc67893c652994d215db.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261217/18353_57fb3e9d/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-19T04:16:55.994291"
+    },
+    {
+      "id": "ff_100917",
+      "vod_id": "100917",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "杀敌",
+      "category": "long_series",
+      "episodes_count": 14,
+      "total_episodes": 14,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 73,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 73,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 14 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261217-1/5ebdc89c07b85336c46bdaebc543df68.jpg",
+      "m3u8_groups": [
+        "https://setup.ffzy-ting.com/20261217/48948_a89c6a32/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48949_0b66b6f7/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48950_063d72de/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48951_fa36ce39/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48952_6077a0d6/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48953_a4f08f8b/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48954_b7f3b8bc/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48955_7ae738bc/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48956_85964acb/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48957_e420ab19/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48958_b76bb256/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48959_1b9a2958/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48960_4da5eadd/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48961_91091ac3/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-19T04:16:55.994291"
     }
   ],
-  "total_items": 99,
-  "last_updated": "2026-12-18T22:55:19.244914"
+  "total_items": 102,
+  "last_updated": "2026-12-19T05:33:05.948278"
 }
