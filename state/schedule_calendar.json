@@ -907,6 +907,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-20 17:30": {
+      "slot_key": "2026-12-20 17:30",
+      "slot_vn": "2026-12-20T17:30:00+07:00",
+      "publish_at_utc": "2026-12-20T10:30:00Z",
+      "scheduled_publish_timestamp": 1797762600,
+      "golden_hour": "17:30",
+      "date": "2026-12-20",
+      "video_id": "lz_171713",
+      "title": "Sốc: Tổng tài hối hận khi biết con gái kẻ thù lại chính là cốt nhục mình",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/她一别两宽不回头_20261219_220319",
+      "allocated_at": "2026-12-20T06:09:07.500500+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1809,7 +1824,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-20 17:30",
+      "slot_vn": "2026-12-20T17:30:00+07:00",
+      "publish_at_utc": "2026-12-20T10:30:00Z",
+      "scheduled_publish_timestamp": 1797762600,
+      "golden_hour": "17:30",
+      "date": "2026-12-20",
+      "video_id": "lz_171713",
+      "title": "Sốc: Tổng tài hối hận khi biết con gái kẻ thù lại chính là cốt nhục mình",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/她一别两宽不回头_20261219_220319",
+      "allocated_at": "2026-12-20T06:09:07.500500+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-19T15:30:39.728658+07:00"
+  "last_updated": "2026-12-20T06:09:07.501122+07:00"
 }
