@@ -937,6 +937,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-21 11:30": {
+      "slot_key": "2026-12-21 11:30",
+      "slot_vn": "2026-12-21T11:30:00+07:00",
+      "publish_at_utc": "2026-12-21T04:30:00Z",
+      "scheduled_publish_timestamp": 1797827400,
+      "golden_hour": "11:30",
+      "date": "2026-12-21",
+      "video_id": "lz_171709",
+      "title": "Tông Dao là kẻ thủ ác? Bí mật đau lòng bị Lâm Chiếu vạch trần tập cuối",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/遥遥相照_20261220_071330",
+      "allocated_at": "2026-12-20T15:26:34.251620+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1869,7 +1884,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-21 11:30",
+      "slot_vn": "2026-12-21T11:30:00+07:00",
+      "publish_at_utc": "2026-12-21T04:30:00Z",
+      "scheduled_publish_timestamp": 1797827400,
+      "golden_hour": "11:30",
+      "date": "2026-12-21",
+      "video_id": "lz_171709",
+      "title": "Tông Dao là kẻ thủ ác? Bí mật đau lòng bị Lâm Chiếu vạch trần tập cuối",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/遥遥相照_20261220_071330",
+      "allocated_at": "2026-12-20T15:26:34.251620+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-20T12:43:42.387602+07:00"
+  "last_updated": "2026-12-20T15:26:34.252287+07:00"
 }

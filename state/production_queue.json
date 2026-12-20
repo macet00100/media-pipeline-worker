@@ -3162,7 +3162,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261217/18349_a5c89b2b/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-20T04:16:00.033572"
     },
     {
@@ -3191,8 +3191,89 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-20T04:16:00.033572"
+    },
+    {
+      "id": "lz_171710",
+      "vod_id": "171710",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "他从仙山归来",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/df496d1ed28f1b22ebf648229d577b41.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261217/18350_a2af26ec/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-20T07:13:21.778148"
+    },
+    {
+      "id": "lz_171707",
+      "vod_id": "171707",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "馫的味道",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/c4cc103785c49ec78dad4e76c0100dd8.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261217/18347_a84444d2/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-20T07:13:21.778148"
+    },
+    {
+      "id": "lz_171706",
+      "vod_id": "171706",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "湘江千里奔赴：戈壁上的婚约",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/db7bf48e5fce0f930c5a22f55d72829f.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261217/18346_e19a6452/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-20T07:13:21.778148"
     }
   ],
-  "total_items": 105,
-  "last_updated": "2026-12-20T05:56:25.448566"
+  "total_items": 108,
+  "last_updated": "2026-12-20T08:40:41.171943"
 }
