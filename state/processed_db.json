@@ -61,7 +61,8 @@
     "lz_171714",
     "lz_171713",
     "lz_171712",
-    "lz_171709"
+    "lz_171709",
+    "lz_171708"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -971,6 +972,15 @@
       "coverage_percent": 89.2,
       "schedule_slot": "2026-12-21T11:30:00+07:00",
       "created_at": "2026-12-20T08:40:41.169226"
+    },
+    "lz_171708": {
+      "title": "Di Nguyện Đầu Tiên, Cho Phép Em Yêu Anh Điên Cuồng",
+      "raw_title": "遗愿首条，许我放肆爱你",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/遗愿首条许我放肆爱你_20261220_220306",
+      "qa_passed": true,
+      "coverage_percent": 88.5,
+      "schedule_slot": "2026-12-21T17:30:00+07:00",
+      "created_at": "2026-12-20T22:46:39.495732"
     }
   },
   "completed": {
@@ -2737,9 +2747,39 @@
         "title": "Tông Dao là kẻ thủ ác? Bí mật đau lòng bị Lâm Chiếu vạch trần tập cuối"
       },
       "completed_at": "2026-12-20T08:40:41.163164"
+    },
+    "lz_171708": {
+      "title": "Công khai thân phận thừa kế, cô gái khiến kẻ phản diện mất trắng tất cả",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/遗愿首条许我放肆爱你_20261220_220306",
+      "schedule_slot": "2026-12-21T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "vSokSlKUB90",
+        "video_url": "https://www.youtube.com/watch?v=vSokSlKUB90",
+        "publish_at_utc": "2026-12-21T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Công khai thân phận thừa kế, cô gái khiến kẻ phản diện mất trắng tất cả"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1865813457894249",
+        "video_url": "https://www.facebook.com/watch/?v=1865813457894249",
+        "scheduled_publish_time": 1797849000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/遗愿首条许我放肆爱你_20261220_220306/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Công khai thân phận thừa kế, cô gái khiến kẻ phản diện mất trắng tất cả"
+      },
+      "completed_at": "2026-12-20T22:46:39.489759"
     }
   },
-  "last_updated": "2026-12-20T08:40:41.169248",
+  "last_updated": "2026-12-20T22:46:39.495751",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

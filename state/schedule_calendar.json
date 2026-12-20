@@ -952,6 +952,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-21 17:30": {
+      "slot_key": "2026-12-21 17:30",
+      "slot_vn": "2026-12-21T17:30:00+07:00",
+      "publish_at_utc": "2026-12-21T10:30:00Z",
+      "scheduled_publish_timestamp": 1797849000,
+      "golden_hour": "17:30",
+      "date": "2026-12-21",
+      "video_id": "lz_171708",
+      "title": "Công khai thân phận thừa kế, cô gái khiến kẻ phản diện mất trắng tất cả",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/遗愿首条许我放肆爱你_20261220_220306",
+      "allocated_at": "2026-12-21T05:35:50.688514+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -1899,7 +1914,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-21 17:30",
+      "slot_vn": "2026-12-21T17:30:00+07:00",
+      "publish_at_utc": "2026-12-21T10:30:00Z",
+      "scheduled_publish_timestamp": 1797849000,
+      "golden_hour": "17:30",
+      "date": "2026-12-21",
+      "video_id": "lz_171708",
+      "title": "Công khai thân phận thừa kế, cô gái khiến kẻ phản diện mất trắng tất cả",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/遗愿首条许我放肆爱你_20261220_220306",
+      "allocated_at": "2026-12-21T05:35:50.688514+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-20T15:26:34.252287+07:00"
+  "last_updated": "2026-12-21T05:35:50.689224+07:00"
 }
