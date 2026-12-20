@@ -3014,7 +3014,7 @@
         "https://super.ffzy-online6.com/20261218/48289_0d810f5f/index.m3u8",
         "https://super.ffzy-online6.com/20261217/48254_a73e4449/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-18T04:16:31.968843"
     },
     {
@@ -3108,10 +3108,91 @@
         "https://setup.ffzy-ting.com/20261217/48960_4da5eadd/index.m3u8",
         "https://setup.ffzy-ting.com/20261217/48961_91091ac3/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-19T04:16:55.994291"
+    },
+    {
+      "id": "lz_171712",
+      "vod_id": "171712",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "纵横都市之屠龙少女",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/30adeb759b9c64c7db35063e2d5a4270.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261217/18352_7bc41fa3/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-20T04:16:00.033572"
+    },
+    {
+      "id": "lz_171709",
+      "vod_id": "171709",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "遥遥相照",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/b1ec730a686c2b1fde2da1e55e5df510.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261217/18349_a5c89b2b/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-20T04:16:00.033572"
+    },
+    {
+      "id": "lz_171708",
+      "vod_id": "171708",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "遗愿首条，许我放肆爱你",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/f13acf4d9306093ab15f3bd7838d441c.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261217/18348_41f7c71e/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-20T04:16:00.033572"
     }
   ],
-  "total_items": 102,
-  "last_updated": "2026-12-19T23:23:09.483334"
+  "total_items": 105,
+  "last_updated": "2026-12-20T05:56:25.448566"
 }

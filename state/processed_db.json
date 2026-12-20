@@ -59,7 +59,8 @@
     "lz_171411",
     "lz_171410",
     "lz_171714",
-    "lz_171713"
+    "lz_171713",
+    "lz_171712"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -426,6 +427,16 @@
       "title": "唐朝诡案之妖异录",
       "reason": "Tải tập #5 thất bại từ: https://super.ffzy-online6.com/20261212/47829_0ba500d1/index.m3u8",
       "failed_at": "2026-12-16T22:29:25.931728"
+    },
+    "ff_100875": {
+      "title": "厨娘·雪见问情",
+      "reason": "Tải tập #2 thất bại từ: https://super.ffzy-online6.com/20261215/48058_b9988826/index.m3u8",
+      "failed_at": "2026-12-20T04:25:43.217481"
+    },
+    "ff_100917": {
+      "title": "杀敌",
+      "reason": "Tải tập #3 thất bại từ: https://setup.ffzy-ting.com/20261217/48950_063d72de/index.m3u8",
+      "failed_at": "2026-12-20T04:40:54.506597"
     }
   },
   "pending_review": {
@@ -941,6 +952,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-20T17:30:00+07:00",
       "created_at": "2026-12-19T23:23:09.480704"
+    },
+    "lz_171712": {
+      "title": "Đô Thị Tung Hoành: Thiếu Nữ Đồ Long",
+      "raw_title": "纵横都市之屠龙少女",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/纵横都市之屠龙少女_20261220_044101",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-20T20:30:00+07:00",
+      "created_at": "2026-12-20T05:56:25.444653"
     }
   },
   "completed": {
@@ -2647,9 +2667,39 @@
         "title": "Sốc: Tổng tài hối hận khi biết con gái kẻ thù lại chính là cốt nhục mình"
       },
       "completed_at": "2026-12-19T23:23:09.474835"
+    },
+    "lz_171712": {
+      "title": "Vạch trần thầy tu giả danh, thiếu nữ tung chiêu khiến kẻ ác hiện nguyên hình",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/纵横都市之屠龙少女_20261220_044101",
+      "schedule_slot": "2026-12-20T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "ZcfYADRGGDM",
+        "video_url": "https://www.youtube.com/watch?v=ZcfYADRGGDM",
+        "publish_at_utc": "2026-12-20T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vạch trần thầy tu giả danh, thiếu nữ tung chiêu khiến kẻ ác hiện nguyên hình"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1830308764850834",
+        "video_url": "https://www.facebook.com/watch/?v=1830308764850834",
+        "scheduled_publish_time": 1797773400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/纵横都市之屠龙少女_20261220_044101/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vạch trần thầy tu giả danh, thiếu nữ tung chiêu khiến kẻ ác hiện nguyên hình"
+      },
+      "completed_at": "2026-12-20T05:56:25.436208"
     }
   },
-  "last_updated": "2026-12-19T23:23:09.480726",
+  "last_updated": "2026-12-20T05:56:25.444686",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
