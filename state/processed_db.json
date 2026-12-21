@@ -63,7 +63,8 @@
     "lz_171712",
     "lz_171709",
     "lz_171708",
-    "lz_171710"
+    "lz_171710",
+    "lz_171707"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -991,6 +992,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-21T20:30:00+07:00",
       "created_at": "2026-12-21T05:39:28.180389"
+    },
+    "lz_171707": {
+      "title": "Hương Vị Hinh",
+      "raw_title": "馫的味道",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/馫的味道_20261221_071256",
+      "qa_passed": true,
+      "coverage_percent": 88.0,
+      "schedule_slot": "2026-12-22T11:30:00+07:00",
+      "created_at": "2026-12-21T07:49:01.959430"
     }
   },
   "completed": {
@@ -2817,9 +2827,39 @@
         "title": "Bắt cóc em gái để uy hiếp, cái kết kinh hoàng cho kẻ dám thách thức cao thủ"
       },
       "completed_at": "2026-12-21T05:39:28.173399"
+    },
+    "lz_171707": {
+      "title": "Đem món ăn kỷ vật của mẹ kế đi thi, thiếu gia tức giận vạch trần bí mật",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/馫的味道_20261221_071256",
+      "schedule_slot": "2026-12-22T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "mh0UhmewkcQ",
+        "video_url": "https://www.youtube.com/watch?v=mh0UhmewkcQ",
+        "publish_at_utc": "2026-12-22T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Đem món ăn kỷ vật của mẹ kế đi thi, thiếu gia tức giận vạch trần bí mật"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1475521178068741",
+        "video_url": "https://www.facebook.com/watch/?v=1475521178068741",
+        "scheduled_publish_time": 1797913800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/馫的味道_20261221_071256/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Đem món ăn kỷ vật của mẹ kế đi thi, thiếu gia tức giận vạch trần bí mật"
+      },
+      "completed_at": "2026-12-21T07:49:01.953779"
     }
   },
-  "last_updated": "2026-12-21T05:39:28.180409",
+  "last_updated": "2026-12-21T07:49:01.959445",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

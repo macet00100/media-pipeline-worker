@@ -3243,7 +3243,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261217/18347_a84444d2/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-20T07:13:21.778148"
     },
     {
@@ -3272,8 +3272,101 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-20T07:13:21.778148"
+    },
+    {
+      "id": "lz_172056",
+      "vod_id": "172056",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "这场合约他先动了心",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/3757fe6d06a7c076124a0b1a16d917ce.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18644_598ddcf2/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-21T07:12:49.360761"
+    },
+    {
+      "id": "lz_172055",
+      "vod_id": "172055",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "星河入我怀",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/a25fbea7407d335f7dbb8420602f9e1b.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18643_3b46e7cb/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-21T07:12:49.360761"
+    },
+    {
+      "id": "ff_100998",
+      "vod_id": "100998",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "读心仵作",
+      "category": "long_series",
+      "episodes_count": 13,
+      "total_episodes": 13,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 73,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 73,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 13 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261221-1/df767848fedfc4601643a3ea85fe43e7.jpg",
+      "m3u8_groups": [
+        "https://super.ffzy-online6.com/20261221/48529_2a3a716a/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48517_0eeda8e4/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48518_ef419872/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48519_e1b0f4a8/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48530_d7e2dee2/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48521_fc0a87e4/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48522_7e005ca9/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48531_a838fbd5/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48524_87948c8b/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48525_ef5d2bfe/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48526_03efea10/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48527_fac7d804/index.m3u8",
+        "https://super.ffzy-online6.com/20261221/48528_3d843a7e/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-21T07:12:49.360761"
     }
   ],
-  "total_items": 108,
-  "last_updated": "2026-12-21T05:39:28.183631"
+  "total_items": 111,
+  "last_updated": "2026-12-21T07:49:01.961840"
 }
