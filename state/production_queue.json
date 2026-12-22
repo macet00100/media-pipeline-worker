@@ -3324,7 +3324,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261220/18643_3b46e7cb/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-21T07:12:49.360761"
     },
     {
@@ -3365,8 +3365,89 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-21T07:12:49.360761"
+    },
+    {
+      "id": "lz_172087",
+      "vod_id": "172087",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "闺蜜私房话误发给王爷了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/06cc38fcc22fddba7adcb3c6d70809e8.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18615_153b4ffd/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-22T04:15:59.993917"
+    },
+    {
+      "id": "lz_172054",
+      "vod_id": "172054",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "心跳的第七次颤栗",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/edb5fd45f7b08d762aa074b978a8d02b.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18641_a50bfb0e/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-22T04:15:59.993917"
+    },
+    {
+      "id": "lz_172053",
+      "vod_id": "172053",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "夏浅不知野",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/14af3b1790239c38668e9f47a1c4e250.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18640_a5ae562f/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-22T04:15:59.993917"
     }
   ],
-  "total_items": 111,
-  "last_updated": "2026-12-21T22:53:21.692445"
+  "total_items": 114,
+  "last_updated": "2026-12-22T05:06:16.833672"
 }
