@@ -1042,6 +1042,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-23 17:30": {
+      "slot_key": "2026-12-23 17:30",
+      "slot_vn": "2026-12-23T17:30:00+07:00",
+      "publish_at_utc": "2026-12-23T10:30:00Z",
+      "scheduled_publish_timestamp": 1798021800,
+      "golden_hour": "17:30",
+      "date": "2026-12-23",
+      "video_id": "lz_172054",
+      "title": "Phẫu thuật ghép tim 7 năm trước: Bí mật kinh hoàng bị Vương Giai Giai lật tẩy",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/心跳的第七次颤栗_20261222_220305",
+      "allocated_at": "2026-12-23T05:47:12.979588+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2079,7 +2094,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-23 17:30",
+      "slot_vn": "2026-12-23T17:30:00+07:00",
+      "publish_at_utc": "2026-12-23T10:30:00Z",
+      "scheduled_publish_timestamp": 1798021800,
+      "golden_hour": "17:30",
+      "date": "2026-12-23",
+      "video_id": "lz_172054",
+      "title": "Phẫu thuật ghép tim 7 năm trước: Bí mật kinh hoàng bị Vương Giai Giai lật tẩy",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/心跳的第七次颤栗_20261222_220305",
+      "allocated_at": "2026-12-23T05:47:12.979588+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-22T15:45:04.596186+07:00"
+  "last_updated": "2026-12-23T05:47:12.980607+07:00"
 }

@@ -67,7 +67,8 @@
     "lz_171707",
     "lz_172056",
     "lz_172055",
-    "lz_172087"
+    "lz_172087",
+    "lz_172054"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1036,6 +1037,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-23T11:30:00+07:00",
       "created_at": "2026-12-22T08:58:48.858491"
+    },
+    "lz_172054": {
+      "title": "Nhịp Đập Thứ Bảy",
+      "raw_title": "心跳的第七次颤栗",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/心跳的第七次颤栗_20261222_220305",
+      "qa_passed": true,
+      "coverage_percent": 88.6,
+      "schedule_slot": "2026-12-23T17:30:00+07:00",
+      "created_at": "2026-12-22T22:58:21.501301"
     }
   },
   "completed": {
@@ -2982,9 +2992,39 @@
         "title": "Sự thật chấn động đằng sau màn phản bội khiến kẻ ác trả giá đắt - Tâm Sự Thầm"
       },
       "completed_at": "2026-12-22T08:58:48.851223"
+    },
+    "lz_172054": {
+      "title": "Phẫu thuật ghép tim 7 năm trước: Bí mật kinh hoàng bị Vương Giai Giai lật tẩy",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/心跳的第七次颤栗_20261222_220305",
+      "schedule_slot": "2026-12-23T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "WYsalDdFVsg",
+        "video_url": "https://www.youtube.com/watch?v=WYsalDdFVsg",
+        "publish_at_utc": "2026-12-23T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Phẫu thuật ghép tim 7 năm trước: Bí mật kinh hoàng bị Vương Giai Giai lật tẩy"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1713280310491435",
+        "video_url": "https://www.facebook.com/watch/?v=1713280310491435",
+        "scheduled_publish_time": 1798021800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/心跳的第七次颤栗_20261222_220305/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Phẫu thuật ghép tim 7 năm trước: Bí mật kinh hoàng bị Vương Giai Giai lật tẩy"
+      },
+      "completed_at": "2026-12-22T22:58:21.492121"
     }
   },
-  "last_updated": "2026-12-22T08:58:48.858510",
+  "last_updated": "2026-12-22T22:58:21.501328",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
