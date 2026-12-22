@@ -66,7 +66,8 @@
     "lz_171710",
     "lz_171707",
     "lz_172056",
-    "lz_172055"
+    "lz_172055",
+    "lz_172087"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1026,6 +1027,15 @@
       "coverage_percent": 88.5,
       "schedule_slot": "2026-12-22T20:30:00+07:00",
       "created_at": "2026-12-22T05:06:16.830845"
+    },
+    "lz_172087": {
+      "title": "Tâm Sự Thầm Kín Gửi Nhầm Vương Gia",
+      "raw_title": "闺蜜私房话误发给王爷了",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闺蜜私房话误发给王爷了_20261222_070302",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-23T11:30:00+07:00",
+      "created_at": "2026-12-22T08:58:48.858491"
     }
   },
   "completed": {
@@ -2942,9 +2952,39 @@
         "title": "Giả điên để vạch trần gia tộc, cô gái đánh tính mạng vì người yêu"
       },
       "completed_at": "2026-12-22T05:06:16.824471"
+    },
+    "lz_172087": {
+      "title": "Sự thật chấn động đằng sau màn phản bội khiến kẻ ác trả giá đắt - Tâm Sự Thầm",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闺蜜私房话误发给王爷了_20261222_070302",
+      "schedule_slot": "2026-12-23T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "xcF0uyjcM1I",
+        "video_url": "https://www.youtube.com/watch?v=xcF0uyjcM1I",
+        "publish_at_utc": "2026-12-23T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Sự thật chấn động đằng sau màn phản bội khiến kẻ ác trả giá đắt - Tâm Sự Thầm"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2939069019806471",
+        "video_url": "https://www.facebook.com/watch/?v=2939069019806471",
+        "scheduled_publish_time": 1798000200,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闺蜜私房话误发给王爷了_20261222_070302/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Sự thật chấn động đằng sau màn phản bội khiến kẻ ác trả giá đắt - Tâm Sự Thầm"
+      },
+      "completed_at": "2026-12-22T08:58:48.851223"
     }
   },
-  "last_updated": "2026-12-22T05:06:16.830871",
+  "last_updated": "2026-12-22T08:58:48.858510",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
