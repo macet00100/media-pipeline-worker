@@ -3363,7 +3363,7 @@
         "https://super.ffzy-online6.com/20261221/48527_fac7d804/index.m3u8",
         "https://super.ffzy-online6.com/20261221/48528_3d843a7e/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-21T07:12:49.360761"
     },
     {
@@ -3444,10 +3444,110 @@
       "m3u8_groups": [
         "https://lzv34.com/20261220/18640_a5ae562f/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-22T04:15:59.993917"
+    },
+    {
+      "id": "lz_172052",
+      "vod_id": "172052",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "我是恋综王牌男嘉宾",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/6ef6ccb8bf044ab3e7cc59135839a86f.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18639_0b8f926f/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-23T04:11:56.613670"
+    },
+    {
+      "id": "lz_172051",
+      "vod_id": "172051",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "天道银行",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/f78e5c3b6b6704f6c6d2677172d2dd9c.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18638_661a57a0/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-23T04:11:56.613670"
+    },
+    {
+      "id": "lz_171751",
+      "vod_id": "171751",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "法医罪影",
+      "category": "long_series",
+      "episodes_count": 20,
+      "total_episodes": 20,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 73,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 73,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 20 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261219-1/ff99fbc3802d6aed5af1464ece554e63.webp",
+      "m3u8_groups": [
+        "https://v.lzcdn27.com/20261219/24250_836d46e7/index.m3u8",
+        "https://v.lzcdn27.com/20261219/24252_f8711ef0/index.m3u8",
+        "https://v.lzcdn27.com/20261219/24251_c357a588/index.m3u8",
+        "https://v.lzcdn27.com/20261219/24248_71a1feeb/index.m3u8",
+        "https://v.lzcdn27.com/20261219/24249_8c006d34/index.m3u8",
+        "https://v.lzcdn27.com/20261219/24247_3382fd13/index.m3u8",
+        "https://v.lzcdn27.com/20261219/24245_50e18e2a/index.m3u8",
+        "https://v.lzcdn27.com/20261219/24246_74d7aa7d/index.m3u8",
+        "https://v.lzcdn27.com/20261220/24295_2555dc5e/index.m3u8",
+        "https://v.lzcdn27.com/20261220/24297_4bd2ed3d/index.m3u8",
+        "https://v.lzcdn27.com/20261220/24296_80a25051/index.m3u8",
+        "https://v.lzcdn27.com/20261220/24299_42dba4bf/index.m3u8",
+        "https://v.lzcdn27.com/20261221/24375_7b162215/index.m3u8",
+        "https://v.lzcdn27.com/20261221/24376_58e3903f/index.m3u8",
+        "https://v.lzcdn27.com/20261221/24377_5978ef21/index.m3u8",
+        "https://v.lzcdn27.com/20261221/24378_e241fbb2/index.m3u8",
+        "https://v.lzcdn27.com/20261222/24470_2711126f/index.m3u8",
+        "https://v.lzcdn27.com/20261222/24471_83b1e8ea/index.m3u8",
+        "https://v.lzcdn27.com/20261222/24472_8f0f3c7a/index.m3u8",
+        "https://v.lzcdn27.com/20261222/24473_4f4b361d/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-23T04:11:56.613670"
     }
   ],
-  "total_items": 114,
-  "last_updated": "2026-12-22T22:58:21.505618"
+  "total_items": 117,
+  "last_updated": "2026-12-23T04:51:26.918747"
 }
