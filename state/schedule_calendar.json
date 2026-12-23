@@ -1072,6 +1072,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-24 11:30": {
+      "slot_key": "2026-12-24 11:30",
+      "slot_vn": "2026-12-24T11:30:00+07:00",
+      "publish_at_utc": "2026-12-24T04:30:00Z",
+      "scheduled_publish_timestamp": 1798086600,
+      "golden_hour": "11:30",
+      "date": "2026-12-24",
+      "video_id": "lz_172052",
+      "title": "Hạ thuốc hại chồng sắp cưới, tiểu thư nhận cái kết đắng ngay trên lễ đính hôn",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我是恋综王牌男嘉宾_20261223_070319",
+      "allocated_at": "2026-12-23T14:59:27.187964+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2139,7 +2154,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-24 11:30",
+      "slot_vn": "2026-12-24T11:30:00+07:00",
+      "publish_at_utc": "2026-12-24T04:30:00Z",
+      "scheduled_publish_timestamp": 1798086600,
+      "golden_hour": "11:30",
+      "date": "2026-12-24",
+      "video_id": "lz_172052",
+      "title": "Hạ thuốc hại chồng sắp cưới, tiểu thư nhận cái kết đắng ngay trên lễ đính hôn",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/我是恋综王牌男嘉宾_20261223_070319",
+      "allocated_at": "2026-12-23T14:59:27.187964+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-23T11:41:25.038932+07:00"
+  "last_updated": "2026-12-23T14:59:27.188829+07:00"
 }
