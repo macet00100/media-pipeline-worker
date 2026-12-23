@@ -3498,7 +3498,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261220/18638_661a57a0/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-23T04:11:56.613670"
     },
     {
@@ -3546,8 +3546,108 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-23T04:11:56.613670"
+    },
+    {
+      "id": "lz_172049",
+      "vod_id": "172049",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "十方武圣短剧",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/e04e86b78609ea8a9f676b072c403c10.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18636_de15f7f3/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-23T22:17:46.532239"
+    },
+    {
+      "id": "lz_172027",
+      "vod_id": "172027",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "请和这样的我恋爱吧短剧",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/825856028f3f4e294489e32d7ded9542.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261218/18610_ced50033/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-23T22:17:46.532239"
+    },
+    {
+      "id": "ff_100802",
+      "vod_id": "100802",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "火场追凶",
+      "category": "long_series",
+      "episodes_count": 20,
+      "total_episodes": 20,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 76,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 76,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [真相], độ trọn vẹn 20 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261211-1/f5e22c554c2561bc9633454185d0d126.jpg",
+      "m3u8_groups": [
+        "https://setup.ffzy-ting.com/20261211/48700_08a7badf/index.m3u8",
+        "https://setup.ffzy-ting.com/20261211/48701_971b4cd5/index.m3u8",
+        "https://setup.ffzy-ting.com/20261211/48702_3208ff3e/index.m3u8",
+        "https://setup.ffzy-ting.com/20261211/48703_98ca0fc9/index.m3u8",
+        "https://setup.ffzy-ting.com/20261212/48731_f7ca7d02/index.m3u8",
+        "https://setup.ffzy-ting.com/20261212/48732_a3d3dbc8/index.m3u8",
+        "https://setup.ffzy-ting.com/20261213/48762_4dd9f235/index.m3u8",
+        "https://setup.ffzy-ting.com/20261214/48806_0e72e517/index.m3u8",
+        "https://setup.ffzy-ting.com/20261215/48836_161a5db4/index.m3u8",
+        "https://setup.ffzy-ting.com/20261216/48884_5d8297e4/index.m3u8",
+        "https://setup.ffzy-ting.com/20261217/48943_1b8a4d1c/index.m3u8",
+        "https://setup.ffzy-ting.com/20261218/48995_d858f474/index.m3u8",
+        "https://setup.ffzy-ting.com/20261219/49057_f45441ae/index.m3u8",
+        "https://setup.ffzy-ting.com/20261220/49089_48e52fa3/index.m3u8",
+        "https://setup.ffzy-ting.com/20261221/49132_018b1d3e/index.m3u8",
+        "https://setup.ffzy-ting.com/20261222/49188_f29ef36d/index.m3u8",
+        "https://setup.ffzy-ting.com/20261223/49257_c7f32eb1/index.m3u8",
+        "https://setup.ffzy-ting.com/20261223/49258_0fcbf0a2/index.m3u8",
+        "https://setup.ffzy-ting.com/20261223/49259_9c8d31c0/index.m3u8",
+        "https://setup.ffzy-ting.com/20261223/49260_0f70d19c/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-23T22:17:46.532239"
     }
   ],
-  "total_items": 117,
-  "last_updated": "2026-12-23T08:12:03.065268"
+  "total_items": 120,
+  "last_updated": "2026-12-23T23:35:12.751225"
 }

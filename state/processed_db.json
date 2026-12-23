@@ -70,7 +70,8 @@
     "lz_172087",
     "lz_172054",
     "lz_172053",
-    "lz_172052"
+    "lz_172052",
+    "lz_172051"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1071,6 +1072,15 @@
       "coverage_percent": 88.9,
       "schedule_slot": "2026-12-24T11:30:00+07:00",
       "created_at": "2026-12-23T08:12:03.061767"
+    },
+    "lz_172051": {
+      "title": "Ngân Hàng Thiên Đạo",
+      "raw_title": "天道银行",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/天道银行_20261223_221755",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-24T17:30:00+07:00",
+      "created_at": "2026-12-23T23:35:12.747645"
     }
   },
   "completed": {
@@ -3107,9 +3117,39 @@
         "title": "Hạ thuốc hại chồng sắp cưới, tiểu thư nhận cái kết đắng ngay trên lễ đính hôn"
       },
       "completed_at": "2026-12-23T08:12:03.054343"
+    },
+    "lz_172051": {
+      "title": "Bị môn phái truy sát, chàng trai liều mình nuốt chửng kẻ địch để đột phá",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/天道银行_20261223_221755",
+      "schedule_slot": "2026-12-24T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "jqvHQh_jcyw",
+        "video_url": "https://www.youtube.com/watch?v=jqvHQh_jcyw",
+        "publish_at_utc": "2026-12-24T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Bị môn phái truy sát, chàng trai liều mình nuốt chửng kẻ địch để đột phá"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2500847527325447",
+        "video_url": "https://www.facebook.com/watch/?v=2500847527325447",
+        "scheduled_publish_time": 1798108200,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/天道银行_20261223_221755/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Bị môn phái truy sát, chàng trai liều mình nuốt chửng kẻ địch để đột phá"
+      },
+      "completed_at": "2026-12-23T23:35:12.739990"
     }
   },
-  "last_updated": "2026-12-23T08:12:03.061786",
+  "last_updated": "2026-12-23T23:35:12.747664",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

@@ -1087,6 +1087,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-24 17:30": {
+      "slot_key": "2026-12-24 17:30",
+      "slot_vn": "2026-12-24T17:30:00+07:00",
+      "publish_at_utc": "2026-12-24T10:30:00Z",
+      "scheduled_publish_timestamp": 1798108200,
+      "golden_hour": "17:30",
+      "date": "2026-12-24",
+      "video_id": "lz_172051",
+      "title": "Bị môn phái truy sát, chàng trai liều mình nuốt chửng kẻ địch để đột phá",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/天道银行_20261223_221755",
+      "allocated_at": "2026-12-24T06:21:41.738649+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2169,7 +2184,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-24 17:30",
+      "slot_vn": "2026-12-24T17:30:00+07:00",
+      "publish_at_utc": "2026-12-24T10:30:00Z",
+      "scheduled_publish_timestamp": 1798108200,
+      "golden_hour": "17:30",
+      "date": "2026-12-24",
+      "video_id": "lz_172051",
+      "title": "Bị môn phái truy sát, chàng trai liều mình nuốt chửng kẻ địch để đột phá",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/天道银行_20261223_221755",
+      "allocated_at": "2026-12-24T06:21:41.738649+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-23T14:59:27.188829+07:00"
+  "last_updated": "2026-12-24T06:21:41.739548+07:00"
 }
