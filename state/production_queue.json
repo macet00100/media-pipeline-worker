@@ -3544,7 +3544,7 @@
         "https://v.lzcdn27.com/20261222/24472_8f0f3c7a/index.m3u8",
         "https://v.lzcdn27.com/20261222/24473_4f4b361d/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-23T04:11:56.613670"
     },
     {
@@ -3571,7 +3571,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261220/18636_de15f7f3/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-23T22:17:46.532239"
     },
     {
@@ -3649,5 +3649,5 @@
     }
   ],
   "total_items": 120,
-  "last_updated": "2026-12-23T23:35:12.751225"
+  "last_updated": "2026-12-24T06:04:56.870452"
 }

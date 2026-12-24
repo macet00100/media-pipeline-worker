@@ -71,7 +71,8 @@
     "lz_172054",
     "lz_172053",
     "lz_172052",
-    "lz_172051"
+    "lz_172051",
+    "lz_172049"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -458,6 +459,11 @@
       "title": "读心仵作",
       "reason": "Tải tập #2 thất bại từ: https://super.ffzy-online6.com/20261221/48517_0eeda8e4/index.m3u8",
       "failed_at": "2026-12-23T04:15:31.329942"
+    },
+    "lz_171751": {
+      "title": "法医罪影",
+      "reason": "Tải tập #6 thất bại từ: https://v.lzcdn27.com/20261219/24247_3382fd13/index.m3u8",
+      "failed_at": "2026-12-24T04:38:05.094675"
     }
   },
   "pending_review": {
@@ -1081,6 +1087,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-24T17:30:00+07:00",
       "created_at": "2026-12-23T23:35:12.747645"
+    },
+    "lz_172049": {
+      "title": "Thập Phương Võ Thánh",
+      "raw_title": "十方武圣短剧",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/十方武圣短剧_20261224_043820",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-24T20:30:00+07:00",
+      "created_at": "2026-12-24T06:04:56.867361"
     }
   },
   "completed": {
@@ -3147,9 +3162,39 @@
         "title": "Bị môn phái truy sát, chàng trai liều mình nuốt chửng kẻ địch để đột phá"
       },
       "completed_at": "2026-12-23T23:35:12.739990"
+    },
+    "lz_172049": {
+      "title": "Tiêu cục vỡ nợ, Ngụy Hợp tung chiêu cuối lật kèo kẻ đứng sau bóng tối",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/十方武圣短剧_20261224_043820",
+      "schedule_slot": "2026-12-24T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "6fFw8P8Vxes",
+        "video_url": "https://www.youtube.com/watch?v=6fFw8P8Vxes",
+        "publish_at_utc": "2026-12-24T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Tiêu cục vỡ nợ, Ngụy Hợp tung chiêu cuối lật kèo kẻ đứng sau bóng tối"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1357990656434466",
+        "video_url": "https://www.facebook.com/watch/?v=1357990656434466",
+        "scheduled_publish_time": 1798119000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/十方武圣短剧_20261224_043820/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Tiêu cục vỡ nợ, Ngụy Hợp tung chiêu cuối lật kèo kẻ đứng sau bóng tối"
+      },
+      "completed_at": "2026-12-24T06:04:56.860549"
     }
   },
-  "last_updated": "2026-12-23T23:35:12.747664",
+  "last_updated": "2026-12-24T06:04:56.867387",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
