@@ -3644,7 +3644,7 @@
         "https://setup.ffzy-ting.com/20261223/49259_9c8d31c0/index.m3u8",
         "https://setup.ffzy-ting.com/20261223/49260_0f70d19c/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-23T22:17:46.532239"
     },
     {
@@ -3671,7 +3671,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261220/18637_9eaca1c7/index.m3u8"
       ],
-      "status": "queued",
+      "status": "copyright_blocked",
       "queued_at": "2026-12-24T07:32:24.166598"
     },
     {
@@ -3698,7 +3698,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261220/18635_be652719/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-24T07:32:24.166598"
     },
     {
@@ -3741,5 +3741,5 @@
     }
   ],
   "total_items": 123,
-  "last_updated": "2026-12-24T08:25:06.937427"
+  "last_updated": "2026-12-24T22:53:52.672523"
 }

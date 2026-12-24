@@ -1132,6 +1132,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-25 17:30": {
+      "slot_key": "2026-12-25 17:30",
+      "slot_vn": "2026-12-25T17:30:00+07:00",
+      "publish_at_utc": "2026-12-25T10:30:00Z",
+      "scheduled_publish_timestamp": 1798194600,
+      "golden_hour": "17:30",
+      "date": "2026-12-25",
+      "video_id": "lz_172050",
+      "title": "Giả câm để che giấu bí mật, cô gái hoảng loạn khi nam chính ép đi hẹn hò",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/她的心声他听上头了_20261224_220301",
+      "allocated_at": "2026-12-25T05:33:43.725478+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2259,7 +2274,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-25 17:30",
+      "slot_vn": "2026-12-25T17:30:00+07:00",
+      "publish_at_utc": "2026-12-25T10:30:00Z",
+      "scheduled_publish_timestamp": 1798194600,
+      "golden_hour": "17:30",
+      "date": "2026-12-25",
+      "video_id": "lz_172050",
+      "title": "Giả câm để che giấu bí mật, cô gái hoảng loạn khi nam chính ép đi hẹn hò",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/她的心声他听上头了_20261224_220301",
+      "allocated_at": "2026-12-25T05:33:43.725478+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-24T15:13:48.792583+07:00"
+  "last_updated": "2026-12-25T05:33:43.726373+07:00"
 }

@@ -465,6 +465,21 @@
       "title": "法医罪影",
       "reason": "Tải tập #6 thất bại từ: https://v.lzcdn27.com/20261219/24247_3382fd13/index.m3u8",
       "failed_at": "2026-12-24T04:38:05.094675"
+    },
+    "lz_172050": {
+      "title": "她的心声，他听上头了",
+      "reason": "[QA GATE BLOCKED] Gói xét duyệt không vượt qua cổng QA (passed=False). Nghiêm cấm upload!",
+      "failed_at": "2026-12-24T22:34:29.133552"
+    },
+    "lz_172048": {
+      "title": "六绝之雪刀乱江湖",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-24T22:34:52.457158"
+    },
+    "ff_100802": {
+      "title": "火场追凶",
+      "reason": "Tải tập #2 thất bại từ: https://setup.ffzy-ting.com/20261211/48701_971b4cd5/index.m3u8",
+      "failed_at": "2026-12-24T22:53:52.668294"
     }
   },
   "pending_review": {
@@ -3234,12 +3249,17 @@
       "completed_at": "2026-12-24T08:25:06.923037"
     }
   },
-  "last_updated": "2026-12-24T08:25:06.932889",
+  "last_updated": "2026-12-24T22:53:52.668342",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
       "reason": "Chặn vùng lãnh thổ do bản quyền YouTube Content ID (số quốc gia bị chặn: 249, chặn tại VN: True)",
       "blocked_at": "2026-11-26T04:48:51.389983"
+    },
+    "lz_172050": {
+      "title": "她的心声，他听上头了",
+      "reason": "[QA GATE BLOCKED] Gói xét duyệt không vượt qua cổng QA (passed=False). Nghiêm cấm upload!",
+      "blocked_at": "2026-12-24T22:34:29.133552"
     }
   }
 }
