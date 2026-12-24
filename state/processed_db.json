@@ -72,7 +72,8 @@
     "lz_172053",
     "lz_172052",
     "lz_172051",
-    "lz_172049"
+    "lz_172049",
+    "lz_172027"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1096,6 +1097,15 @@
       "coverage_percent": 89.2,
       "schedule_slot": "2026-12-24T20:30:00+07:00",
       "created_at": "2026-12-24T06:04:56.867361"
+    },
+    "lz_172027": {
+      "title": "Hãy Yêu Người Như Tôi",
+      "raw_title": "请和这样的我恋爱吧短剧",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/请和这样的我恋爱吧短剧_20261224_073232",
+      "qa_passed": true,
+      "coverage_percent": 88.5,
+      "schedule_slot": "2026-12-25T11:30:00+07:00",
+      "created_at": "2026-12-24T08:25:06.932863"
     }
   },
   "completed": {
@@ -3192,9 +3202,39 @@
         "title": "Tiêu cục vỡ nợ, Ngụy Hợp tung chiêu cuối lật kèo kẻ đứng sau bóng tối"
       },
       "completed_at": "2026-12-24T06:04:56.860549"
+    },
+    "lz_172027": {
+      "title": "Giả vờ ghét nhau để yêu bí mật, ai ngờ mẹ sếp ập đến bắt gặp tại chỗ",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/请和这样的我恋爱吧短剧_20261224_073232",
+      "schedule_slot": "2026-12-25T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "HARh5NIZqXY",
+        "video_url": "https://www.youtube.com/watch?v=HARh5NIZqXY",
+        "publish_at_utc": "2026-12-25T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Giả vờ ghét nhau để yêu bí mật, ai ngờ mẹ sếp ập đến bắt gặp tại chỗ"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2116075259084620",
+        "video_url": "https://www.facebook.com/watch/?v=2116075259084620",
+        "scheduled_publish_time": 1798173000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/请和这样的我恋爱吧短剧_20261224_073232/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Giả vờ ghét nhau để yêu bí mật, ai ngờ mẹ sếp ập đến bắt gặp tại chỗ"
+      },
+      "completed_at": "2026-12-24T08:25:06.923037"
     }
   },
-  "last_updated": "2026-12-24T06:04:56.867387",
+  "last_updated": "2026-12-24T08:25:06.932889",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

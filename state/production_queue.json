@@ -3598,7 +3598,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261218/18610_ced50033/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-23T22:17:46.532239"
     },
     {
@@ -3646,8 +3646,100 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-23T22:17:46.532239"
+    },
+    {
+      "id": "lz_172050",
+      "vod_id": "172050",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "她的心声，他听上头了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/23b07e4b7fcb2ee1f6fbc0fa4ad1b86f.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18637_9eaca1c7/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-24T07:32:24.166598"
+    },
+    {
+      "id": "lz_172048",
+      "vod_id": "172048",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "六绝之雪刀乱江湖",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261211.com/upload/vod/20261221-1/1b497045b0673435f2e88a3759f0890b.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261220/18635_be652719/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-24T07:32:24.166598"
+    },
+    {
+      "id": "ff_101085",
+      "vod_id": "101085",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "嫡女烬华",
+      "category": "long_series",
+      "episodes_count": 12,
+      "total_episodes": 12,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 85,
+      "curation_details": {
+        "hook_score": 31,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 85,
+        "reasoning": "Phim có đề tài viral [清醒], yếu tố hook kịch tính [陷害, 逼迫], độ trọn vẹn 12 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261224-1/b99f0c35eafd6521d3154d97483c3132.jpg",
+      "m3u8_groups": [
+        "https://super.ffzy-online6.com/20261224/48805_ef77f8bc/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48806_0e72e517/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48807_9376f903/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48808_0d8f9192/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48809_0b2a0de9/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48810_3d669625/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48811_e66d9dab/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48812_40025295/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48813_41117e42/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48814_37bc3d10/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48815_d8a6ad06/index.m3u8",
+        "https://super.ffzy-online6.com/20261224/48816_fc804d53/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-24T07:32:24.166598"
     }
   ],
-  "total_items": 120,
-  "last_updated": "2026-12-24T06:04:56.870452"
+  "total_items": 123,
+  "last_updated": "2026-12-24T08:25:06.937427"
 }
