@@ -3736,10 +3736,102 @@
         "https://super.ffzy-online6.com/20261224/48815_d8a6ad06/index.m3u8",
         "https://super.ffzy-online6.com/20261224/48816_fc804d53/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-24T07:32:24.166598"
+    },
+    {
+      "id": "lz_172639",
+      "vod_id": "172639",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "修仙，修为永远比敌人高一点",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 79,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 79,
+        "reasoning": "Phim có đề tài viral [修仙], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261225-1/d2a84747b580e60b7271da21935040a2.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261221/18908_1eb9284b/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-25T04:12:37.644476"
+    },
+    {
+      "id": "lz_172643",
+      "vod_id": "172643",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "冷宫当差，我的身份曝光了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 78,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 78,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [曝光], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261225-1/3766ed559b596cfd03200d56dfe7a25b.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261221/18912_ee1e7686/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-25T04:12:37.644476"
+    },
+    {
+      "id": "ff_101062",
+      "vod_id": "101062",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "她是谁2026",
+      "category": "long_series",
+      "episodes_count": 12,
+      "total_episodes": 12,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 76,
+      "curation_details": {
+        "hook_score": 25,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 76,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [绝境], độ trọn vẹn 12 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261223-1/959497539b0be3aaa064578acebcda84.webp",
+      "m3u8_groups": [
+        "https://super.ffzy-online6.com/20261223/48686_75b3f26d/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48687_c18961bb/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48688_07853a2a/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48689_41425a28/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48690_75189197/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48691_217ced26/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48692_c04c97e9/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48693_3f43b741/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48694_d231420f/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48695_107dd95c/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48696_7d257809/index.m3u8",
+        "https://super.ffzy-online6.com/20261223/48697_33c9052c/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-25T04:12:37.644476"
     }
   ],
-  "total_items": 123,
-  "last_updated": "2026-12-24T22:53:52.672523"
+  "total_items": 126,
+  "last_updated": "2026-12-25T05:23:14.807720"
 }

@@ -73,7 +73,8 @@
     "lz_172052",
     "lz_172051",
     "lz_172049",
-    "lz_172027"
+    "lz_172027",
+    "lz_172639"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -480,6 +481,11 @@
       "title": "火场追凶",
       "reason": "Tải tập #2 thất bại từ: https://setup.ffzy-ting.com/20261211/48701_971b4cd5/index.m3u8",
       "failed_at": "2026-12-24T22:53:52.668294"
+    },
+    "ff_101085": {
+      "title": "嫡女烬华",
+      "reason": "Tải tập #2 thất bại từ: https://super.ffzy-online6.com/20261224/48806_0e72e517/index.m3u8",
+      "failed_at": "2026-12-25T04:16:41.729977"
     }
   },
   "pending_review": {
@@ -1121,6 +1127,15 @@
       "coverage_percent": 88.5,
       "schedule_slot": "2026-12-25T11:30:00+07:00",
       "created_at": "2026-12-24T08:25:06.932863"
+    },
+    "lz_172639": {
+      "title": "Tu Tiên, Tu Vi Luôn Cao Hơn Kẻ Địch Một Bậc",
+      "raw_title": "修仙，修为永远比敌人高一点",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/修仙修为永远比敌人高一点_20261225_041656",
+      "qa_passed": true,
+      "coverage_percent": 88.9,
+      "schedule_slot": "2026-12-25T20:30:00+07:00",
+      "created_at": "2026-12-25T05:23:14.803275"
     }
   },
   "completed": {
@@ -3247,9 +3262,39 @@
         "title": "Giả vờ ghét nhau để yêu bí mật, ai ngờ mẹ sếp ập đến bắt gặp tại chỗ"
       },
       "completed_at": "2026-12-24T08:25:06.923037"
+    },
+    "lz_172639": {
+      "title": "Kẻ địch dùng cấm thuật vạn hồn, tôi bình thản nâng tu vi tiễn lên đường",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/修仙修为永远比敌人高一点_20261225_041656",
+      "schedule_slot": "2026-12-25T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "ke0EDCBHcxw",
+        "video_url": "https://www.youtube.com/watch?v=ke0EDCBHcxw",
+        "publish_at_utc": "2026-12-25T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Kẻ địch dùng cấm thuật vạn hồn, tôi bình thản nâng tu vi tiễn lên đường"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1625326299640913",
+        "video_url": "https://www.facebook.com/watch/?v=1625326299640913",
+        "scheduled_publish_time": 1798205400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/修仙修为永远比敌人高一点_20261225_041656/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Kẻ địch dùng cấm thuật vạn hồn, tôi bình thản nâng tu vi tiễn lên đường"
+      },
+      "completed_at": "2026-12-25T05:23:14.793695"
     }
   },
-  "last_updated": "2026-12-24T22:53:52.668342",
+  "last_updated": "2026-12-25T05:23:14.803302",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
