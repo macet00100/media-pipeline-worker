@@ -74,7 +74,8 @@
     "lz_172051",
     "lz_172049",
     "lz_172027",
-    "lz_172639"
+    "lz_172639",
+    "lz_172643"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1136,6 +1137,15 @@
       "coverage_percent": 88.9,
       "schedule_slot": "2026-12-25T20:30:00+07:00",
       "created_at": "2026-12-25T05:23:14.803275"
+    },
+    "lz_172643": {
+      "title": "Cung Nữ Lãnh Cung: Thân Phận Bại Lộ",
+      "raw_title": "冷宫当差，我的身份曝光了",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/冷宫当差我的身份曝光了_20261225_071428",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-26T11:30:00+07:00",
+      "created_at": "2026-12-25T09:10:11.049685"
     }
   },
   "completed": {
@@ -3292,9 +3302,39 @@
         "title": "Kẻ địch dùng cấm thuật vạn hồn, tôi bình thản nâng tu vi tiễn lên đường"
       },
       "completed_at": "2026-12-25T05:23:14.793695"
+    },
+    "lz_172643": {
+      "title": "Cung nữ vừa được Thái Hậu trọng thưởng, quay về đã thấy cả Lãnh Cung máu chảy",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/冷宫当差我的身份曝光了_20261225_071428",
+      "schedule_slot": "2026-12-26T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "t3xNHD4jgyY",
+        "video_url": "https://www.youtube.com/watch?v=t3xNHD4jgyY",
+        "publish_at_utc": "2026-12-26T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Cung nữ vừa được Thái Hậu trọng thưởng, quay về đã thấy cả Lãnh Cung máu chảy"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1501890152088737",
+        "video_url": "https://www.facebook.com/watch/?v=1501890152088737",
+        "scheduled_publish_time": 1798259400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/冷宫当差我的身份曝光了_20261225_071428/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Cung nữ vừa được Thái Hậu trọng thưởng, quay về đã thấy cả Lãnh Cung máu chảy"
+      },
+      "completed_at": "2026-12-25T09:10:11.041577"
     }
   },
-  "last_updated": "2026-12-25T05:23:14.803302",
+  "last_updated": "2026-12-25T09:10:11.049705",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

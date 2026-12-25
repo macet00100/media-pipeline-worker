@@ -1162,6 +1162,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-26 11:30": {
+      "slot_key": "2026-12-26 11:30",
+      "slot_vn": "2026-12-26T11:30:00+07:00",
+      "publish_at_utc": "2026-12-26T04:30:00Z",
+      "scheduled_publish_timestamp": 1798259400,
+      "golden_hour": "11:30",
+      "date": "2026-12-26",
+      "video_id": "lz_172643",
+      "title": "Cung nữ vừa được Thái Hậu trọng thưởng, quay về đã thấy cả Lãnh Cung máu chảy",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/冷宫当差我的身份曝光了_20261225_071428",
+      "allocated_at": "2026-12-25T15:55:58.088754+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2319,7 +2334,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-26 11:30",
+      "slot_vn": "2026-12-26T11:30:00+07:00",
+      "publish_at_utc": "2026-12-26T04:30:00Z",
+      "scheduled_publish_timestamp": 1798259400,
+      "golden_hour": "11:30",
+      "date": "2026-12-26",
+      "video_id": "lz_172643",
+      "title": "Cung nữ vừa được Thái Hậu trọng thưởng, quay về đã thấy cả Lãnh Cung máu chảy",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/冷宫当差我的身份曝光了_20261225_071428",
+      "allocated_at": "2026-12-25T15:55:58.088754+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-25T12:10:46.971879+07:00"
+  "last_updated": "2026-12-25T15:55:58.089777+07:00"
 }
