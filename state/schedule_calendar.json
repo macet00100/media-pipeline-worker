@@ -1177,6 +1177,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-26 17:30": {
+      "slot_key": "2026-12-26 17:30",
+      "slot_vn": "2026-12-26T17:30:00+07:00",
+      "publish_at_utc": "2026-12-26T10:30:00Z",
+      "scheduled_publish_timestamp": 1798281000,
+      "golden_hour": "17:30",
+      "date": "2026-12-26",
+      "video_id": "lz_172654",
+      "title": "Dám bắt cóc em gái Tiên Tôn, kẻ ác không ngờ cái kết lại thảm khốc đến thế",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹那个女人她是仙人下凡_20261225_220416",
+      "allocated_at": "2026-12-26T06:05:28.113883+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2349,7 +2364,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-26 17:30",
+      "slot_vn": "2026-12-26T17:30:00+07:00",
+      "publish_at_utc": "2026-12-26T10:30:00Z",
+      "scheduled_publish_timestamp": 1798281000,
+      "golden_hour": "17:30",
+      "date": "2026-12-26",
+      "video_id": "lz_172654",
+      "title": "Dám bắt cóc em gái Tiên Tôn, kẻ ác không ngờ cái kết lại thảm khốc đến thế",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹那个女人她是仙人下凡_20261225_220416",
+      "allocated_at": "2026-12-26T06:05:28.113883+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-25T15:55:58.089777+07:00"
+  "last_updated": "2026-12-26T06:05:28.114630+07:00"
 }

@@ -75,7 +75,8 @@
     "lz_172049",
     "lz_172027",
     "lz_172639",
-    "lz_172643"
+    "lz_172643",
+    "lz_172654"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1146,6 +1147,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-26T11:30:00+07:00",
       "created_at": "2026-12-25T09:10:11.049685"
+    },
+    "lz_172654": {
+      "title": "Tiên Tôn Nữ Đế Hạ Phàm",
+      "raw_title": "别惹那个女人，她是仙人下凡",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹那个女人她是仙人下凡_20261225_220416",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-26T17:30:00+07:00",
+      "created_at": "2026-12-25T23:21:00.574342"
     }
   },
   "completed": {
@@ -3332,9 +3342,39 @@
         "title": "Cung nữ vừa được Thái Hậu trọng thưởng, quay về đã thấy cả Lãnh Cung máu chảy"
       },
       "completed_at": "2026-12-25T09:10:11.041577"
+    },
+    "lz_172654": {
+      "title": "Dám bắt cóc em gái Tiên Tôn, kẻ ác không ngờ cái kết lại thảm khốc đến thế",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹那个女人她是仙人下凡_20261225_220416",
+      "schedule_slot": "2026-12-26T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "XPhVqCJnIxs",
+        "video_url": "https://www.youtube.com/watch?v=XPhVqCJnIxs",
+        "publish_at_utc": "2026-12-26T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Dám bắt cóc em gái Tiên Tôn, kẻ ác không ngờ cái kết lại thảm khốc đến thế"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "29803432055975624",
+        "video_url": "https://www.facebook.com/watch/?v=29803432055975624",
+        "scheduled_publish_time": 1798281000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/别惹那个女人她是仙人下凡_20261225_220416/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Dám bắt cóc em gái Tiên Tôn, kẻ ác không ngờ cái kết lại thảm khốc đến thế"
+      },
+      "completed_at": "2026-12-25T23:21:00.567128"
     }
   },
-  "last_updated": "2026-12-25T09:10:11.049705",
+  "last_updated": "2026-12-25T23:21:00.574368",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
