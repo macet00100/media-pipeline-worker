@@ -1222,6 +1222,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-27 17:30": {
+      "slot_key": "2026-12-27 17:30",
+      "slot_vn": "2026-12-27T17:30:00+07:00",
+      "publish_at_utc": "2026-12-27T10:30:00Z",
+      "scheduled_publish_timestamp": 1798367400,
+      "golden_hour": "17:30",
+      "date": "2026-12-27",
+      "video_id": "lz_172728",
+      "title": "Giả danh tiểu thư để lừa hôn, cô gái chết lặng khi bị vạch trần ngay tại chỗ",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/契约夫妻掉马倒计时_20261226_221302",
+      "allocated_at": "2026-12-27T06:01:09.286257+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2439,7 +2454,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-27 17:30",
+      "slot_vn": "2026-12-27T17:30:00+07:00",
+      "publish_at_utc": "2026-12-27T10:30:00Z",
+      "scheduled_publish_timestamp": 1798367400,
+      "golden_hour": "17:30",
+      "date": "2026-12-27",
+      "video_id": "lz_172728",
+      "title": "Giả danh tiểu thư để lừa hôn, cô gái chết lặng khi bị vạch trần ngay tại chỗ",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/契约夫妻掉马倒计时_20261226_221302",
+      "allocated_at": "2026-12-27T06:01:09.286257+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-26T15:31:16.602326+07:00"
+  "last_updated": "2026-12-27T06:01:09.287093+07:00"
 }
