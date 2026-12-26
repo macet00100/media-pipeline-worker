@@ -1207,6 +1207,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-27 11:30": {
+      "slot_key": "2026-12-27 11:30",
+      "slot_vn": "2026-12-27T11:30:00+07:00",
+      "publish_at_utc": "2026-12-27T04:30:00Z",
+      "scheduled_publish_timestamp": 1798345800,
+      "golden_hour": "11:30",
+      "date": "2026-12-27",
+      "video_id": "lz_172730",
+      "title": "Vợ vô tình lật trang tạp chí y khoa và phát hiện chồng là tỷ phú ẩn mình",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚医生他暗恋我多年_20261226_074710",
+      "allocated_at": "2026-12-26T15:31:16.601294+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2409,7 +2424,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-27 11:30",
+      "slot_vn": "2026-12-27T11:30:00+07:00",
+      "publish_at_utc": "2026-12-27T04:30:00Z",
+      "scheduled_publish_timestamp": 1798345800,
+      "golden_hour": "11:30",
+      "date": "2026-12-27",
+      "video_id": "lz_172730",
+      "title": "Vợ vô tình lật trang tạp chí y khoa và phát hiện chồng là tỷ phú ẩn mình",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚医生他暗恋我多年_20261226_074710",
+      "allocated_at": "2026-12-26T15:31:16.601294+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-26T12:03:15.364848+07:00"
+  "last_updated": "2026-12-26T15:31:16.602326+07:00"
 }

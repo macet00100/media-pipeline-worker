@@ -77,7 +77,8 @@
     "lz_172639",
     "lz_172643",
     "lz_172654",
-    "lz_172653"
+    "lz_172653",
+    "lz_172730"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -489,6 +490,16 @@
       "title": "嫡女烬华",
       "reason": "Tải tập #2 thất bại từ: https://super.ffzy-online6.com/20261224/48806_0e72e517/index.m3u8",
       "failed_at": "2026-12-25T04:16:41.729977"
+    },
+    "ff_101062": {
+      "title": "她是谁2026",
+      "reason": "Tải tập #3 thất bại từ: https://super.ffzy-online6.com/20261223/48688_07853a2a/index.m3u8",
+      "failed_at": "2026-12-26T07:26:28.172322"
+    },
+    "ff_101064": {
+      "title": "红纸伞:渡魂篇",
+      "reason": "Tải tập #3 thất bại từ: https://super.ffzy-online6.com/20261223/48721_a6e813bf/index.m3u8",
+      "failed_at": "2026-12-26T07:46:54.017522"
     }
   },
   "pending_review": {
@@ -1166,6 +1177,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-26T20:30:00+07:00",
       "created_at": "2026-12-26T05:15:24.515562"
+    },
+    "lz_172730": {
+      "title": "Bác Sĩ Cưới Chạy Trốn",
+      "raw_title": "闪婚医生他暗恋我多年",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚医生他暗恋我多年_20261226_074710",
+      "qa_passed": true,
+      "coverage_percent": 88.2,
+      "schedule_slot": "2026-12-27T11:30:00+07:00",
+      "created_at": "2026-12-26T08:41:28.174194"
     }
   },
   "completed": {
@@ -3412,9 +3432,39 @@
         "title": "Cha Ruột Là Kẻ Thù, Cô Gái Phản Đòn Khiến Kẻ Phản Diện Sập Bẫy Tử Thần"
       },
       "completed_at": "2026-12-26T05:15:24.508289"
+    },
+    "lz_172730": {
+      "title": "Vợ vô tình lật trang tạp chí y khoa và phát hiện chồng là tỷ phú ẩn mình",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚医生他暗恋我多年_20261226_074710",
+      "schedule_slot": "2026-12-27T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "cSQoR3ZiZi4",
+        "video_url": "https://www.youtube.com/watch?v=cSQoR3ZiZi4",
+        "publish_at_utc": "2026-12-27T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vợ vô tình lật trang tạp chí y khoa và phát hiện chồng là tỷ phú ẩn mình"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1543402257658767",
+        "video_url": "https://www.facebook.com/watch/?v=1543402257658767",
+        "scheduled_publish_time": 1798345800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚医生他暗恋我多年_20261226_074710/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vợ vô tình lật trang tạp chí y khoa và phát hiện chồng là tỷ phú ẩn mình"
+      },
+      "completed_at": "2026-12-26T08:41:28.166064"
     }
   },
-  "last_updated": "2026-12-26T05:15:24.515589",
+  "last_updated": "2026-12-26T08:41:28.174212",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
