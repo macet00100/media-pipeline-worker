@@ -76,7 +76,8 @@
     "lz_172027",
     "lz_172639",
     "lz_172643",
-    "lz_172654"
+    "lz_172654",
+    "lz_172653"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1156,6 +1157,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-26T17:30:00+07:00",
       "created_at": "2026-12-25T23:21:00.574342"
+    },
+    "lz_172653": {
+      "title": "Cứu Rỗi Thời Thanh Xuân",
+      "raw_title": "拯救少女时代",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/拯救少女时代_20261226_040410",
+      "qa_passed": true,
+      "coverage_percent": 89.0,
+      "schedule_slot": "2026-12-26T20:30:00+07:00",
+      "created_at": "2026-12-26T05:15:24.515562"
     }
   },
   "completed": {
@@ -3372,9 +3382,39 @@
         "title": "Dám bắt cóc em gái Tiên Tôn, kẻ ác không ngờ cái kết lại thảm khốc đến thế"
       },
       "completed_at": "2026-12-25T23:21:00.567128"
+    },
+    "lz_172653": {
+      "title": "Cha Ruột Là Kẻ Thù, Cô Gái Phản Đòn Khiến Kẻ Phản Diện Sập Bẫy Tử Thần",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/拯救少女时代_20261226_040410",
+      "schedule_slot": "2026-12-26T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "G8GF599ZNtg",
+        "video_url": "https://www.youtube.com/watch?v=G8GF599ZNtg",
+        "publish_at_utc": "2026-12-26T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Cha Ruột Là Kẻ Thù, Cô Gái Phản Đòn Khiến Kẻ Phản Diện Sập Bẫy Tử Thần"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1748653413298608",
+        "video_url": "https://www.facebook.com/watch/?v=1748653413298608",
+        "scheduled_publish_time": 1798291800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/拯救少女时代_20261226_040410/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Cha Ruột Là Kẻ Thù, Cô Gái Phản Đòn Khiến Kẻ Phản Diện Sập Bẫy Tử Thần"
+      },
+      "completed_at": "2026-12-26T05:15:24.508289"
     }
   },
-  "last_updated": "2026-12-25T23:21:00.574368",
+  "last_updated": "2026-12-26T05:15:24.515589",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
