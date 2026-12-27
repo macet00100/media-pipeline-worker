@@ -1237,6 +1237,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-27 20:30": {
+      "slot_key": "2026-12-27 20:30",
+      "slot_vn": "2026-12-27T20:30:00+07:00",
+      "publish_at_utc": "2026-12-27T13:30:00Z",
+      "scheduled_publish_timestamp": 1798378200,
+      "golden_hour": "20:30",
+      "date": "2026-12-27",
+      "video_id": "lz_172733",
+      "title": "Vừa thăng chức Trưởng lão đã luyện đan cực phẩm, ai ngờ phong ấn vỡ nát",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/修仙我有无限修炼时间_20261227_040258",
+      "allocated_at": "2026-12-27T12:27:36.215642+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2469,7 +2484,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-27 20:30",
+      "slot_vn": "2026-12-27T20:30:00+07:00",
+      "publish_at_utc": "2026-12-27T13:30:00Z",
+      "scheduled_publish_timestamp": 1798378200,
+      "golden_hour": "20:30",
+      "date": "2026-12-27",
+      "video_id": "lz_172733",
+      "title": "Vừa thăng chức Trưởng lão đã luyện đan cực phẩm, ai ngờ phong ấn vỡ nát",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/修仙我有无限修炼时间_20261227_040258",
+      "allocated_at": "2026-12-27T12:27:36.215642+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-27T06:01:09.287093+07:00"
+  "last_updated": "2026-12-27T12:27:36.216541+07:00"
 }

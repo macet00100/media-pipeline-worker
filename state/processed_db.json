@@ -79,7 +79,8 @@
     "lz_172654",
     "lz_172653",
     "lz_172730",
-    "lz_172728"
+    "lz_172728",
+    "lz_172733"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1196,6 +1197,15 @@
       "coverage_percent": 88.6,
       "schedule_slot": "2026-12-27T17:30:00+07:00",
       "created_at": "2026-12-26T23:12:04.018098"
+    },
+    "lz_172733": {
+      "title": "Tu Tiên: Ta Có Thời Gian Tu Luyện Vô Hạn",
+      "raw_title": "修仙：我有无限修炼时间",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/修仙我有无限修炼时间_20261227_040258",
+      "qa_passed": true,
+      "coverage_percent": 89.0,
+      "schedule_slot": "2026-12-27T20:30:00+07:00",
+      "created_at": "2026-12-27T05:40:52.371061"
     }
   },
   "completed": {
@@ -3502,9 +3512,39 @@
         "title": "Giả danh tiểu thư để lừa hôn, cô gái chết lặng khi bị vạch trần ngay tại chỗ"
       },
       "completed_at": "2026-12-26T23:12:04.011555"
+    },
+    "lz_172733": {
+      "title": "Vừa thăng chức Trưởng lão đã luyện đan cực phẩm, ai ngờ phong ấn vỡ nát",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/修仙我有无限修炼时间_20261227_040258",
+      "schedule_slot": "2026-12-27T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "VJixg6-Ctds",
+        "video_url": "https://www.youtube.com/watch?v=VJixg6-Ctds",
+        "publish_at_utc": "2026-12-27T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vừa thăng chức Trưởng lão đã luyện đan cực phẩm, ai ngờ phong ấn vỡ nát"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1893705558432751",
+        "video_url": "https://www.facebook.com/watch/?v=1893705558432751",
+        "scheduled_publish_time": 1798378200,
+        "thumbnail_uploaded": false,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/修仙我有无限修炼时间_20261227_040258/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vừa thăng chức Trưởng lão đã luyện đan cực phẩm, ai ngờ phong ấn vỡ nát"
+      },
+      "completed_at": "2026-12-27T05:40:52.363040"
     }
   },
-  "last_updated": "2026-12-26T23:12:04.018113",
+  "last_updated": "2026-12-27T05:40:52.371086",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
