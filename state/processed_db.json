@@ -80,7 +80,8 @@
     "lz_172653",
     "lz_172730",
     "lz_172728",
-    "lz_172733"
+    "lz_172733",
+    "lz_172742"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1206,6 +1207,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-27T20:30:00+07:00",
       "created_at": "2026-12-27T05:40:52.371061"
+    },
+    "lz_172742": {
+      "title": "Trưởng Tỷ Là La Sát, Thái Phó Đại Nhân Lại Muốn Bám Theo",
+      "raw_title": "都说长姐是罗刹，太傅大人偏要倒贴",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/都说长姐是罗刹太傅大人偏要倒贴_20261227_070303",
+      "qa_passed": true,
+      "coverage_percent": 89.1,
+      "schedule_slot": "2026-12-28T11:30:00+07:00",
+      "created_at": "2026-12-27T08:36:25.211936"
     }
   },
   "completed": {
@@ -3542,9 +3552,39 @@
         "title": "Vừa thăng chức Trưởng lão đã luyện đan cực phẩm, ai ngờ phong ấn vỡ nát"
       },
       "completed_at": "2026-12-27T05:40:52.363040"
+    },
+    "lz_172742": {
+      "title": "Bị tra khảo đến chết, nàng vẫn chọn bảo vệ kẻ phản bội triều đình",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/都说长姐是罗刹太傅大人偏要倒贴_20261227_070303",
+      "schedule_slot": "2026-12-28T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "8Q3sKHVW-XM",
+        "video_url": "https://www.youtube.com/watch?v=8Q3sKHVW-XM",
+        "publish_at_utc": "2026-12-28T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Bị tra khảo đến chết, nàng vẫn chọn bảo vệ kẻ phản bội triều đình"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1182575771153004",
+        "video_url": "https://www.facebook.com/watch/?v=1182575771153004",
+        "scheduled_publish_time": 1798432200,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/都说长姐是罗刹太傅大人偏要倒贴_20261227_070303/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Bị tra khảo đến chết, nàng vẫn chọn bảo vệ kẻ phản bội triều đình"
+      },
+      "completed_at": "2026-12-27T08:36:25.198985"
     }
   },
-  "last_updated": "2026-12-27T05:40:52.371086",
+  "last_updated": "2026-12-27T08:36:25.211958",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

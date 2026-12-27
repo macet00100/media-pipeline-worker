@@ -1252,6 +1252,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-28 11:30": {
+      "slot_key": "2026-12-28 11:30",
+      "slot_vn": "2026-12-28T11:30:00+07:00",
+      "publish_at_utc": "2026-12-28T04:30:00Z",
+      "scheduled_publish_timestamp": 1798432200,
+      "golden_hour": "11:30",
+      "date": "2026-12-28",
+      "video_id": "lz_172742",
+      "title": "Bị tra khảo đến chết, nàng vẫn chọn bảo vệ kẻ phản bội triều đình",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/都说长姐是罗刹太傅大人偏要倒贴_20261227_070303",
+      "allocated_at": "2026-12-27T15:22:59.229224+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2499,7 +2514,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-28 11:30",
+      "slot_vn": "2026-12-28T11:30:00+07:00",
+      "publish_at_utc": "2026-12-28T04:30:00Z",
+      "scheduled_publish_timestamp": 1798432200,
+      "golden_hour": "11:30",
+      "date": "2026-12-28",
+      "video_id": "lz_172742",
+      "title": "Bị tra khảo đến chết, nàng vẫn chọn bảo vệ kẻ phản bội triều đình",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/都说长姐是罗刹太傅大人偏要倒贴_20261227_070303",
+      "allocated_at": "2026-12-27T15:22:59.229224+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-27T12:27:36.216541+07:00"
+  "last_updated": "2026-12-27T15:22:59.230343+07:00"
 }
