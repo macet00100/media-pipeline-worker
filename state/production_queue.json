@@ -4331,7 +4331,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261224/19443_bc144c96/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-28T07:12:52.272180"
     },
     {
@@ -4360,8 +4360,89 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-28T07:12:52.272180"
+    },
+    {
+      "id": "lz_173133",
+      "vod_id": "173133",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "跟死对头领证后我翻车了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/1f8f6369141f37676fb38b909e46bcd2.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19441_52f32794/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-28T22:13:57.057884"
+    },
+    {
+      "id": "lz_173131",
+      "vod_id": "173131",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "都市，我有一尊八卦炉",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/5e0e330605d5d21c27c3a85da525027c.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19439_b804c8e4/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-28T22:13:57.057884"
+    },
+    {
+      "id": "lz_173130",
+      "vod_id": "173130",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "带昭闯仙门：老祖他认亲了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/d2d8cfaff492120521bf7e3514fd3f75.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19438_80c6a7a9/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-28T22:13:57.057884"
     }
   ],
-  "total_items": 144,
-  "last_updated": "2026-12-28T08:51:51.863305"
+  "total_items": 147,
+  "last_updated": "2026-12-28T23:20:59.169225"
 }

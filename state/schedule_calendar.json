@@ -1312,6 +1312,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-29 17:30": {
+      "slot_key": "2026-12-29 17:30",
+      "slot_vn": "2026-12-29T17:30:00+07:00",
+      "publish_at_utc": "2026-12-29T10:30:00Z",
+      "scheduled_publish_timestamp": 1798540200,
+      "golden_hour": "17:30",
+      "date": "2026-12-29",
+      "video_id": "lz_173135",
+      "title": "Vợ hờ tát thẳng mặt tiểu tam ngay tiệc lớn, chồng tổng tài hóa ra là kẻ lụy",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/剧本没写你心动_20261228_221415",
+      "allocated_at": "2026-12-29T06:09:19.236926+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2619,7 +2634,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-29 17:30",
+      "slot_vn": "2026-12-29T17:30:00+07:00",
+      "publish_at_utc": "2026-12-29T10:30:00Z",
+      "scheduled_publish_timestamp": 1798540200,
+      "golden_hour": "17:30",
+      "date": "2026-12-29",
+      "video_id": "lz_173135",
+      "title": "Vợ hờ tát thẳng mặt tiểu tam ngay tiệc lớn, chồng tổng tài hóa ra là kẻ lụy",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/剧本没写你心动_20261228_221415",
+      "allocated_at": "2026-12-29T06:09:19.236926+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-28T15:36:58.280450+07:00"
+  "last_updated": "2026-12-29T06:09:19.238100+07:00"
 }
