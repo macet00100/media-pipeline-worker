@@ -1297,6 +1297,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-29 11:30": {
+      "slot_key": "2026-12-29 11:30",
+      "slot_vn": "2026-12-29T11:30:00+07:00",
+      "publish_at_utc": "2026-12-29T04:30:00Z",
+      "scheduled_publish_timestamp": 1798518600,
+      "golden_hour": "11:30",
+      "date": "2026-12-29",
+      "video_id": "lz_173136",
+      "title": "Bí mật giấu kín nhiều năm bất ngờ bị phơi bày giữa bữa tiệc: Ngự Tác Hoàng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/仵作皇妃暴君别追我要跑路_20261228_071304",
+      "allocated_at": "2026-12-28T15:36:58.272546+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2589,7 +2604,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-29 11:30",
+      "slot_vn": "2026-12-29T11:30:00+07:00",
+      "publish_at_utc": "2026-12-29T04:30:00Z",
+      "scheduled_publish_timestamp": 1798518600,
+      "golden_hour": "11:30",
+      "date": "2026-12-29",
+      "video_id": "lz_173136",
+      "title": "Bí mật giấu kín nhiều năm bất ngờ bị phơi bày giữa bữa tiệc: Ngự Tác Hoàng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/仵作皇妃暴君别追我要跑路_20261228_071304",
+      "allocated_at": "2026-12-28T15:36:58.272546+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-28T13:15:39.425064+07:00"
+  "last_updated": "2026-12-28T15:36:58.280450+07:00"
 }

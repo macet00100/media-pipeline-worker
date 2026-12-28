@@ -4279,8 +4279,89 @@
       ],
       "status": "processed",
       "queued_at": "2026-12-28T04:14:48.110948"
+    },
+    {
+      "id": "lz_173136",
+      "vod_id": "173136",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "仵作皇妃：暴君别追我要跑路",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/9efdafcf920dc4440120d9c04ed7a48f.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19444_aa36f709/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-28T07:12:52.272180"
+    },
+    {
+      "id": "lz_173135",
+      "vod_id": "173135",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "剧本没写你心动",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/2e7931717c57f431913153df12fd0198.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19443_bc144c96/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-28T07:12:52.272180"
+    },
+    {
+      "id": "lz_173134",
+      "vod_id": "173134",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "闺女驾到，千禧带爸妈翻盘",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/5f9ba927da1745ce1068f03a1fd67ec8.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19442_ac7a209d/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-28T07:12:52.272180"
     }
   ],
-  "total_items": 141,
-  "last_updated": "2026-12-28T06:26:16.751941"
+  "total_items": 144,
+  "last_updated": "2026-12-28T08:51:51.863305"
 }
