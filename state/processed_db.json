@@ -81,7 +81,8 @@
     "lz_172730",
     "lz_172728",
     "lz_172733",
-    "lz_172742"
+    "lz_172742",
+    "lz_173109"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -503,6 +504,16 @@
       "title": "红纸伞:渡魂篇",
       "reason": "Tải tập #3 thất bại từ: https://super.ffzy-online6.com/20261223/48721_a6e813bf/index.m3u8",
       "failed_at": "2026-12-26T07:46:54.017522"
+    },
+    "ff_101105": {
+      "title": "麻衣少年行第一季",
+      "reason": "Tải tập #4 thất bại từ: https://super.ffzy-online6.com/20261225/48905_93eeb56a/index.m3u8",
+      "failed_at": "2026-12-27T22:24:48.901862"
+    },
+    "lz_164323": {
+      "title": "对家和我",
+      "reason": "Tải tập #2 thất bại từ: https://v.lzcdn27.com/20261030/20769_0c45aa8b/index.m3u8",
+      "failed_at": "2026-12-27T22:41:17.918193"
     }
   },
   "pending_review": {
@@ -1216,6 +1227,15 @@
       "coverage_percent": 89.1,
       "schedule_slot": "2026-12-28T11:30:00+07:00",
       "created_at": "2026-12-27T08:36:25.211936"
+    },
+    "lz_173109": {
+      "title": "Cửu Chuyển Thần Thể",
+      "raw_title": "神体九转我以肉身护剑道",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/神体九转我以肉身护剑道_20261227_224134",
+      "qa_passed": true,
+      "coverage_percent": 89.2,
+      "schedule_slot": "2026-12-28T17:30:00+07:00",
+      "created_at": "2026-12-28T00:06:52.722468"
     }
   },
   "completed": {
@@ -3582,9 +3602,39 @@
         "title": "Bị tra khảo đến chết, nàng vẫn chọn bảo vệ kẻ phản bội triều đình"
       },
       "completed_at": "2026-12-27T08:36:25.198985"
+    },
+    "lz_173109": {
+      "title": "Vừa về nhà đã thấy gia tộc bị diệt, Lâm Thiên đại náo chấp pháp đường",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/神体九转我以肉身护剑道_20261227_224134",
+      "schedule_slot": "2026-12-28T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "ftGHiq93QTY",
+        "video_url": "https://www.youtube.com/watch?v=ftGHiq93QTY",
+        "publish_at_utc": "2026-12-28T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vừa về nhà đã thấy gia tộc bị diệt, Lâm Thiên đại náo chấp pháp đường"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1715134053740143",
+        "video_url": "https://www.facebook.com/watch/?v=1715134053740143",
+        "scheduled_publish_time": 1798453800,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/神体九转我以肉身护剑道_20261227_224134/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vừa về nhà đã thấy gia tộc bị diệt, Lâm Thiên đại náo chấp pháp đường"
+      },
+      "completed_at": "2026-12-28T00:06:52.713568"
     }
   },
-  "last_updated": "2026-12-27T08:36:25.211958",
+  "last_updated": "2026-12-28T00:06:52.722488",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

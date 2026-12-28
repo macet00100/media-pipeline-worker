@@ -1267,6 +1267,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-28 17:30": {
+      "slot_key": "2026-12-28 17:30",
+      "slot_vn": "2026-12-28T17:30:00+07:00",
+      "publish_at_utc": "2026-12-28T10:30:00Z",
+      "scheduled_publish_timestamp": 1798453800,
+      "golden_hour": "17:30",
+      "date": "2026-12-28",
+      "video_id": "lz_173109",
+      "title": "Vừa về nhà đã thấy gia tộc bị diệt, Lâm Thiên đại náo chấp pháp đường",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/神体九转我以肉身护剑道_20261227_224134",
+      "allocated_at": "2026-12-28T06:52:24.206335+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2529,7 +2544,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-28 17:30",
+      "slot_vn": "2026-12-28T17:30:00+07:00",
+      "publish_at_utc": "2026-12-28T10:30:00Z",
+      "scheduled_publish_timestamp": 1798453800,
+      "golden_hour": "17:30",
+      "date": "2026-12-28",
+      "video_id": "lz_173109",
+      "title": "Vừa về nhà đã thấy gia tộc bị diệt, Lâm Thiên đại náo chấp pháp đường",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/神体九转我以肉身护剑道_20261227_224134",
+      "allocated_at": "2026-12-28T06:52:24.206335+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-27T15:22:59.230343+07:00"
+  "last_updated": "2026-12-28T06:52:24.207544+07:00"
 }

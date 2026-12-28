@@ -4012,7 +4012,7 @@
         "https://super.ffzy-online6.com/20261225/48912_7cc82364/index.m3u8",
         "https://super.ffzy-online6.com/20261225/48913_efd2af1e/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-26T07:14:01.980463"
     },
     {
@@ -4104,10 +4104,102 @@
         "https://v.lzcdn27.com/20261218/24206_5fa2416b/index.m3u8",
         "https://v.lzcdn27.com/20261225/24732_64b0be5d/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-26T22:12:53.582027"
+    },
+    {
+      "id": "lz_173109",
+      "vod_id": "173109",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "神体九转我以肉身护剑道",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/9a975ba8367494f22650bb4e329a6531.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19417_9b24cc81/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-27T22:14:14.531046"
+    },
+    {
+      "id": "lz_173115",
+      "vod_id": "173115",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "你的友情边界，我的婚姻底线",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/1f735da77944cad18b5479dca36b729f.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19423_1b57dda4/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-27T22:14:14.531046"
+    },
+    {
+      "id": "lz_163525",
+      "vod_id": "163525",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "驯养守则",
+      "category": "long_series",
+      "episodes_count": 12,
+      "total_episodes": 12,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 88,
+      "curation_details": {
+        "hook_score": 33,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 88,
+        "reasoning": "Phim có đề tài viral [契约], yếu tố hook kịch tính [死亡, 秘密], độ trọn vẹn 12 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261025-1/8031d842215ddfdc4d96d4198570c5fc.webp",
+      "m3u8_groups": [
+        "https://v.lzcdn27.com/20261025/20200_f09085d6/index.m3u8",
+        "https://v.lzcdn27.com/20261025/20201_84828c47/index.m3u8",
+        "https://v.lzcdn27.com/20261101/20993_9d0fcfea/index.m3u8",
+        "https://v.lzcdn27.com/20261108/21766_2bf6fa23/index.m3u8",
+        "https://v.lzcdn27.com/20261115/22100_fb9f805f/index.m3u8",
+        "https://v.lzcdn27.com/20261122/22469_5776e8d2/index.m3u8",
+        "https://v.lzcdn27.com/20261129/22893_91a8bed1/index.m3u8",
+        "https://v.lzcdn27.com/20261206/23391_14fa9cc5/index.m3u8",
+        "https://v.lzcdn27.com/20261213/23800_d454d881/index.m3u8",
+        "https://v.lzcdn27.com/20261220/24335_a63d0584/index.m3u8",
+        "https://v.lzcdn27.com/20261227/24856_f7a72b09/index.m3u8",
+        "https://v.lzcdn27.com/20261227/24855_fe74f165/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-27T22:14:14.531046"
     }
   ],
-  "total_items": 135,
-  "last_updated": "2026-12-27T08:36:25.216887"
+  "total_items": 138,
+  "last_updated": "2026-12-28T00:06:52.726519"
 }
