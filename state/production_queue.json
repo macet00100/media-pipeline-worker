@@ -4158,7 +4158,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261224/19423_1b57dda4/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-27T22:14:14.531046"
     },
     {
@@ -4196,10 +4196,91 @@
         "https://v.lzcdn27.com/20261227/24856_f7a72b09/index.m3u8",
         "https://v.lzcdn27.com/20261227/24855_fe74f165/index.m3u8"
       ],
-      "status": "queued",
+      "status": "failed",
       "queued_at": "2026-12-27T22:14:14.531046"
+    },
+    {
+      "id": "lz_173132",
+      "vod_id": "173132",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "港城江湖之狂龙出渊",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 79,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 79,
+        "reasoning": "Phim có đề tài viral [狂龙], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/7ae4e9f3566312d8416c1104d55825b5.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19440_1bd1792e/index.m3u8"
+      ],
+      "status": "failed",
+      "queued_at": "2026-12-28T04:14:48.110948"
+    },
+    {
+      "id": "lz_173119",
+      "vod_id": "173119",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "绝世女仙尊",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 79,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 79,
+        "reasoning": "Phim có đề tài viral [绝世], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/3fa645acd8584d7e4b08b04cbcf90965.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19427_8a4f7a05/index.m3u8"
+      ],
+      "status": "failed",
+      "queued_at": "2026-12-28T04:14:48.110948"
+    },
+    {
+      "id": "lz_173117",
+      "vod_id": "173117",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "陆总，您的闪婚太太跑路了",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 79,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 20,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 79,
+        "reasoning": "Phim có đề tài viral [闪婚], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/bf0cf873c42831f16e593cb0008ac284.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19425_511884e2/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-28T04:14:48.110948"
     }
   ],
-  "total_items": 138,
-  "last_updated": "2026-12-28T00:06:52.726519"
+  "total_items": 141,
+  "last_updated": "2026-12-28T06:26:16.751941"
 }

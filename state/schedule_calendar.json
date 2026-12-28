@@ -1282,6 +1282,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-28 20:30": {
+      "slot_key": "2026-12-28 20:30",
+      "slot_vn": "2026-12-28T20:30:00+07:00",
+      "publish_at_utc": "2026-12-28T13:30:00Z",
+      "scheduled_publish_timestamp": 1798464600,
+      "golden_hour": "20:30",
+      "date": "2026-12-28",
+      "video_id": "lz_173117",
+      "title": "Vạch trần âm mưu đạo nhái, vợ cưới chớp nhoáng khiến tổng tài bàng hoàng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/陆总您的闪婚太太跑路了_20261228_051718",
+      "allocated_at": "2026-12-28T13:15:39.423940+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2559,7 +2574,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-28 20:30",
+      "slot_vn": "2026-12-28T20:30:00+07:00",
+      "publish_at_utc": "2026-12-28T13:30:00Z",
+      "scheduled_publish_timestamp": 1798464600,
+      "golden_hour": "20:30",
+      "date": "2026-12-28",
+      "video_id": "lz_173117",
+      "title": "Vạch trần âm mưu đạo nhái, vợ cưới chớp nhoáng khiến tổng tài bàng hoàng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/陆总您的闪婚太太跑路了_20261228_051718",
+      "allocated_at": "2026-12-28T13:15:39.423940+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-28T06:52:24.207544+07:00"
+  "last_updated": "2026-12-28T13:15:39.425064+07:00"
 }

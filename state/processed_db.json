@@ -82,7 +82,8 @@
     "lz_172728",
     "lz_172733",
     "lz_172742",
-    "lz_173109"
+    "lz_173109",
+    "lz_173117"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -514,6 +515,26 @@
       "title": "对家和我",
       "reason": "Tải tập #2 thất bại từ: https://v.lzcdn27.com/20261030/20769_0c45aa8b/index.m3u8",
       "failed_at": "2026-12-27T22:41:17.918193"
+    },
+    "lz_173115": {
+      "title": "你的友情边界，我的婚姻底线",
+      "reason": "Tải tập #1 thất bại từ: https://lzv34.com/20261224/19423_1b57dda4/index.m3u8",
+      "failed_at": "2026-12-28T04:45:05.618248"
+    },
+    "lz_163525": {
+      "title": "驯养守则",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): ts_speed_too_slow (21.9KB/s < 25KB/s)",
+      "failed_at": "2026-12-28T04:45:56.752761"
+    },
+    "lz_173132": {
+      "title": "港城江湖之狂龙出渊",
+      "reason": "Tải tập #1 thất bại từ: https://lzv34.com/20261224/19440_1bd1792e/index.m3u8",
+      "failed_at": "2026-12-28T05:16:41.361811"
+    },
+    "lz_173119": {
+      "title": "绝世女仙尊",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-28T05:16:59.447530"
     }
   },
   "pending_review": {
@@ -1236,6 +1257,15 @@
       "coverage_percent": 89.2,
       "schedule_slot": "2026-12-28T17:30:00+07:00",
       "created_at": "2026-12-28T00:06:52.722468"
+    },
+    "lz_173117": {
+      "title": "Tổng Tài, Vợ Cưới Chớp Nhoáng Của Anh Đã Bỏ Trốn",
+      "raw_title": "陆总，您的闪婚太太跑路了",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/陆总您的闪婚太太跑路了_20261228_051718",
+      "qa_passed": true,
+      "coverage_percent": 88.7,
+      "schedule_slot": "2026-12-28T20:30:00+07:00",
+      "created_at": "2026-12-28T06:26:16.746807"
     }
   },
   "completed": {
@@ -3632,9 +3662,39 @@
         "title": "Vừa về nhà đã thấy gia tộc bị diệt, Lâm Thiên đại náo chấp pháp đường"
       },
       "completed_at": "2026-12-28T00:06:52.713568"
+    },
+    "lz_173117": {
+      "title": "Vạch trần âm mưu đạo nhái, vợ cưới chớp nhoáng khiến tổng tài bàng hoàng",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/陆总您的闪婚太太跑路了_20261228_051718",
+      "schedule_slot": "2026-12-28T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "M8ITLWdpDtQ",
+        "video_url": "https://www.youtube.com/watch?v=M8ITLWdpDtQ",
+        "publish_at_utc": "2026-12-28T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vạch trần âm mưu đạo nhái, vợ cưới chớp nhoáng khiến tổng tài bàng hoàng"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "923645214144257",
+        "video_url": "https://www.facebook.com/watch/?v=923645214144257",
+        "scheduled_publish_time": 1798464600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/陆总您的闪婚太太跑路了_20261228_051718/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vạch trần âm mưu đạo nhái, vợ cưới chớp nhoáng khiến tổng tài bàng hoàng"
+      },
+      "completed_at": "2026-12-28T06:26:16.733935"
     }
   },
-  "last_updated": "2026-12-28T00:06:52.722488",
+  "last_updated": "2026-12-28T06:26:16.746838",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
