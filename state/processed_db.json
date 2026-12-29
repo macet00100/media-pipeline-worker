@@ -87,7 +87,8 @@
     "lz_173136",
     "lz_173135",
     "lz_173133",
-    "lz_173131"
+    "lz_173131",
+    "lz_173130"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1311,6 +1312,15 @@
       "coverage_percent": 88.9,
       "schedule_slot": "2026-12-30T11:30:00+07:00",
       "created_at": "2026-12-29T08:41:16.884421"
+    },
+    "lz_173130": {
+      "title": "Dẫn Chiếu Tiên Môn: Lão Tổ Nhận Người Thân",
+      "raw_title": "带昭闯仙门：老祖他认亲了",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/带昭闯仙门老祖他认亲了_20261229_220256",
+      "qa_passed": true,
+      "coverage_percent": 89.0,
+      "schedule_slot": "2026-12-30T17:30:00+07:00",
+      "created_at": "2026-12-29T23:16:57.647028"
     }
   },
   "completed": {
@@ -3857,9 +3867,39 @@
         "title": "Cứu huyền thoại bóng đá bằng thần dược, Trần Thiên Hạo bị hacker tấn công"
       },
       "completed_at": "2026-12-29T08:41:16.876789"
+    },
+    "lz_173130": {
+      "title": "Tin nhầm kẻ thù 500 năm, Lão Tổ hy sinh để cứu người mình từng hại",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/带昭闯仙门老祖他认亲了_20261229_220256",
+      "schedule_slot": "2026-12-30T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "4tvRDm-ygig",
+        "video_url": "https://www.youtube.com/watch?v=4tvRDm-ygig",
+        "publish_at_utc": "2026-12-30T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Tin nhầm kẻ thù 500 năm, Lão Tổ hy sinh để cứu người mình từng hại"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1547350230575878",
+        "video_url": "https://www.facebook.com/watch/?v=1547350230575878",
+        "scheduled_publish_time": 1798626600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/带昭闯仙门老祖他认亲了_20261229_220256/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Tin nhầm kẻ thù 500 năm, Lão Tổ hy sinh để cứu người mình từng hại"
+      },
+      "completed_at": "2026-12-29T23:16:57.635080"
     }
   },
-  "last_updated": "2026-12-29T08:41:16.884440",
+  "last_updated": "2026-12-29T23:16:57.647050",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
