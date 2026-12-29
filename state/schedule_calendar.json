@@ -1327,6 +1327,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-29 20:30": {
+      "slot_key": "2026-12-29 20:30",
+      "slot_vn": "2026-12-29T20:30:00+07:00",
+      "publish_at_utc": "2026-12-29T13:30:00Z",
+      "scheduled_publish_timestamp": 1798551000,
+      "golden_hour": "20:30",
+      "date": "2026-12-29",
+      "video_id": "lz_173133",
+      "title": "Biến bí mật kinh doanh thành vật đấu giá, vợ ép chồng vào đường cùng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/跟死对头领证后我翻车了_20261229_042830",
+      "allocated_at": "2026-12-29T12:21:13.014877+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2649,7 +2664,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-29 20:30",
+      "slot_vn": "2026-12-29T20:30:00+07:00",
+      "publish_at_utc": "2026-12-29T13:30:00Z",
+      "scheduled_publish_timestamp": 1798551000,
+      "golden_hour": "20:30",
+      "date": "2026-12-29",
+      "video_id": "lz_173133",
+      "title": "Biến bí mật kinh doanh thành vật đấu giá, vợ ép chồng vào đường cùng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/跟死对头领证后我翻车了_20261229_042830",
+      "allocated_at": "2026-12-29T12:21:13.014877+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-29T06:09:19.238100+07:00"
+  "last_updated": "2026-12-29T12:21:13.015697+07:00"
 }
