@@ -86,7 +86,8 @@
     "lz_173117",
     "lz_173136",
     "lz_173135",
-    "lz_173133"
+    "lz_173133",
+    "lz_173131"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1301,6 +1302,15 @@
       "coverage_percent": 88.5,
       "schedule_slot": "2026-12-29T20:30:00+07:00",
       "created_at": "2026-12-29T05:31:17.446813"
+    },
+    "lz_173131": {
+      "title": "Đô Thị Bát Quái Lô",
+      "raw_title": "都市，我有一尊八卦炉",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/都市我有一尊八卦炉_20261229_071358",
+      "qa_passed": true,
+      "coverage_percent": 88.9,
+      "schedule_slot": "2026-12-30T11:30:00+07:00",
+      "created_at": "2026-12-29T08:41:16.884421"
     }
   },
   "completed": {
@@ -3817,9 +3827,39 @@
         "title": "Biến bí mật kinh doanh thành vật đấu giá, vợ ép chồng vào đường cùng"
       },
       "completed_at": "2026-12-29T05:31:17.437861"
+    },
+    "lz_173131": {
+      "title": "Cứu huyền thoại bóng đá bằng thần dược, Trần Thiên Hạo bị hacker tấn công",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/都市我有一尊八卦炉_20261229_071358",
+      "schedule_slot": "2026-12-30T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "sXS7KqN2JbQ",
+        "video_url": "https://www.youtube.com/watch?v=sXS7KqN2JbQ",
+        "publish_at_utc": "2026-12-30T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Cứu huyền thoại bóng đá bằng thần dược, Trần Thiên Hạo bị hacker tấn công"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1675380307944988",
+        "video_url": "https://www.facebook.com/watch/?v=1675380307944988",
+        "scheduled_publish_time": 1798605000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/都市我有一尊八卦炉_20261229_071358/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Cứu huyền thoại bóng đá bằng thần dược, Trần Thiên Hạo bị hacker tấn công"
+      },
+      "completed_at": "2026-12-29T08:41:16.876789"
     }
   },
-  "last_updated": "2026-12-29T05:31:17.446841",
+  "last_updated": "2026-12-29T08:41:16.884440",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
