@@ -4574,7 +4574,7 @@
       "m3u8_groups": [
         "https://lzv34.com/20261224/19433_94b2bad7/index.m3u8"
       ],
-      "status": "queued",
+      "status": "processed",
       "queued_at": "2026-12-30T07:13:53.260864"
     },
     {
@@ -4614,8 +4614,89 @@
       ],
       "status": "queued",
       "queued_at": "2026-12-30T07:13:53.260864"
+    },
+    {
+      "id": "lz_173124",
+      "vod_id": "173124",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "八零：放下旧情牵手青梅",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/9e1b3dfe8144777be4d26f6b99562c4f.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19432_b57c1e4e/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-30T22:12:41.625259"
+    },
+    {
+      "id": "lz_173123",
+      "vod_id": "173123",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "爱你，千千万万次",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/b1aa09bfae478c4fa778a206acbd6846.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19431_a9bd434b/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-30T22:12:41.625259"
+    },
+    {
+      "id": "lz_173122",
+      "vod_id": "173122",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "陈冬妹的故事：婆家替我撑腰",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/772daa2031a893c1a5985fe886ea2bce.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19430_6fec70b7/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-30T22:12:41.625259"
     }
   ],
-  "total_items": 153,
-  "last_updated": "2026-12-30T07:53:44.281331"
+  "total_items": 156,
+  "last_updated": "2026-12-30T23:21:12.903220"
 }

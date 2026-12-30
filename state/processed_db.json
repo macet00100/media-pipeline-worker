@@ -90,7 +90,8 @@
     "lz_173131",
     "lz_173130",
     "lz_173127",
-    "lz_173126"
+    "lz_173126",
+    "lz_173125"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1351,6 +1352,15 @@
       "coverage_percent": 88.3,
       "schedule_slot": "2026-12-31T11:30:00+07:00",
       "created_at": "2026-12-30T07:53:44.275802"
+    },
+    "lz_173125": {
+      "title": "Bôn Phụ Tân Sinh",
+      "raw_title": "奔赴新生",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/奔赴新生_20261230_221251",
+      "qa_passed": true,
+      "coverage_percent": 89.0,
+      "schedule_slot": "2026-12-31T17:30:00+07:00",
+      "created_at": "2026-12-30T23:21:12.897615"
     }
   },
   "completed": {
@@ -3987,9 +3997,39 @@
         "title": "Tiểu tam chết đứng khi con riêng bị vạch trần: Phó thiếu ra tay dập tắt!"
       },
       "completed_at": "2026-12-30T07:53:44.261334"
+    },
+    "lz_173125": {
+      "title": "8 năm nuôi con người khác: Sự thật chấn động sau cuốn hộ khẩu của chồng",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/奔赴新生_20261230_221251",
+      "schedule_slot": "2026-12-31T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "gzeAHp6Xx80",
+        "video_url": "https://www.youtube.com/watch?v=gzeAHp6Xx80",
+        "publish_at_utc": "2026-12-31T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "8 năm nuôi con người khác: Sự thật chấn động sau cuốn hộ khẩu của chồng"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "4644573719149026",
+        "video_url": "https://www.facebook.com/watch/?v=4644573719149026",
+        "scheduled_publish_time": 1798713000,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/奔赴新生_20261230_221251/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "8 năm nuôi con người khác: Sự thật chấn động sau cuốn hộ khẩu của chồng"
+      },
+      "completed_at": "2026-12-30T23:21:12.885045"
     }
   },
-  "last_updated": "2026-12-30T07:53:44.275826",
+  "last_updated": "2026-12-30T23:21:12.897637",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

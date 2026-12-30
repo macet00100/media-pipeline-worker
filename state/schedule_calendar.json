@@ -1402,6 +1402,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-31 17:30": {
+      "slot_key": "2026-12-31 17:30",
+      "slot_vn": "2026-12-31T17:30:00+07:00",
+      "publish_at_utc": "2026-12-31T10:30:00Z",
+      "scheduled_publish_timestamp": 1798713000,
+      "golden_hour": "17:30",
+      "date": "2026-12-31",
+      "video_id": "lz_173125",
+      "title": "8 năm nuôi con người khác: Sự thật chấn động sau cuốn hộ khẩu của chồng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/奔赴新生_20261230_221251",
+      "allocated_at": "2026-12-31T06:08:15.686576+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2799,7 +2814,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-31 17:30",
+      "slot_vn": "2026-12-31T17:30:00+07:00",
+      "publish_at_utc": "2026-12-31T10:30:00Z",
+      "scheduled_publish_timestamp": 1798713000,
+      "golden_hour": "17:30",
+      "date": "2026-12-31",
+      "video_id": "lz_173125",
+      "title": "8 năm nuôi con người khác: Sự thật chấn động sau cuốn hộ khẩu của chồng",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/奔赴新生_20261230_221251",
+      "allocated_at": "2026-12-31T06:08:15.686576+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-30T14:43:15.327392+07:00"
+  "last_updated": "2026-12-31T06:08:15.687834+07:00"
 }
