@@ -88,7 +88,8 @@
     "lz_173135",
     "lz_173133",
     "lz_173131",
-    "lz_173130"
+    "lz_173130",
+    "lz_173127"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -545,6 +546,16 @@
       "title": "闺女驾到，千禧带爸妈翻盘",
       "reason": "LỖI TTS: Không thể tạo giọng đọc cho câu #1: 'Ông ta không giấu nổi sự khinh bỉ dành cho gia đình Chu Hành Dã, nhưng Chu Bảo Bối vẫn giữ vững lập trường, không hề run sợ trước quyền lực.'. Dừng job để xử lý kết nối edge-tts, tuyệt đối không chèn tiếng bíp hay im lặng giả!",
       "failed_at": "2026-12-29T04:28:00.196142"
+    },
+    "lz_173129": {
+      "title": "错位归宿",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-30T04:03:10.705316"
+    },
+    "lz_173128": {
+      "title": "春夜，港岛见",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-30T04:03:29.280650"
     }
   },
   "pending_review": {
@@ -1321,6 +1332,15 @@
       "coverage_percent": 89.0,
       "schedule_slot": "2026-12-30T17:30:00+07:00",
       "created_at": "2026-12-29T23:16:57.647028"
+    },
+    "lz_173127": {
+      "title": "Xuân Sắc Ký Quy Nhân",
+      "raw_title": "春色寄归人",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/春色寄归人_20261230_040338",
+      "qa_passed": true,
+      "coverage_percent": 88.4,
+      "schedule_slot": "2026-12-30T20:30:00+07:00",
+      "created_at": "2026-12-30T04:43:55.037444"
     }
   },
   "completed": {
@@ -3897,9 +3917,39 @@
         "title": "Tin nhầm kẻ thù 500 năm, Lão Tổ hy sinh để cứu người mình từng hại"
       },
       "completed_at": "2026-12-29T23:16:57.635080"
+    },
+    "lz_173127": {
+      "title": "Vừa ra mắt mẹ chồng đã bị vu oan, chồng vô tâm khiến con gái suýt mất mạng",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/春色寄归人_20261230_040338",
+      "schedule_slot": "2026-12-30T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "HIf-je902Ow",
+        "video_url": "https://www.youtube.com/watch?v=HIf-je902Ow",
+        "publish_at_utc": "2026-12-30T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Vừa ra mắt mẹ chồng đã bị vu oan, chồng vô tâm khiến con gái suýt mất mạng"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1909735536830601",
+        "video_url": "https://www.facebook.com/watch/?v=1909735536830601",
+        "scheduled_publish_time": 1798637400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/春色寄归人_20261230_040338/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Vừa ra mắt mẹ chồng đã bị vu oan, chồng vô tâm khiến con gái suýt mất mạng"
+      },
+      "completed_at": "2026-12-30T04:43:55.027523"
     }
   },
-  "last_updated": "2026-12-29T23:16:57.647050",
+  "last_updated": "2026-12-30T04:43:55.037461",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
