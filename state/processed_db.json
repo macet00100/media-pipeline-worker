@@ -89,7 +89,8 @@
     "lz_173133",
     "lz_173131",
     "lz_173130",
-    "lz_173127"
+    "lz_173127",
+    "lz_173126"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1341,6 +1342,15 @@
       "coverage_percent": 88.4,
       "schedule_slot": "2026-12-30T20:30:00+07:00",
       "created_at": "2026-12-30T04:43:55.037444"
+    },
+    "lz_173126": {
+      "title": "Hệ Thống Ăn Dưa Cứu Cả Gia Tộc",
+      "raw_title": "吃瓜攒功德，顺手救全家",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/吃瓜攒功德顺手救全家_20261230_071402",
+      "qa_passed": true,
+      "coverage_percent": 88.3,
+      "schedule_slot": "2026-12-31T11:30:00+07:00",
+      "created_at": "2026-12-30T07:53:44.275802"
     }
   },
   "completed": {
@@ -3947,9 +3957,39 @@
         "title": "Vừa ra mắt mẹ chồng đã bị vu oan, chồng vô tâm khiến con gái suýt mất mạng"
       },
       "completed_at": "2026-12-30T04:43:55.027523"
+    },
+    "lz_173126": {
+      "title": "Tiểu tam chết đứng khi con riêng bị vạch trần: Phó thiếu ra tay dập tắt!",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/吃瓜攒功德顺手救全家_20261230_071402",
+      "schedule_slot": "2026-12-31T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "KaZFVkiuMAI",
+        "video_url": "https://www.youtube.com/watch?v=KaZFVkiuMAI",
+        "publish_at_utc": "2026-12-31T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Tiểu tam chết đứng khi con riêng bị vạch trần: Phó thiếu ra tay dập tắt!"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1719527859853383",
+        "video_url": "https://www.facebook.com/watch/?v=1719527859853383",
+        "scheduled_publish_time": 1798691400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/吃瓜攒功德顺手救全家_20261230_071402/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Tiểu tam chết đứng khi con riêng bị vạch trần: Phó thiếu ra tay dập tắt!"
+      },
+      "completed_at": "2026-12-30T07:53:44.261334"
     }
   },
-  "last_updated": "2026-12-30T04:43:55.037461",
+  "last_updated": "2026-12-30T07:53:44.275826",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",

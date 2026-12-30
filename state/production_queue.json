@@ -4522,8 +4522,100 @@
       ],
       "status": "processed",
       "queued_at": "2026-12-29T07:13:49.409220"
+    },
+    {
+      "id": "lz_173126",
+      "vod_id": "173126",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "吃瓜攒功德，顺手救全家",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/2679c4b8c394d858b5c5a27f61cc8be1.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19434_547323c8/index.m3u8"
+      ],
+      "status": "processed",
+      "queued_at": "2026-12-30T07:13:53.260864"
+    },
+    {
+      "id": "lz_173125",
+      "vod_id": "173125",
+      "source_id": "lz",
+      "source_name": "Lượng Tử (Quantum)",
+      "title": "奔赴新生",
+      "category": "short_drama",
+      "episodes_count": 1,
+      "total_episodes": 1,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 22,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 14,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 1 tập (Đã Full) [Đoản kịch gọn ưu tiên], nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://p.lzp261224.com/upload/vod/20261228-1/0f3f14809a0109ca4c5dbb7a7d9e908f.jpg",
+      "m3u8_groups": [
+        "https://lzv34.com/20261224/19433_94b2bad7/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-30T07:13:53.260864"
+    },
+    {
+      "id": "ff_101223",
+      "vod_id": "101223",
+      "source_id": "ff",
+      "source_name": "Phi Phàm (FFZY)",
+      "title": "误入君心",
+      "category": "long_series",
+      "episodes_count": 12,
+      "total_episodes": 12,
+      "is_completed": true,
+      "completion_verified": true,
+      "score": 75,
+      "curation_details": {
+        "hook_score": 24,
+        "viral_score": 16,
+        "completeness_score": 20,
+        "copyright_score": 15,
+        "total_score": 75,
+        "reasoning": "Phim có đề tài viral [hấp dẫn], yếu tố hook kịch tính [xung đột cao], độ trọn vẹn 12 tập (Đã Full), nguyên bản và an toàn bản quyền."
+      },
+      "poster_url": "https://web.feifeiacc.vip/upload/vod/20261230-1/fcefe8894b76e625e601af3f9eef657b.jpg",
+      "m3u8_groups": [
+        "https://super.ffzy-online6.com/20261230/49283_31b7dbeb/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49284_ea79ec98/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49285_d1558ccc/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49286_8b71afec/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49287_017e3cdf/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49288_3067c356/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49289_973e0a48/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49290_d3b5cb5d/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49291_9e06933b/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49292_51d81424/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49293_2c5d7eba/index.m3u8",
+        "https://super.ffzy-online6.com/20261230/49294_7574933a/index.m3u8"
+      ],
+      "status": "queued",
+      "queued_at": "2026-12-30T07:13:53.260864"
     }
   ],
-  "total_items": 150,
-  "last_updated": "2026-12-30T04:43:55.040899"
+  "total_items": 153,
+  "last_updated": "2026-12-30T07:53:44.281331"
 }

@@ -1387,6 +1387,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2026-12-31 11:30": {
+      "slot_key": "2026-12-31 11:30",
+      "slot_vn": "2026-12-31T11:30:00+07:00",
+      "publish_at_utc": "2026-12-31T04:30:00Z",
+      "scheduled_publish_timestamp": 1798691400,
+      "golden_hour": "11:30",
+      "date": "2026-12-31",
+      "video_id": "lz_173126",
+      "title": "Tiểu tam chết đứng khi con riêng bị vạch trần: Phó thiếu ra tay dập tắt!",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/吃瓜攒功德顺手救全家_20261230_071402",
+      "allocated_at": "2026-12-30T14:43:15.326086+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2769,7 +2784,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2026-12-31 11:30",
+      "slot_vn": "2026-12-31T11:30:00+07:00",
+      "publish_at_utc": "2026-12-31T04:30:00Z",
+      "scheduled_publish_timestamp": 1798691400,
+      "golden_hour": "11:30",
+      "date": "2026-12-31",
+      "video_id": "lz_173126",
+      "title": "Tiểu tam chết đứng khi con riêng bị vạch trần: Phó thiếu ra tay dập tắt!",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/吃瓜攒功德顺手救全家_20261230_071402",
+      "allocated_at": "2026-12-30T14:43:15.326086+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2026-12-30T11:33:06.763485+07:00"
+  "last_updated": "2026-12-30T14:43:15.327392+07:00"
 }
