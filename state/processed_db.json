@@ -564,6 +564,31 @@
       "title": "八零：放下旧情牵手青梅",
       "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
       "failed_at": "2026-12-31T04:03:03.684203"
+    },
+    "ff_101223": {
+      "title": "误入君心",
+      "reason": "Tải tập #2 thất bại từ: https://super.ffzy-online6.com/20261230/49284_ea79ec98/index.m3u8",
+      "failed_at": "2026-12-31T07:22:00.798232"
+    },
+    "lz_173122": {
+      "title": "陈冬妹的故事：婆家替我撑腰",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-31T07:22:18.453815"
+    },
+    "lz_173551": {
+      "title": "重回2008，甩掉白月光后",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-31T07:22:36.060881"
+    },
+    "lz_173550": {
+      "title": "掌心之上",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-31T07:23:03.478464"
+    },
+    "lz_172466": {
+      "title": "紫色大丽花",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
+      "failed_at": "2026-12-31T07:23:26.144573"
     }
   },
   "pending_review": {
@@ -4074,7 +4099,7 @@
       "completed_at": "2026-12-31T04:45:46.898337"
     }
   },
-  "last_updated": "2026-12-31T04:45:46.905577",
+  "last_updated": "2026-12-31T07:23:26.144616",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
