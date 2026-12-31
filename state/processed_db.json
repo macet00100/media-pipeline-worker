@@ -92,7 +92,8 @@
     "lz_173127",
     "lz_173126",
     "lz_173125",
-    "lz_173123"
+    "lz_173123",
+    "lz_173543"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1401,6 +1402,15 @@
       "coverage_percent": 88.5,
       "schedule_slot": "2026-12-31T20:30:00+07:00",
       "created_at": "2026-12-31T04:45:46.905561"
+    },
+    "lz_173543": {
+      "title": "Đêm Hệ Thống Gặp Sự Cố, Tôi Trở Thành CTO",
+      "raw_title": "系统出故障那晚，我成了CTO",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/系统出故障那晚我成了cto_20261231_222142",
+      "qa_passed": true,
+      "coverage_percent": 88.5,
+      "schedule_slot": "2027-01-01T17:30:00+07:00",
+      "created_at": "2026-12-31T23:06:12.517845"
     }
   },
   "completed": {
@@ -4097,9 +4107,39 @@
         "title": "Vừa về nước đã bị người yêu hiểu lầm ngoại tình, cô quyết khiêu khích anh"
       },
       "completed_at": "2026-12-31T04:45:46.898337"
+    },
+    "lz_173543": {
+      "title": "Bị đồng nghiệp gài bẫy sập hệ thống, cô nhân viên tung bằng chứng khiến sếp",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/系统出故障那晚我成了cto_20261231_222142",
+      "schedule_slot": "2027-01-01T17:30:00+07:00",
+      "golden_hour": "17:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "X03gp_9-jvI",
+        "video_url": "https://www.youtube.com/watch?v=X03gp_9-jvI",
+        "publish_at_utc": "2027-01-01T10:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Bị đồng nghiệp gài bẫy sập hệ thống, cô nhân viên tung bằng chứng khiến sếp"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2360793014463630",
+        "video_url": "https://www.facebook.com/watch/?v=2360793014463630",
+        "scheduled_publish_time": 1798799400,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/系统出故障那晚我成了cto_20261231_222142/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Bị đồng nghiệp gài bẫy sập hệ thống, cô nhân viên tung bằng chứng khiến sếp"
+      },
+      "completed_at": "2026-12-31T23:06:12.505873"
     }
   },
-  "last_updated": "2026-12-31T07:23:26.144616",
+  "last_updated": "2026-12-31T23:06:12.517868",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
