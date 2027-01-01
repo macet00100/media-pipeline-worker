@@ -94,7 +94,8 @@
     "lz_173125",
     "lz_173123",
     "lz_173543",
-    "lz_173542"
+    "lz_173542",
+    "lz_173549"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1421,6 +1422,15 @@
       "coverage_percent": 88.6,
       "schedule_slot": "2027-01-01T20:30:00+07:00",
       "created_at": "2027-01-01T04:56:37.286692"
+    },
+    "lz_173549": {
+      "title": "Vân Nương Nhập Phủ",
+      "raw_title": "芸娘入府，二爷乱了方寸",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/芸娘入府二爷乱了方寸_20270101_070455",
+      "qa_passed": true,
+      "coverage_percent": 88.8,
+      "schedule_slot": "2027-01-02T11:30:00+07:00",
+      "created_at": "2027-01-01T07:47:17.479966"
     }
   },
   "completed": {
@@ -4177,9 +4187,39 @@
         "title": "Bí mật về đứa con bại lộ, tổng tài ép buộc nhưng nữ chính quyết cắt đứt"
       },
       "completed_at": "2027-01-01T04:56:37.273999"
+    },
+    "lz_173549": {
+      "title": "Bị mưu hại đánh tráo tín vật, tiểu thiếp lật kèo khiến kẻ ác tự chui đầu",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/芸娘入府二爷乱了方寸_20270101_070455",
+      "schedule_slot": "2027-01-02T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "lfdkjivcxvc",
+        "video_url": "https://www.youtube.com/watch?v=lfdkjivcxvc",
+        "publish_at_utc": "2027-01-02T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Bị mưu hại đánh tráo tín vật, tiểu thiếp lật kèo khiến kẻ ác tự chui đầu"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1124400537311003",
+        "video_url": "https://www.facebook.com/watch/?v=1124400537311003",
+        "scheduled_publish_time": 1798864200,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/芸娘入府二爷乱了方寸_20270101_070455/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Bị mưu hại đánh tráo tín vật, tiểu thiếp lật kèo khiến kẻ ác tự chui đầu"
+      },
+      "completed_at": "2027-01-01T07:47:17.472677"
     }
   },
-  "last_updated": "2027-01-01T04:56:37.286721",
+  "last_updated": "2027-01-01T07:47:17.479996",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
