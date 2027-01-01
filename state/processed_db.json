@@ -592,6 +592,11 @@
       "title": "紫色大丽花",
       "reason": "Pre-flight failed (verified >=2 Tor IPs): http_status_404_at_ep_1",
       "failed_at": "2026-12-31T07:23:26.144573"
+    },
+    "ff_101253": {
+      "title": "美人攻心计",
+      "reason": "Tải tập #6 thất bại từ: https://super.ffzy-online6.com/20261231/49365_02344d72/index.m3u8",
+      "failed_at": "2027-01-01T22:22:27.233865"
     }
   },
   "pending_review": {
@@ -4219,7 +4224,7 @@
       "completed_at": "2027-01-01T07:47:17.472677"
     }
   },
-  "last_updated": "2027-01-01T07:47:17.479996",
+  "last_updated": "2027-01-01T22:22:27.233903",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
