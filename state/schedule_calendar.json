@@ -1492,6 +1492,21 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    "2027-01-03 11:30": {
+      "slot_key": "2027-01-03 11:30",
+      "slot_vn": "2027-01-03T11:30:00+07:00",
+      "publish_at_utc": "2027-01-03T04:30:00Z",
+      "scheduled_publish_timestamp": 1798950600,
+      "golden_hour": "11:30",
+      "date": "2027-01-03",
+      "video_id": "lz_173601",
+      "title": "Chồng khờ âm thầm làm giàu, vợ bị kẻ thứ ba hãm hại nghi ngoại tình",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚七零闷葫芦老公有点暖_20270102_070314",
+      "allocated_at": "2027-01-02T14:40:41.687809+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   },
   "scheduled_videos": [
@@ -2979,7 +2994,22 @@
       "buffer_hours": 6,
       "status": "scheduled",
       "metadata": {}
+    },
+    {
+      "slot_key": "2027-01-03 11:30",
+      "slot_vn": "2027-01-03T11:30:00+07:00",
+      "publish_at_utc": "2027-01-03T04:30:00Z",
+      "scheduled_publish_timestamp": 1798950600,
+      "golden_hour": "11:30",
+      "date": "2027-01-03",
+      "video_id": "lz_173601",
+      "title": "Chồng khờ âm thầm làm giàu, vợ bị kẻ thứ ba hãm hại nghi ngoại tình",
+      "package_dir": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚七零闷葫芦老公有点暖_20270102_070314",
+      "allocated_at": "2027-01-02T14:40:41.687809+07:00",
+      "buffer_hours": 6,
+      "status": "scheduled",
+      "metadata": {}
     }
   ],
-  "last_updated": "2027-01-02T11:46:40.142143+07:00"
+  "last_updated": "2027-01-02T14:40:41.688911+07:00"
 }

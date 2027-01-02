@@ -96,7 +96,8 @@
     "lz_173543",
     "lz_173542",
     "lz_173549",
-    "lz_173548"
+    "lz_173548",
+    "lz_173601"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -598,6 +599,11 @@
       "title": "美人攻心计",
       "reason": "Tải tập #6 thất bại từ: https://super.ffzy-online6.com/20261231/49365_02344d72/index.m3u8",
       "failed_at": "2027-01-01T22:22:27.233865"
+    },
+    "lz_173619": {
+      "title": "闪婚可以，心动禁止",
+      "reason": "Pre-flight failed (verified >=2 Tor IPs): ts_segment_http_404",
+      "failed_at": "2027-01-02T07:02:57.073850"
     }
   },
   "pending_review": {
@@ -1446,6 +1452,15 @@
       "coverage_percent": 88.6,
       "schedule_slot": "2027-01-02T20:30:00+07:00",
       "created_at": "2027-01-02T04:57:55.153171"
+    },
+    "lz_173601": {
+      "title": "Kết Hôn Chớp Nhoáng Thập Niên 70: Chồng Khờ Ấm Áp",
+      "raw_title": "闪婚七零：闷葫芦老公有点暖",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚七零闷葫芦老公有点暖_20270102_070314",
+      "qa_passed": true,
+      "coverage_percent": 88.5,
+      "schedule_slot": "2027-01-03T11:30:00+07:00",
+      "created_at": "2027-01-02T07:51:02.428522"
     }
   },
   "completed": {
@@ -4262,9 +4277,39 @@
         "title": "Bị chồng cũ truy vết đứa con giấu kín, mẹ đơn thân liều mình làm điều này"
       },
       "completed_at": "2027-01-02T04:57:55.140645"
+    },
+    "lz_173601": {
+      "title": "Chồng khờ âm thầm làm giàu, vợ bị kẻ thứ ba hãm hại nghi ngoại tình",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚七零闷葫芦老公有点暖_20270102_070314",
+      "schedule_slot": "2027-01-03T11:30:00+07:00",
+      "golden_hour": "11:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "FCPTwxOXP5E",
+        "video_url": "https://www.youtube.com/watch?v=FCPTwxOXP5E",
+        "publish_at_utc": "2027-01-03T04:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Chồng khờ âm thầm làm giàu, vợ bị kẻ thứ ba hãm hại nghi ngoại tình"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "2192806734941436",
+        "video_url": "https://www.facebook.com/watch/?v=2192806734941436",
+        "scheduled_publish_time": 1798950600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/闪婚七零闷葫芦老公有点暖_20270102_070314/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Chồng khờ âm thầm làm giàu, vợ bị kẻ thứ ba hãm hại nghi ngoại tình"
+      },
+      "completed_at": "2027-01-02T07:51:02.418402"
     }
   },
-  "last_updated": "2027-01-02T04:57:55.153206",
+  "last_updated": "2027-01-02T07:51:02.428543",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
