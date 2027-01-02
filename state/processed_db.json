@@ -95,7 +95,8 @@
     "lz_173123",
     "lz_173543",
     "lz_173542",
-    "lz_173549"
+    "lz_173549",
+    "lz_173548"
   ],
   "failed_ids": {
     "lz_162781": {
@@ -1436,6 +1437,15 @@
       "coverage_percent": 88.8,
       "schedule_slot": "2027-01-02T11:30:00+07:00",
       "created_at": "2027-01-01T07:47:17.479966"
+    },
+    "lz_173548": {
+      "title": "Dạ Sắc Vi Mưu",
+      "raw_title": "夜色为谋",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/夜色为谋_20270102_041125",
+      "qa_passed": true,
+      "coverage_percent": 88.6,
+      "schedule_slot": "2027-01-02T20:30:00+07:00",
+      "created_at": "2027-01-02T04:57:55.153171"
     }
   },
   "completed": {
@@ -4222,9 +4232,39 @@
         "title": "Bị mưu hại đánh tráo tín vật, tiểu thiếp lật kèo khiến kẻ ác tự chui đầu"
       },
       "completed_at": "2027-01-01T07:47:17.472677"
+    },
+    "lz_173548": {
+      "title": "Bị chồng cũ truy vết đứa con giấu kín, mẹ đơn thân liều mình làm điều này",
+      "package_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/夜色为谋_20270102_041125",
+      "schedule_slot": "2027-01-02T20:30:00+07:00",
+      "golden_hour": "20:30",
+      "youtube": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "youtube",
+        "video_id": "w9b_X3jmRa8",
+        "video_url": "https://www.youtube.com/watch?v=w9b_X3jmRa8",
+        "publish_at_utc": "2027-01-02T13:30:00Z",
+        "thumbnail_uploaded": true,
+        "title": "Bị chồng cũ truy vết đứa con giấu kín, mẹ đơn thân liều mình làm điều này"
+      },
+      "facebook": {
+        "success": true,
+        "copyright_blocked": false,
+        "platform": "facebook",
+        "video_id": "1516397537086450",
+        "video_url": "https://www.facebook.com/watch/?v=1516397537086450",
+        "scheduled_publish_time": 1798896600,
+        "thumbnail_uploaded": true,
+        "thumbnail_path": "/home/runner/work/media-pipeline-worker/media-pipeline-worker/output/夜色为谋_20270102_041125/thumbnail.jpg",
+        "thumbnail_dimensions": "720x1280",
+        "is_vertical": true,
+        "title": "Bị chồng cũ truy vết đứa con giấu kín, mẹ đơn thân liều mình làm điều này"
+      },
+      "completed_at": "2027-01-02T04:57:55.140645"
     }
   },
-  "last_updated": "2027-01-01T22:22:27.233903",
+  "last_updated": "2027-01-02T04:57:55.153206",
   "copyright_blocked_ids": {
     "lz_168036": {
       "title": "被羞辱当天，我收回他的一切",
